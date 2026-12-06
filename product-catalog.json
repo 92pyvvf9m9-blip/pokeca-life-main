@@ -1,337 +1,38 @@
 {
-  "version": 4,
-  "updatedAt": "2026-12-06T11:38:16.841Z",
-  "scope": "直近3年の主要カード商品。公式情報・発売日・実商品画像が揃った商品だけを自動公開。",
+  "version": 5,
+  "updatedAt": "2026-12-06T14:35:58.209Z",
+  "scope": "直近3年の対象カード商品と公式発表済みの今後の商品。公式商品一覧の個別商品単位で収録。",
   "products": [
-    {
-      "id": "pcg-2026-05-22-008",
-      "year": 2027,
-      "releaseDate": "2027-05-22",
-      "name": "拡張パック アビスアイ",
-      "category": "拡張パック",
-      "aliases": [
-        "アビスアイ",
-        "拡張パック アビスアイ"
-      ],
-      "officialUrl": "https://www.pokemon-card.com/info/#newsTab_pro",
-      "imagePath": "./assets/product-images/abyss-eye.webp",
-      "imageVerified": true,
-      "imageStatus": "official-verified",
-      "imageVerifiedAt": "2026-07-12T17:45:00+09:00"
-    },
-    {
-      "id": "pcg-2026-03-13-009",
-      "year": 2027,
-      "releaseDate": "2027-03-13",
-      "name": "拡張パック ニンジャスピナー",
-      "category": "拡張パック",
-      "aliases": [
-        "ニンジャスピナー",
-        "拡張パック ニンジャスピナー"
-      ],
-      "officialUrl": "https://www.pokemon-card.com/info/#newsTab_pro",
-      "imagePath": "./assets/product-images/ninja-spinner.webp",
-      "imageVerified": true,
-      "imageStatus": "official-verified",
-      "imageVerifiedAt": "2026-07-12T17:45:00+09:00"
-    },
-    {
-      "id": "pcg-2026-11-30-8e7b0fae8505",
-      "year": 2026,
-      "releaseDate": "2026-11-30",
-      "name": "ハイクラスパック テラスタルフェス ex 収録）",
-      "category": "拡張パック",
-      "aliases": [
-        "ハイクラスパック テラスタルフェス ex 収録）",
-        "テラスタルフェス ex 収録）"
-      ],
-      "officialUrl": "https://www.pokemon-card.com/info/005726.html",
-      "imagePath": "./assets/product-images/auto-2026-11-30-f718ba67248e.png",
-      "imageVerified": true,
-      "imageStatus": "official-verified",
-      "imageVerifiedAt": "2026-11-06T10:38:23.630Z",
-      "autoManaged": true
-    },
-    {
-      "id": "pcg-2024-12-06-034",
-      "year": 2026,
-      "releaseDate": "2026-11-30",
-      "name": "ハイクラスパック テラスタルフェスex",
-      "category": "拡張パック",
-      "aliases": [
-        "テラスタルフェスex",
-        "テラフェス",
-        "ハイクラスパック テラスタルフェス ex",
-        "テラスタルフェス ex"
-      ],
-      "officialUrl": "https://www.pokemon-card.com/info/005726.html",
-      "imagePath": "./assets/product-images/terastal-festival-ex-official.webp",
-      "imageVerified": true,
-      "imageStatus": "official-verified",
-      "imageVerifiedAt": "2026-07-12T17:45:00+09:00"
-    },
-    {
-      "id": "pcg-2026-11-30-dbeb5de98649",
-      "year": 2026,
-      "releaseDate": "2026-11-30",
-      "name": "拡張パック ハドウシーカーに、原哲夫先生がイラストを描き下ろした マキシの熱血のSAR（スペシャルアートレア）が登場します",
-      "category": "拡張パック",
-      "aliases": [
-        "拡張パック ハドウシーカーに、原哲夫先生がイラストを描き下ろした マキシの熱血のSAR（スペシャルアートレア）が登場します",
-        "ハドウシーカーに、原哲夫先生がイラストを描き下ろした マキシの熱血のSAR（スペシャルアートレア）が登場します"
-      ],
-      "officialUrl": "https://www.pokemon-card.com/info/005726.html",
-      "imagePath": "./assets/product-images/auto-2026-11-30-9a52a886c086.jpg",
-      "imageVerified": true,
-      "imageStatus": "official-verified",
-      "imageVerifiedAt": "2026-11-06T10:38:23.630Z",
-      "autoManaged": true
-    },
-    {
-      "id": "pcg-2026-11-30-e0dde9758eb1",
-      "year": 2026,
-      "releaseDate": "2026-11-30",
-      "name": "拡張パック ハドウシーカー収録）",
-      "category": "拡張パック",
-      "aliases": [
-        "拡張パック ハドウシーカー収録）",
-        "ハドウシーカー収録）",
-        "拡張パック ハドウシーカー 収録",
-        "ハドウシーカー 収録"
-      ],
-      "officialUrl": "https://www.pokemon-card.com/info/005726.html",
-      "imagePath": "./assets/product-images/auto-2026-11-30-f718ba67248e.png",
-      "imageVerified": true,
-      "imageStatus": "official-verified",
-      "imageVerifiedAt": "2026-11-06T10:38:23.630Z",
-      "autoManaged": true
-    },
-    {
-      "id": "pcg-2026-11-27-8df841f69d56",
-      "year": 2026,
-      "releaseDate": "2026-11-27",
-      "name": "拡張パック 30th CELEBRATIONに収録されたピカチュウのカードから12種+シークレット1種の計13枚を立体化",
-      "category": "拡張パック",
-      "aliases": [
-        "拡張パック 30th CELEBRATIONに収録されたピカチュウのカードから12種+シークレット1種の計13枚を立体化",
-        "30th CELEBRATIONに収録されたピカチュウのカードから12種+シークレット1種の計13枚を立体化"
-      ],
-      "officialUrl": "https://www.pokemon-card.com/info/005764.html",
-      "priceYen": 1800,
-      "imagePath": "./assets/product-images/auto-2026-11-27-f718ba67248e.png",
-      "imageVerified": true,
-      "imageStatus": "official-verified",
-      "imageVerifiedAt": "2026-11-20T11:11:23.012Z",
-      "autoManaged": true
-    },
     {
       "id": "pcg-2026-11-27-601c1622d949",
       "year": 2026,
       "releaseDate": "2026-11-27",
       "name": "拡張パック ハドウシーカー",
       "category": "拡張パック",
+      "officialUrl": "https://www.pokemon-card.com/ex/m7/",
+      "imagePath": "https://www.pokemon-card.com/products/2026/images/hadouseeker.jpg",
+      "priceYen": 200,
       "aliases": [
         "拡張パック ハドウシーカー",
         "ハドウシーカー"
       ],
-      "officialUrl": "https://www.pokemon-card.com/info/005726.html",
-      "imagePath": "./assets/product-images/auto-2026-11-27-f44b422351b9.jpg",
       "imageVerified": true,
-      "imageStatus": "official-verified",
-      "imageVerifiedAt": "2026-10-23T08:23:27.994Z",
-      "autoManaged": true
+      "imageStatus": "official-product-list"
     },
     {
-      "id": "pcg-2026-11-27-b0b59252cec0",
+      "id": "pcg-2026-11-13-ac874f212f99",
       "year": 2026,
-      "releaseDate": "2026-11-27",
-      "name": "拡張パック ハドウシーカーには基本エネルギーのカード、 グロウ草エネルギー 活力の森は収録されません",
-      "category": "拡張パック",
-      "aliases": [
-        "拡張パック ハドウシーカーには基本エネルギーのカード、 グロウ草エネルギー 活力の森は収録されません",
-        "ハドウシーカーには基本エネルギーのカード、 グロウ草エネルギー 活力の森は収録されません"
-      ],
-      "officialUrl": "https://www.pokemon-card.com/ex/m7/",
-      "imagePath": "./assets/product-images/auto-2026-11-27-0d8e52e7d749.webp",
-      "imageVerified": true,
-      "imageStatus": "official-verified",
-      "imageVerifiedAt": "2026-10-23T08:23:27.994Z",
-      "autoManaged": true
-    },
-    {
-      "id": "pcg-2026-11-27-014278a8c492",
-      "year": 2026,
-      "releaseDate": "2026-11-27",
-      "name": "拡張パック ハドウシーカーには基本エネルギーのカード、 ボスの指令 ミツルの思いやりは収録されません",
-      "category": "拡張パック",
-      "aliases": [
-        "拡張パック ハドウシーカーには基本エネルギーのカード、 ボスの指令 ミツルの思いやりは収録されません",
-        "ハドウシーカーには基本エネルギーのカード、 ボスの指令 ミツルの思いやりは収録されません"
-      ],
-      "officialUrl": "https://www.pokemon-card.com/ex/m7/",
-      "imagePath": "./assets/product-images/auto-2026-11-27-0d8e52e7d749.webp",
-      "imageVerified": true,
-      "imageStatus": "official-verified",
-      "imageVerifiedAt": "2026-10-23T08:23:27.994Z",
-      "autoManaged": true
-    },
-    {
-      "id": "pcg-2026-11-27-2609cee35120",
-      "year": 2026,
-      "releaseDate": "2026-11-27",
-      "name": "拡張パック ハドウシーカーに基本エネルギーのカードは収録されません",
-      "category": "拡張パック",
-      "aliases": [
-        "拡張パック ハドウシーカーに基本エネルギーのカードは収録されません",
-        "ハドウシーカーに基本エネルギーのカードは収録されません"
-      ],
-      "officialUrl": "https://www.pokemon-card.com/ex/m7/",
-      "imagePath": "./assets/product-images/auto-2026-11-27-0d8e52e7d749.webp",
-      "imageVerified": true,
-      "imageStatus": "official-verified",
-      "imageVerifiedAt": "2026-10-23T08:23:27.994Z",
-      "autoManaged": true
-    },
-    {
-      "id": "pcg-2026-09-20-751ab22b928e",
-      "year": 2026,
-      "releaseDate": "2026-11-22",
-      "name": "スターターセットexの",
+      "releaseDate": "2026-11-13",
+      "name": "ポケモンカードゲーム MEGA スペシャルデッキセットMEGA メガオーダイル・メガカイリュー・メガゲンガー",
       "category": "構築デッキ",
+      "officialUrl": "https://www.pokemon-card.com/products/mega/mg.html",
+      "imagePath": "https://www.pokemon-card.com/products/2026/images/specialset_mega.jpg",
+      "priceYen": 5500,
       "aliases": [
-        "スターターセットexの",
-        "の"
+        "ポケモンカードゲーム MEGA スペシャルデッキセットMEGA メガオーダイル・メガカイリュー・メガゲンガー"
       ],
-      "officialUrl": "https://www.pokemon-card.com/info/#newsTab_pro",
-      "imagePath": "./assets/product-images/auto-2026-09-20-683e70e02a00.jpg",
       "imageVerified": true,
-      "imageStatus": "official-verified",
-      "imageVerifiedAt": "2026-10-03T09:00:26.515Z",
-      "autoManaged": true
-    },
-    {
-      "id": "pcg-2025-12-19-013",
-      "year": 2026,
-      "releaseDate": "2026-11-22",
-      "name": "スタートデッキ100 バトルコレクション",
-      "category": "構築デッキ",
-      "aliases": [
-        "スタートデッキ100",
-        "スタデ100",
-        "バトルコレクション",
-        "スタートデッキ100 バトルコレクション"
-      ],
-      "officialUrl": "https://www.pokemon-card.com/ex/mc/",
-      "imagePath": "./assets/product-images/start-deck-100.webp",
-      "imageVerified": true,
-      "imageStatus": "official-verified",
-      "imageVerifiedAt": "2026-07-12T17:45:00+09:00"
-    },
-    {
-      "id": "pcg-2024-03-08-047",
-      "year": 2026,
-      "releaseDate": "2026-11-22",
-      "name": "バトルアカデミー",
-      "category": "構築デッキ",
-      "aliases": [
-        "バトルアカデミー 2024",
-        "バトルアカデミー",
-        "バトルアカデミー（"
-      ],
-      "officialUrl": "https://www.pokemon-card.com/info/#newsTab_pro",
-      "imagePath": "./assets/product-images/battle-academy-official.webp",
-      "imageVerified": true,
-      "imageStatus": "official-verified",
-      "imageVerifiedAt": "2026-07-12T17:45:00+09:00"
-    },
-    {
-      "id": "pcg-2026-09-20-13149739b789",
-      "year": 2026,
-      "releaseDate": "2026-11-22",
-      "name": "拡張パック ストームエメラルダの",
-      "category": "拡張パック",
-      "aliases": [
-        "拡張パック ストームエメラルダの",
-        "ストームエメラルダの"
-      ],
-      "officialUrl": "https://www.pokemon-card.com/info/#newsTab_pro",
-      "imagePath": "./assets/product-images/auto-2026-09-20-7c9be63b5000.jpg",
-      "imageVerified": true,
-      "imageStatus": "official-verified",
-      "imageVerifiedAt": "2026-10-03T09:00:26.515Z",
-      "autoManaged": true
-    },
-    {
-      "id": "pcg-2026-11-22-4ac1081dfd3d",
-      "year": 2026,
-      "releaseDate": "2026-11-22",
-      "name": "拡張パック ハドウシーカーの",
-      "category": "拡張パック",
-      "aliases": [
-        "拡張パック ハドウシーカーの",
-        "ハドウシーカーの"
-      ],
-      "officialUrl": "https://www.pokemon-card.com/info/#newsTab_pro",
-      "imagePath": "./assets/product-images/auto-2026-11-22-2265b7317308.jpg",
-      "imageVerified": true,
-      "imageStatus": "official-verified",
-      "imageVerifiedAt": "2026-11-20T11:11:23.012Z",
-      "autoManaged": true
-    },
-    {
-      "id": "pcg-2026-01-23-011",
-      "year": 2026,
-      "releaseDate": "2026-11-22",
-      "name": "拡張パック ムニキスゼロ",
-      "category": "拡張パック",
-      "aliases": [
-        "ムニキスゼロ",
-        "ムニキス",
-        "拡張パック ムニキスゼロ"
-      ],
-      "officialUrl": "https://www.pokemon-card.com/info/005783.html",
-      "imagePath": "./assets/product-images/munikis-zero.webp",
-      "imageVerified": true,
-      "imageStatus": "official-verified",
-      "imageVerifiedAt": "2026-07-12T17:45:00+09:00"
-    },
-    {
-      "id": "pcg-2026-10-16-052",
-      "year": 2026,
-      "releaseDate": "2026-10-16",
-      "name": "30th CELEBRATION カードセット",
-      "category": "その他の商品",
-      "aliases": [
-        "30th CELEBRATION カードセット",
-        "30周年 カードセット",
-        "御三家カードセット",
-        "フシギダネ ヒトカゲ ゼニガメ カードセット",
-        "チコリータ ヒノアラシ ワニノコ カードセット",
-        "キモリ アチャモ ミズゴロウ カードセット",
-        "ナエトル ヒコザル ポッチャマ カードセット",
-        "ツタージャ ポカブ ミジュマル カードセット",
-        "ハリマロン フォッコ ケロマツ カードセット",
-        "モクロー ニャビー アシマリ カードセット",
-        "サルノリ ヒバニー メッソン カードセット",
-        "ニャオハ ホゲータ クワッス カードセット"
-      ],
-      "officialUrl": "https://www.30th.pokemon-card.com/product/goods-01#goods-shield-07",
-      "priceYen": 1200,
-      "variants": [
-        "フシギダネ・ヒトカゲ・ゼニガメ",
-        "チコリータ・ヒノアラシ・ワニノコ",
-        "キモリ・アチャモ・ミズゴロウ",
-        "ナエトル・ヒコザル・ポッチャマ",
-        "ツタージャ・ポカブ・ミジュマル",
-        "ハリマロン・フォッコ・ケロマツ",
-        "モクロー・ニャビー・アシマリ",
-        "サルノリ・ヒバニー・メッソン",
-        "ニャオハ・ホゲータ・クワッス"
-      ],
-      "imagePath": "./assets/product-images/cardset-30th-official.webp",
-      "imageVerified": true,
-      "imageStatus": "official-verified",
-      "imageVerifiedAt": "2026-07-12T17:45:00+09:00"
+      "imageStatus": "official-product-list"
     },
     {
       "id": "pcg-2026-10-16-22b4036410c8",
@@ -339,16 +40,14 @@
       "releaseDate": "2026-10-16",
       "name": "30th CELEBRATION カードセット キモリ・アチャモ・ミズゴロウ",
       "category": "その他の商品",
+      "officialUrl": "https://www.30th.pokemon-card.com/product/cardset",
+      "imagePath": "https://www.pokemon-card.com/products/2026/images/30th_cardset_kimori_atyamo_mizugorou.jpg",
+      "priceYen": 1200,
       "aliases": [
         "30th CELEBRATION カードセット キモリ・アチャモ・ミズゴロウ"
       ],
-      "officialUrl": "https://www.30th.pokemon-card.com/product/cardset",
-      "priceYen": 1200,
-      "imagePath": "./assets/product-images/auto-2026-10-16-bcb2dbf10478.webp",
       "imageVerified": true,
-      "imageStatus": "official-verified",
-      "imageVerifiedAt": "2026-07-12T21:32:52.736Z",
-      "autoManaged": true
+      "imageStatus": "official-product-list"
     },
     {
       "id": "pcg-2026-10-16-9e10fea11569",
@@ -356,16 +55,14 @@
       "releaseDate": "2026-10-16",
       "name": "30th CELEBRATION カードセット サルノリ・ヒバニー・メッソン",
       "category": "その他の商品",
+      "officialUrl": "https://www.30th.pokemon-card.com/product/cardset",
+      "imagePath": "https://www.pokemon-card.com/products/2026/images/30th_cardset_sarunori_hibani-_messonn.jpg",
+      "priceYen": 1200,
       "aliases": [
         "30th CELEBRATION カードセット サルノリ・ヒバニー・メッソン"
       ],
-      "officialUrl": "https://www.30th.pokemon-card.com/product/cardset",
-      "priceYen": 1200,
-      "imagePath": "./assets/product-images/auto-2026-10-16-fa1b6e93ec0d.webp",
       "imageVerified": true,
-      "imageStatus": "official-verified",
-      "imageVerifiedAt": "2026-07-12T21:32:52.736Z",
-      "autoManaged": true
+      "imageStatus": "official-product-list"
     },
     {
       "id": "pcg-2026-10-16-e4038b3d7233",
@@ -373,16 +70,14 @@
       "releaseDate": "2026-10-16",
       "name": "30th CELEBRATION カードセット チコリータ・ヒノアラシ・ワニノコ",
       "category": "その他の商品",
+      "officialUrl": "https://www.30th.pokemon-card.com/product/cardset",
+      "imagePath": "https://www.pokemon-card.com/products/2026/images/30th_cardset_tikori-ta_hinoarasi_waninoko.jpg",
+      "priceYen": 1200,
       "aliases": [
         "30th CELEBRATION カードセット チコリータ・ヒノアラシ・ワニノコ"
       ],
-      "officialUrl": "https://www.30th.pokemon-card.com/product/cardset",
-      "priceYen": 1200,
-      "imagePath": "./assets/product-images/auto-2026-10-16-37869aa2effb.webp",
       "imageVerified": true,
-      "imageStatus": "official-verified",
-      "imageVerifiedAt": "2026-07-12T21:32:52.736Z",
-      "autoManaged": true
+      "imageStatus": "official-product-list"
     },
     {
       "id": "pcg-2026-10-16-cdd2b83a66e5",
@@ -390,16 +85,14 @@
       "releaseDate": "2026-10-16",
       "name": "30th CELEBRATION カードセット ツタージャ・ポカブ・ミジュマル",
       "category": "その他の商品",
+      "officialUrl": "https://www.30th.pokemon-card.com/product/cardset",
+      "imagePath": "https://www.pokemon-card.com/products/2026/images/30th_cardset_tutaja_pokabu_mijumaru.jpg",
+      "priceYen": 1200,
       "aliases": [
         "30th CELEBRATION カードセット ツタージャ・ポカブ・ミジュマル"
       ],
-      "officialUrl": "https://www.30th.pokemon-card.com/product/cardset",
-      "priceYen": 1200,
-      "imagePath": "./assets/product-images/auto-2026-10-16-e39a11d99857.webp",
       "imageVerified": true,
-      "imageStatus": "official-verified",
-      "imageVerifiedAt": "2026-07-12T21:32:52.736Z",
-      "autoManaged": true
+      "imageStatus": "official-product-list"
     },
     {
       "id": "pcg-2026-10-16-c7c7b122cb22",
@@ -407,16 +100,14 @@
       "releaseDate": "2026-10-16",
       "name": "30th CELEBRATION カードセット ナエトル・ヒコザル・ポッチャマ",
       "category": "その他の商品",
+      "officialUrl": "https://www.30th.pokemon-card.com/product/cardset",
+      "imagePath": "https://www.pokemon-card.com/products/2026/images/30th_cardset_naetol_hikozaru_pottyama.jpg",
+      "priceYen": 1200,
       "aliases": [
         "30th CELEBRATION カードセット ナエトル・ヒコザル・ポッチャマ"
       ],
-      "officialUrl": "https://www.30th.pokemon-card.com/product/cardset",
-      "priceYen": 1200,
-      "imagePath": "./assets/product-images/auto-2026-10-16-192b8d4d8608.webp",
       "imageVerified": true,
-      "imageStatus": "official-verified",
-      "imageVerifiedAt": "2026-07-12T21:32:52.736Z",
-      "autoManaged": true
+      "imageStatus": "official-product-list"
     },
     {
       "id": "pcg-2026-10-16-ed0ae007ed8e",
@@ -424,16 +115,14 @@
       "releaseDate": "2026-10-16",
       "name": "30th CELEBRATION カードセット ニャオハ・ホゲータ・クワッス",
       "category": "その他の商品",
+      "officialUrl": "https://www.30th.pokemon-card.com/product/cardset",
+      "imagePath": "https://www.pokemon-card.com/products/2026/images/30th_cardset_nyaoha_hogeta_kuwassu.jpg",
+      "priceYen": 1200,
       "aliases": [
         "30th CELEBRATION カードセット ニャオハ・ホゲータ・クワッス"
       ],
-      "officialUrl": "https://www.30th.pokemon-card.com/product/cardset",
-      "priceYen": 1200,
-      "imagePath": "./assets/product-images/auto-2026-10-16-f157d5320ecf.webp",
       "imageVerified": true,
-      "imageStatus": "official-verified",
-      "imageVerifiedAt": "2026-07-12T21:32:52.736Z",
-      "autoManaged": true
+      "imageStatus": "official-product-list"
     },
     {
       "id": "pcg-2026-10-16-96730e438199",
@@ -441,16 +130,14 @@
       "releaseDate": "2026-10-16",
       "name": "30th CELEBRATION カードセット ハリマロン・フォッコ・ケロマツ",
       "category": "その他の商品",
+      "officialUrl": "https://www.30th.pokemon-card.com/product/cardset",
+      "imagePath": "https://www.pokemon-card.com/products/2026/images/30th_cardset_harimaron_fokko_keromatsu.jpg",
+      "priceYen": 1200,
       "aliases": [
         "30th CELEBRATION カードセット ハリマロン・フォッコ・ケロマツ"
       ],
-      "officialUrl": "https://www.30th.pokemon-card.com/product/cardset",
-      "priceYen": 1200,
-      "imagePath": "./assets/product-images/auto-2026-10-16-c568c071616e.webp",
       "imageVerified": true,
-      "imageStatus": "official-verified",
-      "imageVerifiedAt": "2026-07-12T21:32:52.736Z",
-      "autoManaged": true
+      "imageStatus": "official-product-list"
     },
     {
       "id": "pcg-2026-10-16-b028a10fa4fc",
@@ -458,16 +145,14 @@
       "releaseDate": "2026-10-16",
       "name": "30th CELEBRATION カードセット フシギダネ・ヒトカゲ・ゼニガメ",
       "category": "その他の商品",
+      "officialUrl": "https://www.30th.pokemon-card.com/product/cardset",
+      "imagePath": "https://www.pokemon-card.com/products/2026/images/30thcardset_husigidane_hitokage_zenigame.jpg",
+      "priceYen": 1200,
       "aliases": [
         "30th CELEBRATION カードセット フシギダネ・ヒトカゲ・ゼニガメ"
       ],
-      "officialUrl": "https://www.30th.pokemon-card.com/product/cardset",
-      "priceYen": 1200,
-      "imagePath": "./assets/product-images/auto-2026-10-16-6237fac2a5be.webp",
       "imageVerified": true,
-      "imageStatus": "official-verified",
-      "imageVerifiedAt": "2026-07-12T21:32:52.736Z",
-      "autoManaged": true
+      "imageStatus": "official-product-list"
     },
     {
       "id": "pcg-2026-10-16-428a6182cbcf",
@@ -475,16 +160,14 @@
       "releaseDate": "2026-10-16",
       "name": "30th CELEBRATION カードセット モクロー・ニャビー・アシマリ",
       "category": "その他の商品",
+      "officialUrl": "https://www.30th.pokemon-card.com/product/cardset",
+      "imagePath": "https://www.pokemon-card.com/products/2026/images/30th_cardset_mokuro_nyaby_asimari.jpg",
+      "priceYen": 1200,
       "aliases": [
         "30th CELEBRATION カードセット モクロー・ニャビー・アシマリ"
       ],
-      "officialUrl": "https://www.30th.pokemon-card.com/product/cardset",
-      "priceYen": 1200,
-      "imagePath": "./assets/product-images/auto-2026-10-16-5c809ac84780.webp",
       "imageVerified": true,
-      "imageStatus": "official-verified",
-      "imageVerifiedAt": "2026-07-12T21:32:52.736Z",
-      "autoManaged": true
+      "imageStatus": "official-product-list"
     },
     {
       "id": "pcg-2026-09-16-002",
@@ -492,52 +175,34 @@
       "releaseDate": "2026-09-16",
       "name": "30th CELEBRATION FUTURISTIC BOX",
       "category": "その他の商品",
+      "officialUrl": "https://www.30th.pokemon-card.com/product/furbox",
+      "imagePath": "https://www.pokemon-card.com/products/2026/images/furbox.jpg",
+      "priceYen": 27500,
       "aliases": [
+        "30th CELEBRATION FUTURISTIC BOX",
         "FUTURISTIC BOX",
-        "30th FUTURISTIC BOX",
-        "30th CELEBRATION FUTURISTIC BOX"
+        "30th FUTURISTIC BOX"
       ],
-      "officialUrl": "https://www.30th.pokemon-card.com/product/goods-01#goods-shield-07",
-      "imagePath": "./assets/product-images/futuristic-box-official.webp",
       "imageVerified": true,
-      "imageStatus": "official-verified",
-      "imageVerifiedAt": "2026-07-12T17:45:00+09:00",
-      "priceYen": 27500
+      "imageStatus": "official-product-list"
     },
     {
       "id": "pcg-2026-09-16-003",
       "year": 2026,
       "releaseDate": "2026-09-16",
       "name": "30th CELEBRATION プレミアムデッキセット エーフィ・ブラッキー",
-      "category": "その他の商品",
+      "category": "構築デッキ",
+      "officialUrl": "https://www.30th.pokemon-card.com/product/mf",
+      "imagePath": "https://www.pokemon-card.com/products/2026/images/mfbox.jpg",
+      "priceYen": 6200,
       "aliases": [
+        "30th CELEBRATION プレミアムデッキセット エーフィ・ブラッキー",
         "プレミアムデッキセット エーフィ・ブラッキー",
         "エーフィ・ブラッキー",
         "プレミアムデッキセット エーフィ ブラッキー"
       ],
-      "officialUrl": "https://www.30th.pokemon-card.com/product/goods-01#goods-shield-07",
-      "priceYen": 6200,
-      "imagePath": "./assets/product-images/premium-deck-espeon-umbreon-official.webp",
       "imageVerified": true,
-      "imageStatus": "official-verified",
-      "imageVerifiedAt": "2026-07-12T17:45:00+09:00"
-    },
-    {
-      "id": "pcg-2026-09-16-abf859fe1dc4",
-      "year": 2026,
-      "releaseDate": "2026-09-16",
-      "name": "プレミアムデッキセット",
-      "category": "その他の商品",
-      "aliases": [
-        "プレミアムデッキセット"
-      ],
-      "officialUrl": "https://www.30th.pokemon-card.com/product/mf",
-      "priceYen": 6200,
-      "imagePath": "./assets/product-images/auto-2026-09-16-795df4ca91aa.webp",
-      "imageVerified": true,
-      "imageStatus": "official-verified",
-      "imageVerifiedAt": "2026-10-03T09:00:26.515Z",
-      "autoManaged": true
+      "imageStatus": "official-product-list"
     },
     {
       "id": "pcg-2026-09-16-001",
@@ -545,111 +210,17 @@
       "releaseDate": "2026-09-16",
       "name": "拡張パック 30th CELEBRATION",
       "category": "拡張パック",
+      "officialUrl": "https://www.30th.pokemon-card.com/product/m6a",
+      "imagePath": "https://www.pokemon-card.com/products/2026/images/30th_celebration.jpg",
+      "priceYen": 360,
       "aliases": [
+        "拡張パック 30th CELEBRATION",
         "30th CELEBRATION",
         "30周年",
-        "30th",
-        "拡張パック 30th CELEBRATION"
+        "30th"
       ],
-      "officialUrl": "https://www.30th.pokemon-card.com/product/goods-01#goods-shield-07",
-      "imagePath": "./assets/product-images/30th-celebration.webp",
       "imageVerified": true,
-      "imageStatus": "official-verified",
-      "imageVerifiedAt": "2026-07-12T17:45:00+09:00",
-      "priceYen": 1800
-    },
-    {
-      "id": "pcg-2026-09-16-8d40ada1e4c8",
-      "year": 2026,
-      "releaseDate": "2026-09-16",
-      "name": "拡張パック 30th CELEBRATIONに収録されるFURのミュウ ex やミュウツー ex と同じく、グラフィックアーティストのYOSHIROTTEN氏がイラストを制作",
-      "category": "拡張パック",
-      "aliases": [
-        "拡張パック 30th CELEBRATIONに収録されるFURのミュウ ex やミュウツー ex と同じく、グラフィックアーティストのYOSHIROTTEN氏がイラストを制作",
-        "30th CELEBRATIONに収録されるFURのミュウ ex やミュウツー ex と同じく、グラフィックアーティストのYOSHIROTTEN氏がイラストを制作"
-      ],
-      "officialUrl": "https://www.30th.pokemon-card.com/product/furbox",
-      "priceYen": 27500,
-      "imagePath": "./assets/product-images/auto-2026-09-16-298d3302b4cc.webp",
-      "imageVerified": true,
-      "imageStatus": "official-verified",
-      "imageVerifiedAt": "2026-10-03T09:00:26.515Z",
-      "autoManaged": true
-    },
-    {
-      "id": "pcg-2026-09-16-d5d636da4fa8",
-      "year": 2026,
-      "releaseDate": "2026-09-16",
-      "name": "拡張パック 30th CELEBRATIONに収録されるピカチュウのカードをデザインに使用したショッピングバッグが登場",
-      "category": "拡張パック",
-      "aliases": [
-        "拡張パック 30th CELEBRATIONに収録されるピカチュウのカードをデザインに使用したショッピングバッグが登場",
-        "30th CELEBRATIONに収録されるピカチュウのカードをデザインに使用したショッピングバッグが登場"
-      ],
-      "officialUrl": "https://www.30th.pokemon-card.com/product/goods-05",
-      "priceYen": 400,
-      "imagePath": "./assets/product-images/auto-2026-09-16-b1b4bb12a3a1.webp",
-      "imageVerified": true,
-      "imageStatus": "official-verified",
-      "imageVerifiedAt": "2026-10-03T09:00:26.515Z",
-      "autoManaged": true
-    },
-    {
-      "id": "pcg-2026-08-27-1f406cd8052f",
-      "year": 2026,
-      "releaseDate": "2026-08-27",
-      "name": "拡張パック スターバース",
-      "category": "拡張パック",
-      "aliases": [
-        "拡張パック スターバース",
-        "スターバース"
-      ],
-      "officialUrl": "https://www.pokemon-card.com/info/005610.html",
-      "priceYen": 1800,
-      "imagePath": "./assets/product-images/auto-2026-08-27-f718ba67248e.png",
-      "imageVerified": true,
-      "imageStatus": "official-verified",
-      "imageVerifiedAt": "2026-10-03T09:00:26.515Z",
-      "autoManaged": true
-    },
-    {
-      "id": "pcg-2026-03-13-c5662a9d8878",
-      "year": 2026,
-      "releaseDate": "2026-08-27",
-      "name": "強化拡張パック ポケモンカード151",
-      "category": "拡張パック",
-      "aliases": [
-        "強化拡張パック ポケモンカード151",
-        "ポケモンカード151"
-      ],
-      "officialUrl": "https://www.pokemon-card.com/info/005610.html",
-      "priceYen": 1800,
-      "imagePath": "./assets/product-images/auto-2026-03-13-f718ba67248e.png",
-      "imageVerified": true,
-      "imageStatus": "official-verified",
-      "imageVerifiedAt": "2026-07-12T21:32:52.736Z",
-      "autoManaged": true
-    },
-    {
-      "id": "pcg-2026-07-31-starter-ex-group",
-      "year": 2026,
-      "releaseDate": "2026-07-31",
-      "name": "スターターセットex 3種",
-      "category": "構築デッキ",
-      "aliases": [
-        "スターターセットex",
-        "スターターセットex3種",
-        "スターターセットex 3種",
-        "新スターターセットex 3種",
-        "3種"
-      ],
-      "officialUrl": "https://www.pokemon-card.com/info/#newsTab_pro",
-      "imagePath": "./assets/product-images/auto-2026-07-31-e12ae115043b.jpg",
-      "imageVerified": true,
-      "imageStatus": "official-verified",
-      "imageVerifiedAt": "2026-07-21T04:50:00.000Z",
-      "autoManaged": false,
-      "curatedGroup": true
+      "imageStatus": "official-product-list"
     },
     {
       "id": "pcg-2026-07-31-005",
@@ -657,51 +228,16 @@
       "releaseDate": "2026-07-31",
       "name": "スターターセットex イーブイex",
       "category": "構築デッキ",
+      "officialUrl": "https://www.pokemon-card.com/ex/me/#mee",
+      "imagePath": "https://www.pokemon-card.com/products/2026/images/starterset_i-vui.jpg",
+      "priceYen": 1800,
       "aliases": [
-        "スターターセット イーブイex",
         "スターターセットex イーブイex",
+        "スターターセット イーブイex",
         "イーブイex"
       ],
-      "officialUrl": "https://www.pokemon-card.com/ex/me/",
-      "imagePath": "./assets/product-images/starter-eevee-official.webp",
       "imageVerified": true,
-      "imageStatus": "official-verified",
-      "imageVerifiedAt": "2026-07-12T17:45:00+09:00",
-      "priceYen": 1800
-    },
-    {
-      "id": "pcg-2026-07-31-aab3b219b66a",
-      "year": 2026,
-      "releaseDate": "2026-07-31",
-      "name": "スターターセットex イーブイexでポケカを始めよう",
-      "category": "構築デッキ",
-      "aliases": [
-        "スターターセットex イーブイexでポケカを始めよう",
-        "イーブイexでポケカを始めよう"
-      ],
-      "officialUrl": "https://www.pokemon-card.com/ex/me/",
-      "imagePath": "./assets/product-images/auto-2026-07-31-ce43c5201533.png",
-      "imageVerified": true,
-      "imageStatus": "official-verified",
-      "imageVerifiedAt": "2026-10-03T09:00:26.515Z",
-      "autoManaged": true
-    },
-    {
-      "id": "pcg-2026-07-31-d29229162c0c",
-      "year": 2026,
-      "releaseDate": "2026-07-31",
-      "name": "スターターセットex イーブイexで遊ぼう",
-      "category": "構築デッキ",
-      "aliases": [
-        "スターターセットex イーブイexで遊ぼう",
-        "イーブイexで遊ぼう"
-      ],
-      "officialUrl": "https://www.pokemon-card.com/ex/me/",
-      "imagePath": "./assets/product-images/auto-2026-07-31-13cc1cc16b69.png",
-      "imageVerified": true,
-      "imageStatus": "official-verified",
-      "imageVerifiedAt": "2026-10-03T09:00:26.515Z",
-      "autoManaged": true
+      "imageStatus": "official-product-list"
     },
     {
       "id": "pcg-2026-07-31-006",
@@ -709,7 +245,11 @@
       "releaseDate": "2026-07-31",
       "name": "スターターセットex ゾロア＆ゾロアークex",
       "category": "構築デッキ",
+      "officialUrl": "https://www.pokemon-card.com/ex/me/#mez",
+      "imagePath": "https://www.pokemon-card.com/products/2026/images/starterset_zoroa_zoroark.jpg",
+      "priceYen": 1800,
       "aliases": [
+        "スターターセットex ゾロア＆ゾロアークex",
         "ゾロア＆ゾロアークex",
         "ゾロアークex スターター",
         "スターターセットex ゾロア&ゾロアークex",
@@ -717,46 +257,8 @@
         "スターターセット ex ゾロア＆ゾロアーク ex",
         "ex ゾロア＆ゾロアーク ex"
       ],
-      "officialUrl": "https://www.pokemon-card.com/ex/me/",
-      "imagePath": "./assets/product-images/starter-zoroark-official.webp",
       "imageVerified": true,
-      "imageStatus": "official-verified",
-      "imageVerifiedAt": "2026-07-12T17:45:00+09:00",
-      "priceYen": 1800
-    },
-    {
-      "id": "pcg-2026-07-31-28bfe2e47f6c",
-      "year": 2026,
-      "releaseDate": "2026-07-31",
-      "name": "スターターセットex ゾロア＆ゾロアークexでポケカを始めよう",
-      "category": "構築デッキ",
-      "aliases": [
-        "スターターセットex ゾロア＆ゾロアークexでポケカを始めよう",
-        "ゾロア＆ゾロアークexでポケカを始めよう"
-      ],
-      "officialUrl": "https://www.pokemon-card.com/ex/me/",
-      "imagePath": "./assets/product-images/auto-2026-07-31-148537dc2afe.png",
-      "imageVerified": true,
-      "imageStatus": "official-verified",
-      "imageVerifiedAt": "2026-10-03T09:00:26.515Z",
-      "autoManaged": true
-    },
-    {
-      "id": "pcg-2026-07-31-a8c1bc06e0b0",
-      "year": 2026,
-      "releaseDate": "2026-07-31",
-      "name": "スターターセットex ゾロア＆ゾロアークexで遊ぼう",
-      "category": "構築デッキ",
-      "aliases": [
-        "スターターセットex ゾロア＆ゾロアークexで遊ぼう",
-        "ゾロア＆ゾロアークexで遊ぼう"
-      ],
-      "officialUrl": "https://www.pokemon-card.com/ex/me/",
-      "imagePath": "./assets/product-images/auto-2026-07-31-36e8eb13c580.png",
-      "imageVerified": true,
-      "imageStatus": "official-verified",
-      "imageVerifiedAt": "2026-10-03T09:00:26.515Z",
-      "autoManaged": true
+      "imageStatus": "official-product-list"
     },
     {
       "id": "pcg-2026-07-31-007",
@@ -764,7 +266,11 @@
       "releaseDate": "2026-07-31",
       "name": "スターターセットex ニャオハ＆マスカーニャex",
       "category": "構築デッキ",
+      "officialUrl": "https://www.pokemon-card.com/ex/me/#mem",
+      "imagePath": "https://www.pokemon-card.com/products/2026/images/starterset_nyaoha_masuka-nya.jpg",
+      "priceYen": 1800,
       "aliases": [
+        "スターターセットex ニャオハ＆マスカーニャex",
         "ニャオハ＆マスカーニャex",
         "マスカーニャex スターター",
         "スターターセットex ニャオハ&マスカーニャex",
@@ -772,63 +278,8 @@
         "スターターセット ex ニャオハ＆マスカーニャ ex",
         "ex ニャオハ＆マスカーニャ ex"
       ],
-      "officialUrl": "https://www.pokemon-card.com/ex/me/",
-      "imagePath": "./assets/product-images/starter-meowscarada-official.webp",
       "imageVerified": true,
-      "imageStatus": "official-verified",
-      "imageVerifiedAt": "2026-07-12T17:45:00+09:00",
-      "priceYen": 1800
-    },
-    {
-      "id": "pcg-2026-07-31-a9d0ba28bba0",
-      "year": 2026,
-      "releaseDate": "2026-07-31",
-      "name": "スターターセットex ニャオハ＆マスカーニャexでポケカを始めよう",
-      "category": "構築デッキ",
-      "aliases": [
-        "スターターセットex ニャオハ＆マスカーニャexでポケカを始めよう",
-        "ニャオハ＆マスカーニャexでポケカを始めよう"
-      ],
-      "officialUrl": "https://www.pokemon-card.com/ex/me/",
-      "imagePath": "./assets/product-images/auto-2026-07-31-ee8feecfddab.png",
-      "imageVerified": true,
-      "imageStatus": "official-verified",
-      "imageVerifiedAt": "2026-10-03T09:00:26.515Z",
-      "autoManaged": true
-    },
-    {
-      "id": "pcg-2026-07-31-d17f5a1294d2",
-      "year": 2026,
-      "releaseDate": "2026-07-31",
-      "name": "スターターセットex ニャオハ＆マスカーニャexで遊ぼう",
-      "category": "構築デッキ",
-      "aliases": [
-        "スターターセットex ニャオハ＆マスカーニャexで遊ぼう",
-        "ニャオハ＆マスカーニャexで遊ぼう"
-      ],
-      "officialUrl": "https://www.pokemon-card.com/ex/me/",
-      "imagePath": "./assets/product-images/auto-2026-07-31-18c5d62566c3.png",
-      "imageVerified": true,
-      "imageStatus": "official-verified",
-      "imageVerifiedAt": "2026-10-03T09:00:26.515Z",
-      "autoManaged": true
-    },
-    {
-      "id": "pcg-2026-07-31-abf0604024de",
-      "year": 2026,
-      "releaseDate": "2026-07-31",
-      "name": "スターターセットexでバトルを楽しもう",
-      "category": "構築デッキ",
-      "aliases": [
-        "スターターセットexでバトルを楽しもう",
-        "でバトルを楽しもう"
-      ],
-      "officialUrl": "https://www.pokemon-card.com/ex/me/",
-      "imagePath": "./assets/product-images/auto-2026-07-31-f07f3de17d0a.png",
-      "imageVerified": true,
-      "imageStatus": "official-verified",
-      "imageVerifiedAt": "2026-10-03T09:00:26.515Z",
-      "autoManaged": true
+      "imageStatus": "official-product-list"
     },
     {
       "id": "pcg-2026-07-31-004",
@@ -836,50 +287,48 @@
       "releaseDate": "2026-07-31",
       "name": "拡張パック ストームエメラルダ",
       "category": "拡張パック",
+      "officialUrl": "https://www.pokemon-card.com/ex/m6/",
+      "imagePath": "https://www.pokemon-card.com/products/2026/images/stormemeralda.jpg",
+      "priceYen": 200,
       "aliases": [
+        "拡張パック ストームエメラルダ",
         "ストームエメラルダ",
-        "ストエメ",
-        "拡張パック ストームエメラルダ"
+        "ストエメ"
       ],
-      "officialUrl": "https://www.pokemon-card.com/info/#newsTab_pro",
-      "imagePath": "./assets/product-images/storm-emerald.webp",
       "imageVerified": true,
-      "imageStatus": "official-verified",
-      "imageVerifiedAt": "2026-07-12T17:45:00+09:00"
+      "imageStatus": "official-product-list"
     },
     {
-      "id": "pcg-2026-07-31-d7b6bc47815b",
+      "id": "pcg-2026-05-22-008",
       "year": 2026,
-      "releaseDate": "2026-07-31",
-      "name": "拡張パック ストームエメラルダに基本エネルギーのカードは収録されません",
+      "releaseDate": "2026-05-22",
+      "name": "拡張パック アビスアイ",
       "category": "拡張パック",
+      "officialUrl": "https://www.pokemon-card.com/ex/m5/",
+      "imagePath": "https://www.pokemon-card.com/products/2026/images/abisueye.jpg",
+      "priceYen": 200,
       "aliases": [
-        "拡張パック ストームエメラルダに基本エネルギーのカードは収録されません",
-        "ストームエメラルダに基本エネルギーのカードは収録されません"
+        "拡張パック アビスアイ",
+        "アビスアイ"
       ],
-      "officialUrl": "https://www.pokemon-card.com/ex/m6/",
-      "imagePath": "./assets/product-images/auto-2026-07-31-f4b2192ded3c.png",
       "imageVerified": true,
-      "imageStatus": "official-verified",
-      "imageVerifiedAt": "2026-10-03T09:00:26.515Z",
-      "autoManaged": true
+      "imageStatus": "official-product-list"
     },
     {
-      "id": "pcg-2026-07-31-218b0e1ceadd",
+      "id": "pcg-2026-03-13-009",
       "year": 2026,
-      "releaseDate": "2026-07-31",
-      "name": "拡張パックを開封して、その場で構築したデッキで対戦する、ポケモンカードゲームの遊び方の1つ",
+      "releaseDate": "2026-03-13",
+      "name": "拡張パック ニンジャスピナー",
       "category": "拡張パック",
+      "officialUrl": "https://www.pokemon-card.com/ex/m4/",
+      "imagePath": "https://www.pokemon-card.com/products/2026/images/m4pkg.jpg",
+      "priceYen": 180,
       "aliases": [
-        "拡張パックを開封して、その場で構築したデッキで対戦する、ポケモンカードゲームの遊び方の1つ",
-        "を開封して、その場で構築したデッキで対戦する、ポケモンカードゲームの遊び方の1つ"
+        "拡張パック ニンジャスピナー",
+        "ニンジャスピナー"
       ],
-      "officialUrl": "https://www.pokemon-card.com/ex/m6/",
-      "imagePath": "./assets/product-images/auto-2026-07-31-f4b2192ded3c.png",
       "imageVerified": true,
-      "imageStatus": "official-verified",
-      "imageVerifiedAt": "2026-10-03T09:00:26.515Z",
-      "autoManaged": true
+      "imageStatus": "official-product-list"
     },
     {
       "id": "pcg-2026-01-23-012",
@@ -887,14 +336,50 @@
       "releaseDate": "2026-01-23",
       "name": "スペシャルカードセット メガエルレイドex",
       "category": "その他の商品",
+      "officialUrl": "https://www.pokemon-card.com/ex/m3/#anchor-release",
+      "imagePath": "https://www.pokemon-card.com/products/2025/images/m3_bundle.jpg",
+      "priceYen": 1980,
       "aliases": [
+        "スペシャルカードセット メガエルレイドex",
         "メガエルレイドex スペシャルカードセット"
       ],
-      "officialUrl": "https://www.pokemon-card.com/ex/m3/",
-      "imagePath": "./assets/product-images/mega-gallade-special-set.webp",
       "imageVerified": true,
-      "imageStatus": "official-verified",
-      "imageVerifiedAt": "2026-07-12T17:45:00+09:00"
+      "imageStatus": "official-product-list"
+    },
+    {
+      "id": "pcg-2026-01-23-011",
+      "year": 2026,
+      "releaseDate": "2026-01-23",
+      "name": "拡張パック ムニキスゼロ",
+      "category": "拡張パック",
+      "officialUrl": "https://www.pokemon-card.com/ex/m3",
+      "imagePath": "https://www.pokemon-card.com/products/2025/images/m3.jpg",
+      "priceYen": 180,
+      "aliases": [
+        "拡張パック ムニキスゼロ",
+        "ムニキスゼロ",
+        "ムニキス"
+      ],
+      "imageVerified": true,
+      "imageStatus": "official-product-list"
+    },
+    {
+      "id": "pcg-2025-12-19-013",
+      "year": 2025,
+      "releaseDate": "2025-12-19",
+      "name": "スタートデッキ100 バトルコレクション",
+      "category": "構築デッキ",
+      "officialUrl": "https://www.pokemon-card.com/ex/mc",
+      "imagePath": "https://www.pokemon-card.com/products/2025/images/mc.jpg",
+      "priceYen": 891,
+      "aliases": [
+        "スタートデッキ100 バトルコレクション",
+        "スタートデッキ100",
+        "スタデ100",
+        "バトルコレクション"
+      ],
+      "imageVerified": true,
+      "imageStatus": "official-product-list"
     },
     {
       "id": "pcg-2025-11-28-014",
@@ -902,16 +387,17 @@
       "releaseDate": "2025-11-28",
       "name": "ハイクラスパック MEGAドリームex",
       "category": "拡張パック",
+      "officialUrl": "https://www.pokemon-card.com/ex/m2a",
+      "imagePath": "https://www.pokemon-card.com/products/2025/images/m2a.jpg",
+      "priceYen": 550,
       "aliases": [
+        "ハイクラスパック MEGAドリームex",
         "MEGAドリームex",
         "メガドリームex",
         "メガドリ"
       ],
-      "officialUrl": "https://www.pokemon-card.com/products/index.html?keyword=MEGA%E3%83%89%E3%83%AA%E3%83%BC%E3%83%A0ex",
-      "imagePath": "./assets/product-images/mega-dream-ex.webp",
       "imageVerified": true,
-      "imageStatus": "official-verified",
-      "imageVerifiedAt": "2026-07-12T17:45:00+09:00"
+      "imageStatus": "official-product-list"
     },
     {
       "id": "pcg-2025-09-26-015",
@@ -919,15 +405,16 @@
       "releaseDate": "2025-09-26",
       "name": "拡張パック インフェルノX",
       "category": "拡張パック",
+      "officialUrl": "https://www.pokemon-card.com/ex/m2/",
+      "imagePath": "https://www.pokemon-card.com/products/2025/images/M2.jpg",
+      "priceYen": 180,
       "aliases": [
+        "拡張パック インフェルノX",
         "インフェルノX",
         "インフェルノ"
       ],
-      "officialUrl": "https://www.pokemon-card.com/products/index.html?keyword=%E3%82%A4%E3%83%B3%E3%83%95%E3%82%A7%E3%83%AB%E3%83%8EX",
-      "imagePath": "./assets/product-images/inferno-x.webp",
       "imageVerified": true,
-      "imageStatus": "official-verified",
-      "imageVerifiedAt": "2026-07-12T17:45:00+09:00"
+      "imageStatus": "official-product-list"
     },
     {
       "id": "pcg-2025-09-05-016",
@@ -935,14 +422,15 @@
       "releaseDate": "2025-09-05",
       "name": "スターターセットMEGA メガゲンガーex",
       "category": "構築デッキ",
+      "officialUrl": "https://www.pokemon-card.com/info/005175.html",
+      "imagePath": "https://www.pokemon-card.com/products/2025/images/MBG.jpg",
+      "priceYen": 1800,
       "aliases": [
+        "スターターセットMEGA メガゲンガーex",
         "メガゲンガーex スターター"
       ],
-      "officialUrl": "https://www.pokemon-card.com/products/index.html?keyword=%E3%82%B9%E3%82%BF%E3%83%BC%E3%82%BF%E3%83%BC%E3%82%BB%E3%83%83%E3%83%88MEGA%20%E3%83%A1%E3%82%AC%E3%82%B2%E3%83%B3%E3%82%AC%E3%83%BCex",
-      "imagePath": "./assets/product-images/starter-mega-gengar-official.webp",
       "imageVerified": true,
-      "imageStatus": "official-verified",
-      "imageVerifiedAt": "2026-07-12T17:45:00+09:00"
+      "imageStatus": "official-product-list"
     },
     {
       "id": "pcg-2025-09-05-017",
@@ -950,14 +438,30 @@
       "releaseDate": "2025-09-05",
       "name": "スターターセットMEGA メガディアンシーex",
       "category": "構築デッキ",
+      "officialUrl": "https://www.pokemon-card.com/info/005175.html",
+      "imagePath": "https://www.pokemon-card.com/products/2025/images/MBD.jpg",
+      "priceYen": 1800,
       "aliases": [
+        "スターターセットMEGA メガディアンシーex",
         "メガディアンシーex スターター"
       ],
-      "officialUrl": "https://www.pokemon-card.com/products/index.html?keyword=%E3%82%B9%E3%82%BF%E3%83%BC%E3%82%BF%E3%83%BC%E3%82%BB%E3%83%83%E3%83%88MEGA%20%E3%83%A1%E3%82%AC%E3%83%87%E3%82%A3%E3%82%A2%E3%83%B3%E3%82%B7%E3%83%BCex",
-      "imagePath": "./assets/product-images/starter-mega-diancie-official.webp",
       "imageVerified": true,
-      "imageStatus": "official-verified",
-      "imageVerifiedAt": "2026-07-12T17:45:00+09:00"
+      "imageStatus": "official-product-list"
+    },
+    {
+      "id": "pcg-2025-08-01-106badec151a",
+      "year": 2025,
+      "releaseDate": "2025-08-01",
+      "name": "プレミアムトレーナーボックスMEGA",
+      "category": "その他の商品",
+      "officialUrl": "https://www.pokemon-card.com/ex/m1/",
+      "imagePath": "https://www.pokemon-card.com/products/2025/images/box_premiumboxMEGA.jpg",
+      "priceYen": 6350,
+      "aliases": [
+        "プレミアムトレーナーボックスMEGA"
+      ],
+      "imageVerified": true,
+      "imageStatus": "official-product-list"
     },
     {
       "id": "pcg-2025-08-01-019",
@@ -965,14 +469,30 @@
       "releaseDate": "2025-08-01",
       "name": "拡張パック メガシンフォニア",
       "category": "拡張パック",
+      "officialUrl": "https://www.pokemon-card.com/ex/m1/",
+      "imagePath": "https://www.pokemon-card.com/products/2025/images/M1S.jpg",
+      "priceYen": 180,
       "aliases": [
+        "拡張パック メガシンフォニア",
         "メガシンフォニア"
       ],
-      "officialUrl": "https://www.pokemon-card.com/products/index.html?keyword=%E3%83%A1%E3%82%AC%E3%82%B7%E3%83%B3%E3%83%95%E3%82%A9%E3%83%8B%E3%82%A2",
-      "imagePath": "./assets/product-images/mega-symphonia.webp",
       "imageVerified": true,
-      "imageStatus": "official-verified",
-      "imageVerifiedAt": "2026-07-12T17:45:00+09:00"
+      "imageStatus": "official-product-list"
+    },
+    {
+      "id": "pcg-2025-08-01-b9362a537e61",
+      "year": 2025,
+      "releaseDate": "2025-08-01",
+      "name": "拡張パック メガシンフォニア ポケモンセンターセット",
+      "category": "その他の商品",
+      "officialUrl": "https://www.pokemon-card.com/products/",
+      "imagePath": "https://www.pokemon-card.com/products/2025/images/staratersetto_MS.jpg",
+      "priceYen": 12800,
+      "aliases": [
+        "拡張パック メガシンフォニア ポケモンセンターセット"
+      ],
+      "imageVerified": true,
+      "imageStatus": "official-product-list"
     },
     {
       "id": "pcg-2025-08-01-018",
@@ -980,14 +500,90 @@
       "releaseDate": "2025-08-01",
       "name": "拡張パック メガブレイブ",
       "category": "拡張パック",
+      "officialUrl": "https://www.pokemon-card.com/ex/m1/",
+      "imagePath": "https://www.pokemon-card.com/products/2025/images/M1L.jpg",
+      "priceYen": 180,
       "aliases": [
+        "拡張パック メガブレイブ",
         "メガブレイブ"
       ],
-      "officialUrl": "https://www.pokemon-card.com/products/index.html?keyword=%E3%83%A1%E3%82%AC%E3%83%96%E3%83%AC%E3%82%A4%E3%83%96",
-      "imagePath": "./assets/product-images/mega-brave.webp",
       "imageVerified": true,
-      "imageStatus": "official-verified",
-      "imageVerifiedAt": "2026-07-12T17:45:00+09:00"
+      "imageStatus": "official-product-list"
+    },
+    {
+      "id": "pcg-2025-08-01-1f105b7b30b7",
+      "year": 2025,
+      "releaseDate": "2025-08-01",
+      "name": "拡張パック メガブレイブ ポケモンセンターセット",
+      "category": "その他の商品",
+      "officialUrl": "https://www.pokemon-card.com/products/",
+      "imagePath": "https://www.pokemon-card.com/products/2025/images/startersetto-_ML.jpg",
+      "priceYen": 12800,
+      "aliases": [
+        "拡張パック メガブレイブ ポケモンセンターセット"
+      ],
+      "imageVerified": true,
+      "imageStatus": "official-product-list"
+    },
+    {
+      "id": "pcg-2025-06-13-111c4e18ad79",
+      "year": 2025,
+      "releaseDate": "2025-06-13",
+      "name": "スペシャルBOX ポケモンセンタートウホク",
+      "category": "その他の商品",
+      "officialUrl": "https://www.pokemon-card.com/products/",
+      "imagePath": "https://www.pokemon-card.com/products/2025/images/special-box_touhoku.jpg",
+      "priceYen": 2090,
+      "aliases": [
+        "スペシャルBOX ポケモンセンタートウホク"
+      ],
+      "imageVerified": true,
+      "imageStatus": "official-product-list"
+    },
+    {
+      "id": "pcg-2025-06-13-96249b725b19",
+      "year": 2025,
+      "releaseDate": "2025-06-13",
+      "name": "スペシャルBOX ポケモンセンターヒロシマ",
+      "category": "その他の商品",
+      "officialUrl": "https://www.pokemon-card.com/products/",
+      "imagePath": "https://www.pokemon-card.com/products/2025/images/special-box_hiroshima.jpg",
+      "priceYen": 2090,
+      "aliases": [
+        "スペシャルBOX ポケモンセンターヒロシマ"
+      ],
+      "imageVerified": true,
+      "imageStatus": "official-product-list"
+    },
+    {
+      "id": "pcg-2025-06-13-234af6b26805",
+      "year": 2025,
+      "releaseDate": "2025-06-13",
+      "name": "スペシャルBOX ポケモンセンターフクオカ",
+      "category": "その他の商品",
+      "officialUrl": "https://www.pokemon-card.com/products/",
+      "imagePath": "https://www.pokemon-card.com/products/2025/images/special-box_fukuoka.jpg",
+      "priceYen": 2090,
+      "aliases": [
+        "スペシャルBOX ポケモンセンターフクオカ"
+      ],
+      "imageVerified": true,
+      "imageStatus": "official-product-list"
+    },
+    {
+      "id": "pcg-2025-06-06-1d790971ed95",
+      "year": 2025,
+      "releaseDate": "2025-06-06",
+      "name": "ブラックボルト・ホワイトフレア カードファイルセット",
+      "category": "その他の商品",
+      "officialUrl": "https://www.pokemon-card.com/ex/sv11/",
+      "imagePath": "https://www.pokemon-card.com/products/2025/images/sv11set.jpg",
+      "priceYen": 2640,
+      "aliases": [
+        "ブラックボルト・ホワイトフレア カードファイルセット"
+      ],
+      "imageVerified": true,
+      "imageStatus": "official-product-list"
     },
     {
       "id": "pcg-2025-06-06-022",
@@ -995,14 +591,15 @@
       "releaseDate": "2025-06-06",
       "name": "拡張パック ブラックボルト",
       "category": "拡張パック",
+      "officialUrl": "https://www.pokemon-card.com/ex/sv11/",
+      "imagePath": "https://www.pokemon-card.com/products/2025/images/sv11b.jpg",
+      "priceYen": 290,
       "aliases": [
+        "拡張パック ブラックボルト",
         "ブラックボルト"
       ],
-      "officialUrl": "https://www.pokemon-card.com/ex/sv11/index.html",
-      "imagePath": "./assets/product-images/black-bolt-official.webp",
       "imageVerified": true,
-      "imageStatus": "official-verified",
-      "imageVerifiedAt": "2026-07-12T17:45:00+09:00"
+      "imageStatus": "official-product-list"
     },
     {
       "id": "pcg-2025-06-06-023",
@@ -1010,44 +607,47 @@
       "releaseDate": "2025-06-06",
       "name": "拡張パック ホワイトフレア",
       "category": "拡張パック",
+      "officialUrl": "https://www.pokemon-card.com/ex/sv11/",
+      "imagePath": "https://www.pokemon-card.com/products/2025/images/sv11w.jpg",
+      "priceYen": 290,
       "aliases": [
+        "拡張パック ホワイトフレア",
         "ホワイトフレア"
       ],
-      "officialUrl": "https://www.pokemon-card.com/ex/sv11/index.html",
-      "imagePath": "./assets/product-images/white-flare-official.webp",
       "imageVerified": true,
-      "imageStatus": "official-verified",
-      "imageVerifiedAt": "2026-07-12T17:45:00+09:00"
+      "imageStatus": "official-product-list"
     },
     {
       "id": "pcg-2025-06-06-024",
       "year": 2025,
       "releaseDate": "2025-06-06",
       "name": "拡張パックデラックス ブラックボルト",
-      "category": "その他の商品",
+      "category": "拡張パック",
+      "officialUrl": "https://www.pokemon-card.com/ex/sv11/",
+      "imagePath": "https://www.pokemon-card.com/products/2025/images/sv11b_dx.jpg",
+      "priceYen": 1450,
       "aliases": [
+        "拡張パックデラックス ブラックボルト",
         "ブラックボルト デラックス"
       ],
-      "officialUrl": "https://www.pokemon-card.com/ex/sv11/index.html",
-      "imagePath": "./assets/product-images/deluxe-black-bolt-official.webp",
       "imageVerified": true,
-      "imageStatus": "official-verified",
-      "imageVerifiedAt": "2026-07-12T17:45:00+09:00"
+      "imageStatus": "official-product-list"
     },
     {
       "id": "pcg-2025-06-06-025",
       "year": 2025,
       "releaseDate": "2025-06-06",
       "name": "拡張パックデラックス ホワイトフレア",
-      "category": "その他の商品",
+      "category": "拡張パック",
+      "officialUrl": "https://www.pokemon-card.com/ex/sv11/",
+      "imagePath": "https://www.pokemon-card.com/products/2025/images/sv11w_dx.jpg",
+      "priceYen": 1450,
       "aliases": [
+        "拡張パックデラックス ホワイトフレア",
         "ホワイトフレア デラックス"
       ],
-      "officialUrl": "https://www.pokemon-card.com/ex/sv11/index.html",
-      "imagePath": "./assets/product-images/deluxe-white-flare-official.webp",
       "imageVerified": true,
-      "imageStatus": "official-verified",
-      "imageVerifiedAt": "2026-07-12T17:45:00+09:00"
+      "imageStatus": "official-product-list"
     },
     {
       "id": "pcg-2025-04-18-026",
@@ -1055,14 +655,15 @@
       "releaseDate": "2025-04-18",
       "name": "拡張パック ロケット団の栄光",
       "category": "拡張パック",
+      "officialUrl": "https://www.pokemon-card.com/ex/sv10/",
+      "imagePath": "https://www.pokemon-card.com/products/2025/images/sv10.jpg",
+      "priceYen": 180,
       "aliases": [
+        "拡張パック ロケット団の栄光",
         "ロケット団の栄光"
       ],
-      "officialUrl": "https://www.pokemon-card.com/products/index.html?keyword=%E3%83%AD%E3%82%B1%E3%83%83%E3%83%88%E5%9B%A3%E3%81%AE%E6%A0%84%E5%85%89",
-      "imagePath": "./assets/product-images/team-rocket-glory-official.webp",
       "imageVerified": true,
-      "imageStatus": "official-verified",
-      "imageVerifiedAt": "2026-07-12T17:45:00+09:00"
+      "imageStatus": "official-product-list"
     },
     {
       "id": "pcg-2025-03-14-027",
@@ -1070,14 +671,15 @@
       "releaseDate": "2025-03-14",
       "name": "強化拡張パック 熱風のアリーナ",
       "category": "拡張パック",
+      "officialUrl": "https://www.pokemon-card.com/products/sv/sv9a.html",
+      "imagePath": "https://www.pokemon-card.com/products/2025/images/sv9a.jpg",
+      "priceYen": 180,
       "aliases": [
+        "強化拡張パック 熱風のアリーナ",
         "熱風のアリーナ"
       ],
-      "officialUrl": "https://www.pokemon-card.com/products/index.html?keyword=%E7%86%B1%E9%A2%A8%E3%81%AE%E3%82%A2%E3%83%AA%E3%83%BC%E3%83%8A",
-      "imagePath": "./assets/product-images/heat-wind-arena.webp",
       "imageVerified": true,
-      "imageStatus": "official-verified",
-      "imageVerifiedAt": "2026-07-12T17:45:00+09:00"
+      "imageStatus": "official-product-list"
     },
     {
       "id": "pcg-2025-02-21-029",
@@ -1085,15 +687,16 @@
       "releaseDate": "2025-02-21",
       "name": "スターターセットex ダイゴのダンバル＆メタグロスex",
       "category": "構築デッキ",
+      "officialUrl": "https://www.pokemon-card.com/products/sv/svo.html",
+      "imagePath": "https://www.pokemon-card.com/products/2025/images/starterset_danbaru_metagrosu.jpg",
+      "priceYen": 1800,
       "aliases": [
+        "スターターセットex ダイゴのダンバル＆メタグロスex",
         "ダイゴのダンバル＆メタグロスex",
         "ダイゴ スターター"
       ],
-      "officialUrl": "https://www.pokemon-card.com/products/index.html?keyword=%E3%83%80%E3%82%A4%E3%82%B4%E3%81%AE%E3%83%80%E3%83%B3%E3%83%90%E3%83%AB%EF%BC%86%E3%83%A1%E3%82%BF%E3%82%B0%E3%83%AD%E3%82%B9ex",
-      "imagePath": "./assets/product-images/daigo-starter.webp",
       "imageVerified": true,
-      "imageStatus": "official-verified",
-      "imageVerifiedAt": "2026-07-12T17:45:00+09:00"
+      "imageStatus": "official-product-list"
     },
     {
       "id": "pcg-2025-02-21-028",
@@ -1101,15 +704,16 @@
       "releaseDate": "2025-02-21",
       "name": "スターターセットex マリィのモルペコ＆オーロンゲex",
       "category": "構築デッキ",
+      "officialUrl": "https://www.pokemon-card.com/products/sv/svo.html",
+      "imagePath": "https://www.pokemon-card.com/products/2025/images/starterset_morupeko_o-ronge.jpg",
+      "priceYen": 1800,
       "aliases": [
+        "スターターセットex マリィのモルペコ＆オーロンゲex",
         "マリィのモルペコ＆オーロンゲex",
         "マリィ スターター"
       ],
-      "officialUrl": "https://www.pokemon-card.com/products/index.html?keyword=%E3%83%9E%E3%83%AA%E3%82%A3%E3%81%AE%E3%83%A2%E3%83%AB%E3%83%9A%E3%82%B3%EF%BC%86%E3%82%AA%E3%83%BC%E3%83%AD%E3%83%B3%E3%82%B2ex",
-      "imagePath": "./assets/product-images/marnie-starter.webp",
       "imageVerified": true,
-      "imageStatus": "official-verified",
-      "imageVerifiedAt": "2026-07-12T17:45:00+09:00"
+      "imageStatus": "official-product-list"
     },
     {
       "id": "pcg-2025-01-24-032",
@@ -1117,14 +721,15 @@
       "releaseDate": "2025-01-24",
       "name": "コレクションファイルセット N",
       "category": "その他の商品",
+      "officialUrl": "https://www.pokemon-card.com/info/004754.html",
+      "imagePath": "https://www.pokemon-card.com/products/2024/images/collection_file_n.jpg",
+      "priceYen": 2420,
       "aliases": [
+        "コレクションファイルセット N",
         "ファイルセット N"
       ],
-      "officialUrl": "https://www.pokemon-card.com/products/index.html?keyword=%E3%82%B3%E3%83%AC%E3%82%AF%E3%82%B7%E3%83%A7%E3%83%B3%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E3%82%BB%E3%83%83%E3%83%88%20N",
-      "imagePath": "./assets/product-images/collection-file-n-official.webp",
       "imageVerified": true,
-      "imageStatus": "official-verified",
-      "imageVerifiedAt": "2026-07-12T17:45:00+09:00"
+      "imageStatus": "official-product-list"
     },
     {
       "id": "pcg-2025-01-24-033",
@@ -1132,14 +737,15 @@
       "releaseDate": "2025-01-24",
       "name": "コレクションファイルセット リーリエ",
       "category": "その他の商品",
+      "officialUrl": "https://www.pokemon-card.com/info/004754.html",
+      "imagePath": "https://www.pokemon-card.com/products/2024/images/collection_file_lillie.jpg",
+      "priceYen": 2420,
       "aliases": [
+        "コレクションファイルセット リーリエ",
         "ファイルセット リーリエ"
       ],
-      "officialUrl": "https://www.pokemon-card.com/products/index.html?keyword=%E3%82%B3%E3%83%AC%E3%82%AF%E3%82%B7%E3%83%A7%E3%83%B3%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E3%82%BB%E3%83%83%E3%83%88%20%E3%83%AA%E3%83%BC%E3%83%AA%E3%82%A8",
-      "imagePath": "./assets/product-images/collection-file-lillie-official.webp",
       "imageVerified": true,
-      "imageStatus": "official-verified",
-      "imageVerifiedAt": "2026-07-12T17:45:00+09:00"
+      "imageStatus": "official-product-list"
     },
     {
       "id": "pcg-2025-01-24-031",
@@ -1147,14 +753,15 @@
       "releaseDate": "2025-01-24",
       "name": "デッキビルドBOX バトルパートナーズ",
       "category": "その他の商品",
+      "officialUrl": "https://www.pokemon-card.com/info/004731.html",
+      "imagePath": "https://www.pokemon-card.com/products/2024/images/box_battlepartners.jpg",
+      "priceYen": 4200,
       "aliases": [
+        "デッキビルドBOX バトルパートナーズ",
         "バトルパートナーズ デッキビルドBOX"
       ],
-      "officialUrl": "https://www.pokemon-card.com/products/index.html?keyword=%E3%83%87%E3%83%83%E3%82%AD%E3%83%93%E3%83%AB%E3%83%89BOX%20%E3%83%90%E3%83%88%E3%83%AB%E3%83%91%E3%83%BC%E3%83%88%E3%83%8A%E3%83%BC%E3%82%BA",
-      "imagePath": "./assets/product-images/deck-build-box-battle-partners-official.webp",
       "imageVerified": true,
-      "imageStatus": "official-verified",
-      "imageVerifiedAt": "2026-07-12T17:45:00+09:00"
+      "imageStatus": "official-product-list"
     },
     {
       "id": "pcg-2025-01-24-030",
@@ -1162,30 +769,184 @@
       "releaseDate": "2025-01-24",
       "name": "拡張パック バトルパートナーズ",
       "category": "拡張パック",
+      "officialUrl": "https://www.pokemon-card.com/ex/sv9/",
+      "imagePath": "https://www.pokemon-card.com/products/2024/images/sv9.jpg",
+      "priceYen": 180,
       "aliases": [
+        "拡張パック バトルパートナーズ",
         "バトルパートナーズ"
       ],
-      "officialUrl": "https://www.pokemon-card.com/products/index.html?keyword=%E3%83%90%E3%83%88%E3%83%AB%E3%83%91%E3%83%BC%E3%83%88%E3%83%8A%E3%83%BC%E3%82%BA",
-      "imagePath": "./assets/product-images/battle-partners-official.webp",
       "imageVerified": true,
-      "imageStatus": "official-verified",
-      "imageVerifiedAt": "2026-07-12T17:45:00+09:00"
+      "imageStatus": "official-product-list"
     },
     {
-      "id": "pcg-2024-11-22-035",
+      "id": "pcg-2024-12-06-034",
+      "year": 2024,
+      "releaseDate": "2024-12-06",
+      "name": "ハイクラスパック テラスタルフェスex",
+      "category": "拡張パック",
+      "officialUrl": "https://www.pokemon-card.com/ex/sv8a/",
+      "imagePath": "https://www.pokemon-card.com/products/2024/images/sv8a.jpg",
+      "priceYen": 550,
+      "aliases": [
+        "ハイクラスパック テラスタルフェスex",
+        "テラスタルフェスex",
+        "テラフェス",
+        "ハイクラスパック テラスタルフェス ex",
+        "テラスタルフェス ex"
+      ],
+      "imageVerified": true,
+      "imageStatus": "official-product-list"
+    },
+    {
+      "id": "pcg-2024-11-22-45d2005bc634",
       "year": 2024,
       "releaseDate": "2024-11-22",
-      "name": "スタートデッキGenerations",
+      "name": "スタートデッキGenerations カイオーガex・バシャーモex",
       "category": "構築デッキ",
+      "officialUrl": "https://www.pokemon-card.com/ex/svm/",
+      "imagePath": "https://www.pokemon-card.com/products/2024/images/svm3.png",
+      "priceYen": 850,
       "aliases": [
-        "スタートデッキ Generations",
-        "ジェネレーションズ"
+        "スタートデッキGenerations カイオーガex・バシャーモex"
       ],
-      "officialUrl": "https://www.pokemon-card.com/products/index.html?keyword=%E3%82%B9%E3%82%BF%E3%83%BC%E3%83%88%E3%83%87%E3%83%83%E3%82%ADGenerations",
-      "imagePath": "./assets/product-images/start-deck-generations-official.webp",
       "imageVerified": true,
-      "imageStatus": "official-verified",
-      "imageVerifiedAt": "2026-07-12T17:45:00+09:00"
+      "imageStatus": "official-product-list"
+    },
+    {
+      "id": "pcg-2024-11-22-078b4b44611d",
+      "year": 2024,
+      "releaseDate": "2024-11-22",
+      "name": "スタートデッキGenerations カプ・コケコex・ミミッキュex",
+      "category": "構築デッキ",
+      "officialUrl": "https://www.pokemon-card.com/ex/svm/",
+      "imagePath": "https://www.pokemon-card.com/products/2024/images/svm7.png",
+      "priceYen": 850,
+      "aliases": [
+        "スタートデッキGenerations カプ・コケコex・ミミッキュex"
+      ],
+      "imageVerified": true,
+      "imageStatus": "official-product-list"
+    },
+    {
+      "id": "pcg-2024-11-22-cb431b66b114",
+      "year": 2024,
+      "releaseDate": "2024-11-22",
+      "name": "スタートデッキGenerations コライドンex・パルデアドオーex",
+      "category": "構築デッキ",
+      "officialUrl": "https://www.pokemon-card.com/ex/svm/",
+      "imagePath": "https://www.pokemon-card.com/products/2024/images/svm9.png",
+      "priceYen": 850,
+      "aliases": [
+        "スタートデッキGenerations コライドンex・パルデアドオーex"
+      ],
+      "imageVerified": true,
+      "imageStatus": "official-product-list"
+    },
+    {
+      "id": "pcg-2024-11-22-9e75791d609c",
+      "year": 2024,
+      "releaseDate": "2024-11-22",
+      "name": "スタートデッキGenerations ザシアンex・マホイップex",
+      "category": "構築デッキ",
+      "officialUrl": "https://www.pokemon-card.com/ex/svm/",
+      "imagePath": "https://www.pokemon-card.com/products/2024/images/svm8.png",
+      "priceYen": 850,
+      "aliases": [
+        "スタートデッキGenerations ザシアンex・マホイップex"
+      ],
+      "imageVerified": true,
+      "imageStatus": "official-product-list"
+    },
+    {
+      "id": "pcg-2024-11-22-6260a794b4fd",
+      "year": 2024,
+      "releaseDate": "2024-11-22",
+      "name": "スタートデッキGenerations スペシャルバトルセット",
+      "category": "その他の商品",
+      "officialUrl": "https://www.pokemon-card.com/ex/svm/",
+      "imagePath": "https://www.pokemon-card.com/products/2024/images/svm_set.jpg",
+      "priceYen": 4620,
+      "aliases": [
+        "スタートデッキGenerations スペシャルバトルセット"
+      ],
+      "imageVerified": true,
+      "imageStatus": "official-product-list"
+    },
+    {
+      "id": "pcg-2024-11-22-2d9435dbf681",
+      "year": 2024,
+      "releaseDate": "2024-11-22",
+      "name": "スタートデッキGenerations ゼルネアスex・オンバーンex",
+      "category": "構築デッキ",
+      "officialUrl": "https://www.pokemon-card.com/ex/svm/",
+      "imagePath": "https://www.pokemon-card.com/products/2024/images/svm6.png",
+      "priceYen": 850,
+      "aliases": [
+        "スタートデッキGenerations ゼルネアスex・オンバーンex"
+      ],
+      "imageVerified": true,
+      "imageStatus": "official-product-list"
+    },
+    {
+      "id": "pcg-2024-11-22-17ccbd394abb",
+      "year": 2024,
+      "releaseDate": "2024-11-22",
+      "name": "スタートデッキGenerations ディアルガex・ルカリオex",
+      "category": "構築デッキ",
+      "officialUrl": "https://www.pokemon-card.com/ex/svm/",
+      "imagePath": "https://www.pokemon-card.com/products/2024/images/svm4.png",
+      "priceYen": 850,
+      "aliases": [
+        "スタートデッキGenerations ディアルガex・ルカリオex"
+      ],
+      "imageVerified": true,
+      "imageStatus": "official-product-list"
+    },
+    {
+      "id": "pcg-2024-11-22-0c227565d0e3",
+      "year": 2024,
+      "releaseDate": "2024-11-22",
+      "name": "スタートデッキGenerations ピカチュウex・カビゴンex",
+      "category": "構築デッキ",
+      "officialUrl": "https://www.pokemon-card.com/ex/svm/",
+      "imagePath": "https://www.pokemon-card.com/products/2024/images/svm1.png",
+      "priceYen": 850,
+      "aliases": [
+        "スタートデッキGenerations ピカチュウex・カビゴンex"
+      ],
+      "imageVerified": true,
+      "imageStatus": "official-product-list"
+    },
+    {
+      "id": "pcg-2024-11-22-918e89efcc4d",
+      "year": 2024,
+      "releaseDate": "2024-11-22",
+      "name": "スタートデッキGenerations ルギアex・バンギラスex",
+      "category": "構築デッキ",
+      "officialUrl": "https://www.pokemon-card.com/ex/svm/",
+      "imagePath": "https://www.pokemon-card.com/products/2024/images/svm2.png",
+      "priceYen": 850,
+      "aliases": [
+        "スタートデッキGenerations ルギアex・バンギラスex"
+      ],
+      "imageVerified": true,
+      "imageStatus": "official-product-list"
+    },
+    {
+      "id": "pcg-2024-11-22-8cab3f41c48e",
+      "year": 2024,
+      "releaseDate": "2024-11-22",
+      "name": "スタートデッキGenerations レシラムex・モロバレルex",
+      "category": "構築デッキ",
+      "officialUrl": "https://www.pokemon-card.com/ex/svm/",
+      "imagePath": "https://www.pokemon-card.com/products/2024/images/svm5.png",
+      "priceYen": 850,
+      "aliases": [
+        "スタートデッキGenerations レシラムex・モロバレルex"
+      ],
+      "imageVerified": true,
+      "imageStatus": "official-product-list"
     },
     {
       "id": "pcg-2024-10-18-036",
@@ -1193,14 +954,15 @@
       "releaseDate": "2024-10-18",
       "name": "拡張パック 超電ブレイカー",
       "category": "拡張パック",
+      "officialUrl": "https://www.pokemon-card.com/ex/sv8/",
+      "imagePath": "https://www.pokemon-card.com/products/2024/images/pakku_choudenbureika.jpg",
+      "priceYen": 180,
       "aliases": [
+        "拡張パック 超電ブレイカー",
         "超電ブレイカー"
       ],
-      "officialUrl": "https://www.pokemon-card.com/products/index.html?keyword=%E8%B6%85%E9%9B%BB%E3%83%96%E3%83%AC%E3%82%A4%E3%82%AB%E3%83%BC",
-      "imagePath": "./assets/product-images/super-electric-breaker-official.webp",
       "imageVerified": true,
-      "imageStatus": "official-verified",
-      "imageVerifiedAt": "2026-07-12T17:45:00+09:00"
+      "imageStatus": "official-product-list"
     },
     {
       "id": "pcg-2024-09-13-037",
@@ -1208,14 +970,15 @@
       "releaseDate": "2024-09-13",
       "name": "強化拡張パック 楽園ドラゴーナ",
       "category": "拡張パック",
+      "officialUrl": "https://www.pokemon-card.com/products/sv/sv7a.html",
+      "imagePath": "https://www.pokemon-card.com/products/2024/images/sv7a_pillow_thumbnail.jpg",
+      "priceYen": 180,
       "aliases": [
+        "強化拡張パック 楽園ドラゴーナ",
         "楽園ドラゴーナ"
       ],
-      "officialUrl": "https://www.pokemon-card.com/products/index.html?keyword=%E6%A5%BD%E5%9C%92%E3%83%89%E3%83%A9%E3%82%B4%E3%83%BC%E3%83%8A",
-      "imagePath": "./assets/product-images/paradise-dragona.webp",
       "imageVerified": true,
-      "imageStatus": "official-verified",
-      "imageVerifiedAt": "2026-07-12T17:45:00+09:00"
+      "imageStatus": "official-product-list"
     },
     {
       "id": "pcg-2024-08-30-039",
@@ -1223,14 +986,15 @@
       "releaseDate": "2024-08-30",
       "name": "スターターセット テラスタイプ：ステラ ソウブレイズex",
       "category": "構築デッキ",
+      "officialUrl": "https://www.pokemon-card.com/products/sv/svl.html",
+      "imagePath": "https://www.pokemon-card.com/products/2024/images/soubureizu_suta-ta-dekki.jpg",
+      "priceYen": 1800,
       "aliases": [
+        "スターターセット テラスタイプ：ステラ ソウブレイズex",
         "ソウブレイズex スターターセット"
       ],
-      "officialUrl": "https://www.pokemon-card.com/products/index.html?keyword=%E3%82%B9%E3%82%BF%E3%83%BC%E3%82%BF%E3%83%BC%E3%82%BB%E3%83%83%E3%83%88%20%E3%82%BD%E3%82%A6%E3%83%96%E3%83%AC%E3%82%A4%E3%82%BAex",
-      "imagePath": "./assets/product-images/ceruledge-starter.webp",
       "imageVerified": true,
-      "imageStatus": "official-verified",
-      "imageVerifiedAt": "2026-07-12T17:45:00+09:00"
+      "imageStatus": "official-product-list"
     },
     {
       "id": "pcg-2024-08-30-038",
@@ -1238,14 +1002,30 @@
       "releaseDate": "2024-08-30",
       "name": "スターターセット テラスタイプ：ステラ ニンフィアex",
       "category": "構築デッキ",
+      "officialUrl": "https://www.pokemon-card.com/products/sv/svl.html",
+      "imagePath": "https://www.pokemon-card.com/products/2024/images/ninfia_suta-ta-dekki.jpg",
+      "priceYen": 1800,
       "aliases": [
+        "スターターセット テラスタイプ：ステラ ニンフィアex",
         "ニンフィアex スターターセット"
       ],
-      "officialUrl": "https://www.pokemon-card.com/products/index.html?keyword=%E3%82%B9%E3%82%BF%E3%83%BC%E3%82%BF%E3%83%BC%E3%82%BB%E3%83%83%E3%83%88%20%E3%83%8B%E3%83%B3%E3%83%95%E3%82%A3%E3%82%A2ex",
-      "imagePath": "./assets/product-images/sylveon-starter.webp",
       "imageVerified": true,
-      "imageStatus": "official-verified",
-      "imageVerifiedAt": "2026-07-12T17:45:00+09:00"
+      "imageStatus": "official-product-list"
+    },
+    {
+      "id": "pcg-2024-07-19-526b01021872",
+      "year": 2024,
+      "releaseDate": "2024-07-19",
+      "name": "デッキビルドBOX ステラミラクル",
+      "category": "その他の商品",
+      "officialUrl": "https://www.pokemon-card.com/ex/sv7/",
+      "imagePath": "https://www.pokemon-card.com/products/2024/images/SVK_set.jpg",
+      "priceYen": 4200,
+      "aliases": [
+        "デッキビルドBOX ステラミラクル"
+      ],
+      "imageVerified": true,
+      "imageStatus": "official-product-list"
     },
     {
       "id": "pcg-2024-07-19-040",
@@ -1253,14 +1033,15 @@
       "releaseDate": "2024-07-19",
       "name": "拡張パック ステラミラクル",
       "category": "拡張パック",
+      "officialUrl": "https://www.pokemon-card.com/ex/sv7/",
+      "imagePath": "https://www.pokemon-card.com/products/2024/images/pakku_suteramirakuru.jpg",
+      "priceYen": 180,
       "aliases": [
+        "拡張パック ステラミラクル",
         "ステラミラクル"
       ],
-      "officialUrl": "https://www.pokemon-card.com/products/index.html?keyword=%E3%82%B9%E3%83%86%E3%83%A9%E3%83%9F%E3%83%A9%E3%82%AF%E3%83%AB",
-      "imagePath": "./assets/product-images/stella-miracle-official.webp",
       "imageVerified": true,
-      "imageStatus": "official-verified",
-      "imageVerifiedAt": "2026-07-12T17:45:00+09:00"
+      "imageStatus": "official-product-list"
     },
     {
       "id": "pcg-2024-06-07-041",
@@ -1268,14 +1049,15 @@
       "releaseDate": "2024-06-07",
       "name": "強化拡張パック ナイトワンダラー",
       "category": "拡張パック",
+      "officialUrl": "https://www.pokemon-card.com/products/sv/sv6a.html",
+      "imagePath": "https://www.pokemon-card.com/products/2024/images/sv6a.jpg",
+      "priceYen": 180,
       "aliases": [
+        "強化拡張パック ナイトワンダラー",
         "ナイトワンダラー"
       ],
-      "officialUrl": "https://www.pokemon-card.com/products/index.html?keyword=%E3%83%8A%E3%82%A4%E3%83%88%E3%83%AF%E3%83%B3%E3%83%80%E3%83%A9%E3%83%BC",
-      "imagePath": "./assets/product-images/night-wanderer.webp",
       "imageVerified": true,
-      "imageStatus": "official-verified",
-      "imageVerifiedAt": "2026-07-12T17:45:00+09:00"
+      "imageStatus": "official-product-list"
     },
     {
       "id": "pcg-2024-05-17-044",
@@ -1283,14 +1065,15 @@
       "releaseDate": "2024-05-17",
       "name": "スペシャルジャンボカードセット オーガポン",
       "category": "その他の商品",
+      "officialUrl": "https://www.pokemon-card.com/info/004391.html",
+      "imagePath": "https://www.pokemon-card.com/products/2024/images/SV6jumbo-pack.jpg",
+      "priceYen": 1980,
       "aliases": [
+        "スペシャルジャンボカードセット オーガポン",
         "ジャンボカードセット オーガポン"
       ],
-      "officialUrl": "https://www.pokemon-card.com/products/index.html?keyword=%E3%82%B9%E3%83%9A%E3%82%B7%E3%83%A3%E3%83%AB%E3%82%B8%E3%83%A3%E3%83%B3%E3%83%9C%E3%82%AB%E3%83%BC%E3%83%89%E3%82%BB%E3%83%83%E3%83%88%20%E3%82%AA%E3%83%BC%E3%82%AC%E3%83%9D%E3%83%B3",
-      "imagePath": "./assets/product-images/ogerpon-special-jumbo-set-official.webp",
       "imageVerified": true,
-      "imageStatus": "official-verified",
-      "imageVerifiedAt": "2026-07-12T17:45:00+09:00"
+      "imageStatus": "official-product-list"
     },
     {
       "id": "pcg-2024-05-17-042",
@@ -1298,14 +1081,15 @@
       "releaseDate": "2024-05-17",
       "name": "バトルマスターデッキ テラスタル リザードンex",
       "category": "構築デッキ",
+      "officialUrl": "https://www.pokemon-card.com/products/sv/svj.html",
+      "imagePath": "https://www.pokemon-card.com/products/2024/images/SVJL.jpg",
+      "priceYen": 3000,
       "aliases": [
+        "バトルマスターデッキ テラスタル リザードンex",
         "バトルマスターデッキ リザードンex"
       ],
-      "officialUrl": "https://www.pokemon-card.com/products/index.html?keyword=%E3%83%90%E3%83%88%E3%83%AB%E3%83%9E%E3%82%B9%E3%82%BF%E3%83%BC%E3%83%87%E3%83%83%E3%82%AD%20%E3%83%AA%E3%82%B6%E3%83%BC%E3%83%89%E3%83%B3ex",
-      "imagePath": "./assets/product-images/charizard-master-deck.webp",
       "imageVerified": true,
-      "imageStatus": "official-verified",
-      "imageVerifiedAt": "2026-07-12T17:45:00+09:00"
+      "imageStatus": "official-product-list"
     },
     {
       "id": "pcg-2024-05-17-043",
@@ -1313,14 +1097,14 @@
       "releaseDate": "2024-05-17",
       "name": "バトルマスターデッキ パオジアンex",
       "category": "構築デッキ",
+      "officialUrl": "https://www.pokemon-card.com/products/sv/svj.html",
+      "imagePath": "https://www.pokemon-card.com/products/2024/images/SVJP.jpg",
+      "priceYen": 3000,
       "aliases": [
         "バトルマスターデッキ パオジアンex"
       ],
-      "officialUrl": "https://www.pokemon-card.com/products/index.html?keyword=%E3%83%90%E3%83%88%E3%83%AB%E3%83%9E%E3%82%B9%E3%82%BF%E3%83%BC%E3%83%87%E3%83%83%E3%82%AD%20%E3%83%91%E3%82%AA%E3%82%B8%E3%82%A2%E3%83%B3ex",
-      "imagePath": "./assets/product-images/paojian-master-deck.webp",
       "imageVerified": true,
-      "imageStatus": "official-verified",
-      "imageVerifiedAt": "2026-07-12T17:45:00+09:00"
+      "imageStatus": "official-product-list"
     },
     {
       "id": "pcg-2024-04-26-045",
@@ -1328,14 +1112,15 @@
       "releaseDate": "2024-04-26",
       "name": "拡張パック 変幻の仮面",
       "category": "拡張パック",
+      "officialUrl": "https://www.pokemon-card.com/ex/sv6/",
+      "imagePath": "https://www.pokemon-card.com/products/2024/images/SV6.jpg",
+      "priceYen": 180,
       "aliases": [
+        "拡張パック 変幻の仮面",
         "変幻の仮面"
       ],
-      "officialUrl": "https://www.pokemon-card.com/products/index.html?keyword=%E5%A4%89%E5%B9%BB%E3%81%AE%E4%BB%AE%E9%9D%A2",
-      "imagePath": "./assets/product-images/mask-of-change-official.webp",
       "imageVerified": true,
-      "imageStatus": "official-verified",
-      "imageVerifiedAt": "2026-07-12T17:45:00+09:00"
+      "imageStatus": "official-product-list"
     },
     {
       "id": "pcg-2024-03-22-046",
@@ -1343,94 +1128,15 @@
       "releaseDate": "2024-03-22",
       "name": "強化拡張パック クリムゾンヘイズ",
       "category": "拡張パック",
+      "officialUrl": "https://www.pokemon-card.com/products/sv/sv5a.html",
+      "imagePath": "https://www.pokemon-card.com/products/2024/images/sv5a_PKG.jpg",
+      "priceYen": 180,
       "aliases": [
+        "強化拡張パック クリムゾンヘイズ",
         "クリムゾンヘイズ"
       ],
-      "officialUrl": "https://www.pokemon-card.com/products/index.html?keyword=%E3%82%AF%E3%83%AA%E3%83%A0%E3%82%BE%E3%83%B3%E3%83%98%E3%82%A4%E3%82%BA",
-      "imagePath": "./assets/product-images/crimson-haze.webp",
       "imageVerified": true,
-      "imageStatus": "official-verified",
-      "imageVerifiedAt": "2026-07-12T17:45:00+09:00"
-    },
-    {
-      "id": "pcg-2024-03-08-35d4dd328725",
-      "year": 2024,
-      "releaseDate": "2024-03-08",
-      "name": "バトルアカデミーは開催店舗より貸し出します",
-      "category": "構築デッキ",
-      "aliases": [
-        "バトルアカデミーは開催店舗より貸し出します"
-      ],
-      "officialUrl": "https://www.pokemon-card.com/info/004983.html",
-      "imagePath": "./assets/product-images/auto-2024-03-08-f718ba67248e.png",
-      "imageVerified": true,
-      "imageStatus": "official-verified",
-      "imageVerifiedAt": "2026-10-03T09:00:26.515Z",
-      "autoManaged": true
-    },
-    {
-      "id": "pcg-2024-03-08-7a2ba3dde2eb",
-      "year": 2024,
-      "releaseDate": "2024-03-08",
-      "name": "バトルアカデミー体験会",
-      "category": "構築デッキ",
-      "aliases": [
-        "バトルアカデミー体験会"
-      ],
-      "officialUrl": "https://www.pokemon-card.com/info/004983.html",
-      "imagePath": "./assets/product-images/auto-2024-03-08-6bec62a79784.png",
-      "imageVerified": true,
-      "imageStatus": "official-verified",
-      "imageVerifiedAt": "2026-07-12T21:32:52.736Z",
-      "autoManaged": true
-    },
-    {
-      "id": "pcg-2024-03-08-b5d1f2ddab37",
-      "year": 2024,
-      "releaseDate": "2024-03-08",
-      "name": "バトルアカデミー体験会オリジナルノート",
-      "category": "構築デッキ",
-      "aliases": [
-        "バトルアカデミー体験会オリジナルノート"
-      ],
-      "officialUrl": "https://www.pokemon-card.com/info/004983.html",
-      "imagePath": "./assets/product-images/auto-2024-03-08-f718ba67248e.png",
-      "imageVerified": true,
-      "imageStatus": "official-verified",
-      "imageVerifiedAt": "2026-10-03T09:00:26.515Z",
-      "autoManaged": true
-    },
-    {
-      "id": "pcg-2024-03-08-66604a67203f",
-      "year": 2024,
-      "releaseDate": "2024-03-08",
-      "name": "バトルアカデミー体験会に参加したら1冊プレゼントします",
-      "category": "構築デッキ",
-      "aliases": [
-        "バトルアカデミー体験会に参加したら1冊プレゼントします"
-      ],
-      "officialUrl": "https://www.pokemon-card.com/info/004983.html",
-      "imagePath": "./assets/product-images/auto-2024-03-08-f718ba67248e.png",
-      "imageVerified": true,
-      "imageStatus": "official-verified",
-      "imageVerifiedAt": "2026-10-03T09:00:26.515Z",
-      "autoManaged": true
-    },
-    {
-      "id": "pcg-2024-03-08-20788959e3f2",
-      "year": 2024,
-      "releaseDate": "2024-03-08",
-      "name": "バトルアカデミー体験会は定員になり次第、受付終了予定時間の前であっても受付終了となります",
-      "category": "構築デッキ",
-      "aliases": [
-        "バトルアカデミー体験会は定員になり次第、受付終了予定時間の前であっても受付終了となります"
-      ],
-      "officialUrl": "https://www.pokemon-card.com/info/004983.html",
-      "imagePath": "./assets/product-images/auto-2024-03-08-f718ba67248e.png",
-      "imageVerified": true,
-      "imageStatus": "official-verified",
-      "imageVerifiedAt": "2026-10-03T09:00:26.515Z",
-      "autoManaged": true
+      "imageStatus": "official-product-list"
     },
     {
       "id": "pcg-2024-01-26-050",
@@ -1438,14 +1144,15 @@
       "releaseDate": "2024-01-26",
       "name": "スターターデッキ＆ビルドセット 古代のコライドンex",
       "category": "構築デッキ",
+      "officialUrl": "https://www.pokemon-card.com/products/sv/svh.html",
+      "imagePath": "https://www.pokemon-card.com/products/2023/images/svhk.jpg",
+      "priceYen": 3600,
       "aliases": [
+        "スターターデッキ＆ビルドセット 古代のコライドンex",
         "古代のコライドンex ビルドセット"
       ],
-      "officialUrl": "https://www.pokemon-card.com/ex/sv5/index.html",
-      "imagePath": "./assets/product-images/koraidon-build-set.webp",
       "imageVerified": true,
-      "imageStatus": "official-verified",
-      "imageVerifiedAt": "2026-07-12T17:45:00+09:00"
+      "imageStatus": "official-product-list"
     },
     {
       "id": "pcg-2024-01-26-051",
@@ -1453,14 +1160,15 @@
       "releaseDate": "2024-01-26",
       "name": "スターターデッキ＆ビルドセット 未来のミライドンex",
       "category": "構築デッキ",
+      "officialUrl": "https://www.pokemon-card.com/products/sv/svh.html",
+      "imagePath": "https://www.pokemon-card.com/products/2023/images/svhm.jpg",
+      "priceYen": 3600,
       "aliases": [
+        "スターターデッキ＆ビルドセット 未来のミライドンex",
         "未来のミライドンex ビルドセット"
       ],
-      "officialUrl": "https://www.pokemon-card.com/ex/sv5/index.html",
-      "imagePath": "./assets/product-images/miraidon-build-set.webp",
       "imageVerified": true,
-      "imageStatus": "official-verified",
-      "imageVerifiedAt": "2026-07-12T17:45:00+09:00"
+      "imageStatus": "official-product-list"
     },
     {
       "id": "pcg-2024-01-26-049",
@@ -1468,14 +1176,15 @@
       "releaseDate": "2024-01-26",
       "name": "拡張パック サイバージャッジ",
       "category": "拡張パック",
+      "officialUrl": "https://www.pokemon-card.com/products/sv/sv5.html",
+      "imagePath": "https://www.pokemon-card.com/products/2023/images/SV5_20.jpg",
+      "priceYen": 180,
       "aliases": [
+        "拡張パック サイバージャッジ",
         "サイバージャッジ"
       ],
-      "officialUrl": "https://www.pokemon-card.com/ex/sv5/index.html",
-      "imagePath": "./assets/product-images/cyber-judge-official.webp",
       "imageVerified": true,
-      "imageStatus": "official-verified",
-      "imageVerifiedAt": "2026-07-12T17:45:00+09:00"
+      "imageStatus": "official-product-list"
     },
     {
       "id": "pcg-2024-01-26-048",
@@ -1483,28 +1192,29 @@
       "releaseDate": "2024-01-26",
       "name": "拡張パック ワイルドフォース",
       "category": "拡張パック",
+      "officialUrl": "https://www.pokemon-card.com/products/sv/sv5.html",
+      "imagePath": "https://www.pokemon-card.com/products/2023/images/SV5_21.jpg",
+      "priceYen": 180,
       "aliases": [
+        "拡張パック ワイルドフォース",
         "ワイルドフォース"
       ],
-      "officialUrl": "https://www.pokemon-card.com/ex/sv5/index.html",
-      "imagePath": "./assets/product-images/wild-force-official.webp",
       "imageVerified": true,
-      "imageStatus": "official-verified",
-      "imageVerifiedAt": "2026-07-12T17:45:00+09:00"
+      "imageStatus": "official-product-list"
     }
   ],
   "imageCoverage": {
-    "totalProducts": 89,
-    "verifiedImages": 89,
+    "totalProducts": 75,
+    "verifiedImages": 75,
     "missingImages": 0,
     "placeholderImages": 0,
     "coveragePercent": 100,
-    "scope": "現在の商品カタログ登録商品"
+    "scope": "公式一覧掲載のパッケージ画像"
   },
   "automation": {
     "enabled": true,
-    "schedule": "every-6-hours",
-    "publishRule": "name+releaseDate+officialPage+verifiedOfficialImage",
-    "lastRunAt": "2026-12-06T11:38:16.841Z"
+    "schedule": "daily",
+    "publishRule": "official-product-list",
+    "lastRunAt": "2026-12-06T14:35:58.209Z"
   }
 }

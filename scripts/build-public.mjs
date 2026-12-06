@@ -112,16 +112,28 @@ await writeJson('store-master.json', {
 
 const catalog = await readJson('product-catalog.json', { version: 1, products: [] });
 const automation = omit(catalog.automation || {}, ['sourceIds']);
-await writeJson('product-catalog.json', {
+const publishedCatalog = {
   ...omit(catalog, ['sourceName']),
   automation,
   products: (catalog.products || []).map(publicProduct),
-});
+};
+await writeJson('product-catalog.json', publishedCatalog);
 
 const catalogStatus = await readJson('product-catalog-status.json', {});
 await writeJson('product-catalog-status.json', omit(catalogStatus, ['sourceResults', 'sourceCount', 'successCount', 'failedCount']));
 
-const publicIndex = await fs.readFile(path.join(dist, 'index.html'), 'utf8');
+const inlineJson = value => JSON.stringify(value).replace(/</g, '\\u003c');
+const fallbackPattern = /const PRODUCT_CATALOG_FALLBACK=[\s\S]*?;\nlet productCatalogState=/;
+const imagesPattern = /const PRODUCT_IMAGE_PATHS=\{[\s\S]*?\};/;
+const templateIndex = await fs.readFile(path.join(dist, 'index.html'), 'utf8');
+if (!fallbackPattern.test(templateIndex) || !imagesPattern.test(templateIndex)) {
+  throw new Error('Public build is missing the catalog fallback slots.');
+}
+const imageMap = Object.fromEntries(publishedCatalog.products.filter(p => p.imagePath).map(p => [p.id, p.imagePath]));
+const publicIndex = templateIndex
+  .replace(fallbackPattern, () => `const PRODUCT_CATALOG_FALLBACK=${inlineJson(publishedCatalog)};\nlet productCatalogState=`)
+  .replace(imagesPattern, () => `const PRODUCT_IMAGE_PATHS=${inlineJson(imageMap)};`);
+await fs.writeFile(path.join(dist, 'index.html'), publicIndex, 'utf8');
 const localScriptPaths = [...publicIndex.matchAll(/<script\b[^>]*\bsrc=["']\.\/([^"']+)["']/gi)]
   .map((match) => match[1].split(/[?#]/, 1)[0])
   .filter(Boolean);
