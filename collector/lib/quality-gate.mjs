@@ -47,7 +47,14 @@ export async function loadProductCatalog(path) {
   } catch { return []; }
 }
 
+// This is one retailer SKU, not nine individually selectable drawings.
+export function isThirtyAnniversaryNineSet(value = "") {
+  const text = String(value || "").normalize("NFKC").toLowerCase().replace(/[^a-z0-9ぁ-んァ-ヶー一-龠]+/g, "");
+  return /^30thcelebrationカードセット9種(?:類)?(?:セット)?(?:第\d+回|再販)?$/u.test(text);
+}
+
 export function matchCatalogProduct(value, products = []) {
+  if (isThirtyAnniversaryNineSet(value)) return null;
   const raw = String(value || "").normalize("NFKC").replace(/[「」『』【】［］\[\]()（）・･\s　\-‐‑‒–—―_]/g, "");
   const target = normalize(value);
   if (!target || target.length < 3) return null;

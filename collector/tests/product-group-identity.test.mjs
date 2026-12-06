@@ -14,3 +14,13 @@ test('expanded product members receive unique external IDs', () => {
   assert.equal(new Set(result.items.map(x=>x.externalId)).size, 3);
   assert.ok(result.items.every(x=>x.externalId.startsWith('source-1::')));
 });
+
+test("a 9-item set sold as one SKU never fuzzy-matches the booster pack or a single variant", async () => {
+  const {matchCatalogProduct,isThirtyAnniversaryNineSet}=await import("../lib/quality-gate.mjs");
+  const products=[{id:"pack",name:"拡張パック 30th CELEBRATION",aliases:["30th CELEBRATION"]},
+    {id:"variant",name:"30th CELEBRATION カードセット フシギダネ・ヒトカゲ・ゼニガメ"}];
+  const bundle="30th CELEBRATION カードセット（9種セット）";
+  assert.equal(isThirtyAnniversaryNineSet(bundle),true);
+  assert.equal(matchCatalogProduct(bundle,products),null);
+  assert.equal(matchCatalogProduct("拡張パック 30th CELEBRATION",products)?.id,"pack");
+});

@@ -327,7 +327,10 @@ async function run() {
   const productCatalog = await loadProductCatalog(PRODUCT_CATALOG_PATH);
   const manualPayload = await readJson(MANUAL_LOTTERIES_PATH, { lotteries: [] });
   const deletedManualKeys = deletedManualIdentityKeys(manualPayload);
+  const currentManualEntries = Array.isArray(manualPayload) ? manualPayload : manualPayload.lotteries || [];
+  const scheduledManualIds = new Set(currentManualEntries.filter(item => item?.id && item.applyEndDate).map(item => item.id));
   const trustedPrevious = (previousFeed.lotteries || [])
+    .filter(item => !(!item.applyEndDate && !item.deadline && scheduledManualIds.has(item.id)))
     .filter((item) => item.qualityVersion >= 2 && item.verified === true)
     .filter((item) => !isDeletedManualFeedItem(item, deletedManualKeys))
     .map((item) => normalizeAppDestinationFields(item));

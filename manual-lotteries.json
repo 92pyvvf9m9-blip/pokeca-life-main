@@ -1,6 +1,6 @@
 {
   "version": 5,
-  "updatedAt": "2026-12-06T10:43:38.363Z",
+  "updatedAt": "2026-12-06T15:04:07.942Z",
   "lotteries": [
     {
       "status": "open",
@@ -169,7 +169,8 @@
       "resultStartDate": "2026-12-10",
       "resultNote": "当選者のみメール。購入期限は当選メールを確認。",
       "instructions": "購入履歴があると優先：購入履歴なしでも応募可。会員登録・メルマガ購読必須。2025/12/4〜2026/12/3の受取済み合計5,000円以上で優先。",
-      "memo": "【購入履歴があると優先】7,200円、送料別。商品ごとの配送。 転売目的は対象外。"
+      "memo": "【購入履歴があると優先】7,200円、送料別。商品ごとの配送。 転売目的は対象外。",
+      "announcementUrl": "https://form.amiami.jp/draw20261204"
     },
     {
       "status": "open",
@@ -192,7 +193,8 @@
       "resultStartDate": "2026-12-10",
       "resultNote": "当選者のみメール。購入期限は当選メールを確認。",
       "instructions": "購入履歴があると優先：購入履歴なしでも応募可。会員登録・メルマガ購読必須。2025/12/4〜2026/12/3の受取済み合計5,000円以上で優先。",
-      "memo": "【購入履歴があると優先】6,000円、送料別。商品ごとの配送。 転売目的は対象外。"
+      "memo": "【購入履歴があると優先】6,000円、送料別。商品ごとの配送。 転売目的は対象外。",
+      "announcementUrl": "https://form.amiami.jp/draw20261204"
     },
     {
       "status": "open",
@@ -215,7 +217,8 @@
       "resultStartDate": "2026-12-10",
       "resultNote": "当選者のみメール。購入期限は当選メールを確認。",
       "instructions": "購入履歴があると優先：購入履歴なしでも応募可。会員登録・メルマガ購読必須。2025/12/4〜2026/12/3の受取済み合計5,000円以上で優先。",
-      "memo": "【購入履歴があると優先】5,400円、送料別。商品ごとの配送。 転売目的は対象外。"
+      "memo": "【購入履歴があると優先】5,400円、送料別。商品ごとの配送。 転売目的は対象外。",
+      "announcementUrl": "https://form.amiami.jp/draw20261204"
     },
     {
       "status": "open",
@@ -238,7 +241,8 @@
       "resultStartDate": "2026-12-10",
       "resultNote": "当選者のみメール。購入期限は当選メールを確認。",
       "instructions": "購入履歴があると優先：購入履歴なしでも応募可。会員登録・メルマガ購読必須。2025/12/4〜2026/12/3の受取済み合計5,000円以上で優先。",
-      "memo": "【購入履歴があると優先】5,400円、送料別。商品ごとの配送。 転売目的は対象外。"
+      "memo": "【購入履歴があると優先】5,400円、送料別。商品ごとの配送。 転売目的は対象外。",
+      "announcementUrl": "https://form.amiami.jp/draw20261204"
     },
     {
       "status": "open",
@@ -261,7 +265,8 @@
       "resultStartDate": "2026-12-10",
       "resultNote": "当選者のみメール。購入期限は当選メールを確認。",
       "instructions": "購入履歴があると優先：購入履歴なしでも応募可。会員登録・メルマガ購読必須。2025/12/4〜2026/12/3の受取済み合計5,000円以上で優先。",
-      "memo": "【購入履歴があると優先】5,400円、送料別。商品ごとの配送。 転売目的は対象外。"
+      "memo": "【購入履歴があると優先】5,400円、送料別。商品ごとの配送。 転売目的は対象外。",
+      "announcementUrl": "https://form.amiami.jp/draw20261204"
     },
     {
       "status": "open",
@@ -284,7 +289,9 @@
       "resultStartDate": "2026-12-10",
       "resultNote": "当選者のみメール。購入期限は当選メールを確認。",
       "instructions": "購入履歴があると優先：購入履歴なしでも応募可。会員登録・メルマガ購読必須。2025/12/4〜2026/12/3の受取済み合計5,000円以上で優先。",
-      "memo": "【購入履歴があると優先】10,800円、送料別。商品ごとの配送。 転売目的は対象外。"
+      "memo": "【購入履歴があると優先】10,800円、送料別。商品ごとの配送。 転売目的は対象外。",
+      "announcementUrl": "https://form.amiami.jp/draw20261204",
+      "displayProduct": "30th CELEBRATION カードセット（9種セット）"
     },
     {
       "status": "open",
@@ -430,6 +437,58 @@
       "purchaseEndDate": "2026-12-10",
       "instructions": "店頭受け取り。Xの@MintHiroshimaフォローとMINTメンバーズアプリ会員登録が必要。受け取り時は当選メールと本人確認書類を提示。",
       "memo": "6,000円。広島店で12/8正午から12/10閉店までに購入。1人1回、1点。"
+    },
+    {
+      "id": "geo-hadou-2026-12-03",
+      "externalId": "geo-hadou-2026-12-03",
+      "shop": "ゲオ",
+      "product": "拡張パック ハドウシーカー",
+      "type": "店舗",
+      "area": "全国",
+      "status": "open",
+      "historyOnly": true,
+      "manualEntry": true,
+      "adminPublished": true,
+      "verified": true,
+      "confidence": 0.99,
+      "updatedAt": "2026-12-06T15:04:07.942Z",
+      "url": "https://geo-online.co.jp/news/792",
+      "announcementUrl": "https://geo-online.co.jp/news/792",
+      "sourceUrl": "https://geo-online.co.jp/news/792",
+      "destinationType": "website",
+      "applicationMethod": "web",
+      "applyStartDate": "2026-11-30",
+      "applyStartTime": "11:00",
+      "applyEndDate": "2026-12-03",
+      "applyEndTime": "17:59",
+      "resultNote": "当選者への連絡はメール。",
+      "instructions": "ゲオ抽選販売専用サイトで応募。当選者本人が選択店舗で購入。ゲオアプリと店舗レンタル会員機能付きPontaの連携、店頭本人確認が必要。"
+    },
+    {
+      "id": "geo-30th9-2026-12-03",
+      "externalId": "geo-30th9-2026-12-03",
+      "shop": "ゲオ",
+      "product": "30th CELEBRATION カードセット（9種セット）",
+      "type": "店舗",
+      "area": "全国",
+      "status": "open",
+      "historyOnly": true,
+      "manualEntry": true,
+      "adminPublished": true,
+      "verified": true,
+      "confidence": 0.99,
+      "updatedAt": "2026-12-06T15:04:07.942Z",
+      "url": "https://geo-online.co.jp/news/792",
+      "announcementUrl": "https://geo-online.co.jp/news/792",
+      "sourceUrl": "https://geo-online.co.jp/news/792",
+      "destinationType": "website",
+      "applicationMethod": "web",
+      "applyStartDate": "2026-11-30",
+      "applyStartTime": "11:00",
+      "applyEndDate": "2026-12-03",
+      "applyEndTime": "17:59",
+      "resultNote": "当選者への連絡はメール。",
+      "instructions": "ゲオ抽選販売専用サイトで応募。当選者本人が選択店舗で購入。ゲオアプリと店舗レンタル会員機能付きPontaの連携、店頭本人確認が必要。"
     }
   ],
   "deleted": [

@@ -2053,17 +2053,7 @@ function remainingText(endDate,endTime){
   return `あと${mins}分`;
 }
 function deadlineInfo(v,time=''){
-  if(!v)return{text:'締切未設定',cls:''};
-  const end=parseLocalDateTime(v,time,true);
-  const diff=end-new Date();
-  if(diff<0)return{text:'締切終了',cls:'urgent'};
-  const hours=Math.ceil(diff/3600000);
-  if(hours<=3)return{text:`🔥 あと${Math.max(1,hours)}時間`,cls:'today'};
-  if(hours<=24)return{text:'🔥 今日締切',cls:'today'};
-  const days=Math.ceil(hours/24);
-  if(days===1)return{text:'あと1日',cls:'tomorrow'};
-  if(days<=3)return{text:`あと${days}日`,cls:'soon'};
-  return{text:`あと${days}日`,cls:''};
+  return window.PokecaLotteryLifecycleCore?.deadlineBadge(v,time,new Date())||{text:'締切未設定',cls:''};
 }
 function lotteryPeriodData(x){
   return {
@@ -2635,7 +2625,8 @@ function lotteryHTML(x,mode='list'){
   const statusText=history?'終了':announced?'日程待ち':upcoming?'受付前':lotteryApplicationState(x)==='unconfirmed'?'要再確認':closed&&x.status==='open'?'受付終了':st(x.status);
   const statusClass=history?'ended':announced?'announced':upcoming?'upcoming':cls(x.status);
   const announcementUrl=String(x.announcementUrl||'').trim();
-  const applyUrl=destinationPrimaryUrl(x);
+  const tracking=['applied','waiting','won'].includes(x.status);
+  const applyUrl=closed&&!tracking?(x.announcementUrl||''):destinationPrimaryUrl(x);
   const mainPeriod=compactPeriodRowHTML('応募',p.apply);
   const resultPeriod=!isHome?compactPeriodRowHTML('結果',p.result):'';
   const purchasePeriod=!isHome?compactPeriodRowHTML('購入',p.purchase):'';
@@ -2677,8 +2668,8 @@ function lotteryHTML(x,mode='list'){
       ${announced&&announcementUrl
         ?`<a class="lottery-apply-button" href="${esc(announcementUrl)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">公式の予定を見る</a>`
         :applyUrl
-          ?`<a class="lottery-apply-button" href="${esc(applyUrl)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${closed?'結果・購入を確認':esc(destinationLabel(x))}</a>`
-          :`<span class="lottery-url-missing">${isLotteryHistory(x)?'受付終了':announced?'応募先は未公開':'URL未登録'}</span>`}
+          ?`<a class="lottery-apply-button" href="${esc(applyUrl)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${closed?(tracking?'結果・購入を確認':'公式情報を確認'):esc(destinationLabel(x))}</a>`
+          :`<span class="lottery-url-missing">${closed||isLotteryHistory(x)?'受付終了':announced?'応募先は未公開':'URL未登録'}</span>`}
       <span class="lottery-card-chevron" aria-hidden="true">›</span>
     </div>
   </div>`;
@@ -2705,7 +2696,7 @@ function todayEventCandidates(item){
   ];
 }
 function collectTodayDeadlineEvents(items=D.lotteries){
-  const today=localDayKey();
+  const today=window.PokecaLotteryLifecycleCore?.jstDateKey()||localDayKey();
   const events=[];
   for(const item of items){
     for(const candidate of todayEventCandidates(item)){
@@ -2886,6 +2877,9 @@ function openDetail(item){
   if(!item)return;
   const eyebrow=$('#detailBackdrop .eyebrow');if(eyebrow)eyebrow.textContent='LOTTERY DETAIL';
   const p=lotteryPeriodData(item);
+  const closed=lotteryApplicationState(item)==='closed';
+  const tracking=['applied','waiting','won'].includes(item.status);
+  const officialUrl=String(item.announcementUrl||'').trim();
   $('#detailTitle').textContent='抽選詳細';
   $('#detailBody').innerHTML=`
     <div class="detailhero">
@@ -2894,7 +2888,7 @@ function openDetail(item){
       <div class="tags">
         <span class="tag">${esc(item.type||'未分類')}</span>
         <span class="tag">${esc(item.area||'地域未設定')}</span>
-        <span class="badge ${cls(item.status)}">${st(item.status)}</span>
+        <span class="badge ${cls(item.status)}">${closed&&item.status==='open'?'受付終了':st(item.status)}</span>
       </div>
     </div>
     ${periodBlockHTML('応募期間',p.apply,true)}
@@ -2911,8 +2905,9 @@ function openDetail(item){
       <div class="application-status-note">最終更新：${esc(formatStatusUpdatedAt(item.userStatusUpdatedAt))}。自動同期で情報が更新されても、この応募状況は保持されます。</div>
     </div>
     <div class="detailactions">
-      ${(item.destinationType==='app'||destinationPrimaryUrl(item))
-        ? `<button class="primary" data-open-destination="${item.id}">${lotteryApplicationState(item)==='closed'?'結果・購入を確認':esc(destinationLabel(item))} ↗</button>`
+      ${closed&&!tracking
+        ? (officialUrl?`<a class="secondary" href="${esc(officialUrl)}" target="_blank" rel="noopener">公式情報を確認 ↗</a>`:'<span class="lottery-url-missing">受付終了</span>')
+        : (item.destinationType==='app'||destinationPrimaryUrl(item)) ? `<button class="primary" data-open-destination="${item.id}">${lotteryApplicationState(item)==='closed'?'結果・購入を確認':esc(destinationLabel(item))} ↗</button>`
         : item.origin==='remote'
           ? '<button class="secondary" disabled>応募先を確認中</button>'
           : `<button class="secondary" data-detail-edit="${item.id}">応募先を追加</button>`}
@@ -3371,7 +3366,7 @@ async function syncRemoteLotteries({silent=false}={}){
       const pruneResult=window.PokecaRemoteFeedCore.pruneMissingRemote(D.lotteries,{
         identityFn:remoteIdentity,
         baseKeys:new Set(normalizedBase.map(entry=>entry.key)),
-        manualKeys:new Set(normalizedManual.map(entry=>entry.key)),
+        manualKeys:new Set([...normalizedManual,...normalizedBase.filter(entry=>entry.normalized.manualEntry)].map(entry=>entry.key)),
         baseAuthoritative:Array.isArray(payload?.lotteries)&&baseFeed.length>0,
         manualAuthoritative:manualSyncSucceeded
       });

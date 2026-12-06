@@ -43,8 +43,9 @@
 
   function lifecycleEnd(item={}){
     const tracked=['applied','waiting','won'].includes(item.status);
-    const periods=item.historyOnly&&!tracked
-      ?[[item.applyEndDate||item.deadline,item.applyEndTime]]
+    const deadline=item.applyEndDate||item.deadline;
+    const periods=!tracked&&deadline
+      ?[[deadline,item.applyEndTime]]
       :[
         [item.applyEndDate||item.deadline,item.applyEndTime],
         [item.resultEndDate,item.resultEndTime],
@@ -60,5 +61,23 @@
     return Boolean(end&&end.getTime()<new Date(now).getTime());
   }
 
-  return{parseJstDateTime,hasConfirmedOpenEndedApplication,applicationState,lifecycleEnd,isHistory};
+  function jstDateKey(value=new Date()){
+    const date=new Date(value);
+    return new Date(date.getTime()+9*3600000).toISOString().slice(0,10);
+  }
+  function deadlineBadge(date,time='',now=new Date()){
+    const end=parseJstDateTime(date,time,true);
+    if(!end)return {text:'締切未設定',cls:''};
+    const diff=end-new Date(now);
+    if(diff<0)return {text:'締切終了',cls:'urgent'};
+    const days=Math.round((Date.parse(date)-Date.parse(jstDateKey(now)))/86400000);
+    if(days===0){
+      const hours=Math.ceil(diff/3600000);
+      return hours<=3?{text:`🔥 あと${Math.max(1,hours)}時間`,cls:'today'}:{text:'🔥 今日締切',cls:'today'};
+    }
+    if(days===1)return {text:'明日締切',cls:'tomorrow'};
+    return {text:`あと${days}日`,cls:days<=3?'soon':''};
+  }
+
+  return{parseJstDateTime,hasConfirmedOpenEndedApplication,applicationState,lifecycleEnd,isHistory,jstDateKey,deadlineBadge};
 });

@@ -64,7 +64,7 @@ test("spaced Japanese dates preserve noon, midnight and minutes", () => {
 
 test("closed application remains available for results and purchase without becoming active", () => {
   const core = globalThis.PokecaLotteryLifecycleCore;
-  const item = { applyEndDate: "2026-10-04", resultStartDate: "2026-10-15", purchaseEndDate: "2026-10-19" };
+  const item = { status: "applied", applyEndDate: "2026-10-04", resultStartDate: "2026-10-15", purchaseEndDate: "2026-10-19" };
   const now = new Date("2026-10-06T05:30:00Z");
   assert.equal(core.applicationState(item, now), "closed");
   assert.equal(core.isHistory(item, now), false);
