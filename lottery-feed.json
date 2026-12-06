@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-06T10:43:53.124Z",
+  "updatedAt": "2026-12-06T14:36:55.379Z",
   "meta": {
     "collectorVersion": "1.24.10",
-    "lastRunAt": "2026-12-06T10:43:53.124Z",
+    "lastRunAt": "2026-12-06T14:36:55.379Z",
     "status": "degraded",
     "reviewCount": 1,
     "publishedCount": 63,
@@ -19,7 +19,7 @@
       "failedCount": 7,
       "withItemsCount": 0,
       "zeroItemsCount": 8,
-      "discoveredPageCount": 1
+      "discoveredPageCount": 0
     },
     "autoCollectedCount": 0,
     "multiProductExpandedCount": 0,
@@ -29,13 +29,13 @@
     "ocrImageCount": 0,
     "quality": {
       "qualityVersion": 2,
-      "candidateCount": 64,
+      "candidateCount": 66,
       "publishedCount": 63,
-      "postCanonicalDuplicateCount": 0,
+      "postCanonicalDuplicateCount": 2,
       "reviewCount": 1,
       "rejectedCount": 0,
       "directVerifiedCount": 44,
-      "catalogMatchedCount": 61,
+      "catalogMatchedCount": 63,
       "autoCollectedCount": 0,
       "multiProductExpandedCount": 0,
       "catalogGroupExpandedCount": 0,
@@ -48,6 +48,31 @@
     "noticeCandidateCount": 0
   },
   "lotteries": [
+    {
+      "status": "open",
+      "manualEntry": true,
+      "adminPublished": true,
+      "verified": true,
+      "confidence": 0.99,
+      "updatedAt": "2026-12-06T10:19:22.796Z",
+      "type": "通販",
+      "area": "全国",
+      "destinationType": "direct",
+      "id": "gangi-stellar-miracle-deckbuild-2026-12-09",
+      "externalId": "gangi-stellar-miracle-deckbuild-2026-12-09",
+      "shop": "GANGI HOBBYSHOP",
+      "product": "デッキビルドBOX ステラミラクル",
+      "url": "https://www.gangi.co.jp/blog/drawsale-726",
+      "applyStartDate": "2026-12-03",
+      "applyEndDate": "2026-12-09",
+      "applyEndTime": "23:59",
+      "resultNote": "応募締切後にメールで通知。",
+      "instructions": "購入履歴不要：会員登録に加え、公式Xのフォローと対象投稿のリポストが必要。",
+      "memo": "【購入履歴不要】4,200円、送料別。当選者に専用購入ページを案内。",
+      "collectedAt": "2026-12-06T14:36:55.379Z",
+      "productCatalogId": "pcg-2024-07-19-526b01021872",
+      "qualityVersion": 2
+    },
     {
       "id": "pokemoncenter-30th-box-december-2026",
       "externalId": "pokemoncenter-30th-box-december-2026",
@@ -309,32 +334,6 @@
       "memo": "【購入履歴があると優先】5,400円、送料別。商品ごとの配送。 転売目的は対象外。",
       "collectedAt": "2026-12-06T10:43:53.124Z",
       "productCatalogId": "pcg-2025-08-01-018",
-      "qualityVersion": 2
-    },
-    {
-      "status": "open",
-      "manualEntry": true,
-      "adminPublished": true,
-      "verified": true,
-      "confidence": 0.99,
-      "updatedAt": "2026-12-06T10:19:22.796Z",
-      "type": "通販",
-      "area": "全国",
-      "destinationType": "direct",
-      "id": "amiami-30th-cardset-2026-12-08",
-      "externalId": "amiami-30th-cardset-2026-12-08",
-      "shop": "あみあみ",
-      "product": "30th CELEBRATION カードセット",
-      "url": "https://form.amiami.jp/draw20261204",
-      "applyStartDate": "2026-12-04",
-      "applyEndDate": "2026-12-08",
-      "applyEndTime": "13:59",
-      "resultStartDate": "2026-12-10",
-      "resultNote": "当選者のみメール。購入期限は当選メールを確認。",
-      "instructions": "購入履歴があると優先：購入履歴なしでも応募可。会員登録・メルマガ購読必須。2025/12/4〜2026/12/3の受取済み合計5,000円以上で優先。",
-      "memo": "【購入履歴があると優先】10,800円、送料別。商品ごとの配送。 転売目的は対象外。",
-      "collectedAt": "2026-12-06T10:43:53.124Z",
-      "productCatalogId": "pcg-2026-10-16-052",
       "qualityVersion": 2
     },
     {
@@ -676,7 +675,7 @@
     {
       "externalId": "ebb347ee0eac4416e4ab821e",
       "shop": "池袋本店",
-      "product": "30th CELEBRATION カードセット",
+      "product": "拡張パック 30th CELEBRATION",
       "type": "店舗",
       "area": "全国",
       "status": "open",
@@ -705,7 +704,7 @@
       "instructions": "",
       "memo": "",
       "collectionMode": "livepocket-public-search",
-      "productCatalogId": "pcg-2026-10-16-052",
+      "productCatalogId": "pcg-2026-09-16-001",
       "qualityVersion": 2
     },
     {
@@ -1131,7 +1130,7 @@
     {
       "externalId": "611062045df7c4f7c90d8350",
       "shop": "キデイランド 浦和美園店",
-      "product": "30th CELEBRATION カードセット",
+      "product": "拡張パック 30th CELEBRATION",
       "type": "店舗",
       "area": "埼玉県",
       "status": "open",
@@ -1160,7 +1159,7 @@
       "instructions": "",
       "memo": "",
       "collectionMode": "livepocket-public-search",
-      "productCatalogId": "pcg-2026-10-16-052",
+      "productCatalogId": "pcg-2026-09-16-001",
       "qualityVersion": 2
     },
     {
@@ -1621,7 +1620,7 @@
     {
       "externalId": "09d70ce8a07fb089055778d7",
       "shop": "キデイランド 二子玉川店",
-      "product": "30th CELEBRATION カードセット",
+      "product": "拡張パック 30th CELEBRATION",
       "type": "店舗",
       "area": "東京都",
       "status": "open",
@@ -1650,7 +1649,7 @@
       "instructions": "",
       "memo": "",
       "collectionMode": "livepocket-public-search",
-      "productCatalogId": "pcg-2026-10-16-052",
+      "productCatalogId": "pcg-2026-09-16-001",
       "qualityVersion": 2
     },
     {
