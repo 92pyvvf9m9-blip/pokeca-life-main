@@ -1,5 +1,6 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import { gunzipSync } from 'node:zlib';
 
 const root = process.cwd();
 const dist = path.join(root, 'dist');
@@ -57,7 +58,7 @@ function isBlockedDestination(item, blockedDomains) {
 }
 
 function publicStore(store = {}) {
-  return omit(store, ['sourceUrl', 'sourceName', 'verificationStatus']);
+  return omit(store, ['sourceUrl', 'sourceName']);
 }
 
 function publicProduct(product = {}) {
@@ -102,7 +103,9 @@ const status = await readJson('collector-status.json', {});
 await writeJson('collector-status.json', publicCollectorMeta(status));
 await writeJson('data-quality-status.json', await readJson('data-quality-status.json', {}));
 
-const stores = await readJson('store-master.json', { version: 1, stores: [] });
+const directoryEncoded = await fs.readFile(path.join(root, 'data/store-directory.json.gz.b64'), 'utf8');
+const stores = JSON.parse(gunzipSync(Buffer.from(directoryEncoded, 'base64')));
+if (Object.keys(stores.coverage || {}).length !== 47 || !stores.stores?.length) throw new Error('Invalid nationwide store directory');
 const coverage = Object.fromEntries(Object.entries(stores.coverage || {}).map(([key, value]) => [key, omit(value, ['sourceName'])]));
 await writeJson('store-master.json', {
   ...omit(stores, ['sourceName']),

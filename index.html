@@ -1336,7 +1336,7 @@ nav{background:#fffffffa;border-top:1px solid var(--line);padding:9px 8px calc(9
         <strong id="storeHomePrefecture">未設定</strong>
       </div>
       <select id="storeScopeSelect" class="sortselect">
-        <option value="home">登録した県</option>
+        <option value="home">設定した地域</option>
         <option value="all">全国・すべて</option>
       </select>
     </div>
@@ -1716,6 +1716,7 @@ let homeLayout=[...DEFAULT_HOME_LAYOUT];
 const ASSET_HISTORY_KEY='pokeca_life_asset_history_v1';
 let assetHistory=[];
 let storeScope='home';
+let storePageSize=100,storeListFilter='',storeLocationError='';
 let liveStoreLocation=null;
 let storeLocationWatchId=null;
 const STORE_MASTER_URL='./store-master.json';
@@ -2387,7 +2388,7 @@ async function save(){
 
   renderAllSafely();
   return true;
-}function toast(t){$('#toast').textContent=t;$('#toast').classList.remove('hide');setTimeout(()=>$('#toast').classList.add('hide'),1800)}function go(x){if(active==='stores'&&x!=='stores'&&liveStoreLocation)stopStoreLocation(true);active=x;$$('.screen').forEach(e=>e.classList.toggle('on',e.dataset.screen===x));$$('nav button').forEach(e=>e.classList.toggle('sel',e.dataset.go===x));$('#title').textContent={home:'ホーム',lottery:'抽選を探す',cards:'カード管理',stores:'ストア',settings:'設定'}[x];$('#fab').classList.toggle('hide',!['lottery','cards','stores'].includes(x));scrollTo(0,0);renderAllSafely()}
+}function toast(t){$('#toast').textContent=t;$('#toast').classList.remove('hide');setTimeout(()=>$('#toast').classList.add('hide'),1800)}function go(x){if(active==='stores'&&x!=='stores'&&(storeLocationWatchId!=null||liveStoreLocation))stopStoreLocation(true);active=x;$$('.screen').forEach(e=>e.classList.toggle('on',e.dataset.screen===x));$$('nav button').forEach(e=>e.classList.toggle('sel',e.dataset.go===x));$('#title').textContent={home:'ホーム',lottery:'抽選を探す',cards:'カード管理',stores:'ストア',settings:'設定'}[x];$('#fab').classList.toggle('hide',!['lottery','cards','stores'].includes(x));scrollTo(0,0);renderAllSafely()}
 function shortUrlText(url){
   if(!url)return '';
   try{
@@ -4302,6 +4303,7 @@ function renderCards(){
 
 function normalizeStoreKey(value){
   return String(value||'')
+    .normalize('NFKC')
     .toLowerCase()
     .replace(/[\s　・･\-‐‑‒–—―_()（）【】「」『』]/g,'')
     .replace(/ｔｓｕｔａｙａ/g,'tsutaya')
@@ -4332,12 +4334,33 @@ async function loadStoreMasterPayload(force=false){
 function mergeStoreMaster(payload){
   if(!payload||!Array.isArray(payload.stores))return false;
   let changed=false;
+  const byId=new Map(D.stores.filter(s=>s.masterId).map(s=>[s.masterId,s]));
+  const byName=new Map();
+  for(const store of D.stores){
+    for(const key of storeNameKeys(store)){
+      const scopeKey=inferStorePrefecture(store)+'|'+key;
+      if(!byName.has(scopeKey))byName.set(scopeKey,[]);
+      byName.get(scopeKey).push(store);
+    }
+  }
+  const masterNameCounts=new Map();
+  for(const master of payload.stores)for(const key of storeNameKeys(master)){
+    const scopeKey=master.prefecture+'|'+key;
+    masterNameCounts.set(scopeKey,(masterNameCounts.get(scopeKey)||0)+1);
+  }
+  const matchedStores=new Set();
   for(const master of payload.stores){
-    const masterKeys=storeNameKeys(master);
-    let existing=D.stores.find(store=>
-      (master.masterId&&store.masterId===master.masterId)||
-      storeNameKeys(store).some(key=>masterKeys.includes(key))
-    );
+    let existing=byId.get(master.masterId);
+    if(!existing){
+      const candidates=new Set();
+      for(const key of storeNameKeys(master)){
+        const scopeKey=master.prefecture+'|'+key;
+        if(masterNameCounts.get(scopeKey)===1)
+          for(const candidate of byName.get(scopeKey)||[])if(!matchedStores.has(candidate))candidates.add(candidate);
+      }
+      if(candidates.size===1)existing=[...candidates][0];
+    }
+    if(existing)matchedStores.add(existing);
     if(existing){
       const before=JSON.stringify(existing);
       existing.masterId=master.masterId||existing.masterId||'';
@@ -4352,6 +4375,9 @@ function mergeStoreMaster(payload){
       existing.verificationStatus=master.verificationStatus||existing.verificationStatus||'pending';
       existing.masterUpdatedAt=payload.updatedAt||existing.masterUpdatedAt||'';
       existing.sourceManaged=true;
+      if(storeCoordinate(existing.latitude,existing.longitude)===null&&storeCoordinate(master.latitude,master.longitude)){
+        existing.latitude=master.latitude;existing.longitude=master.longitude;
+      }
       if(!existing.url)existing.url=master.officialUrl||'';
       if(before!==JSON.stringify(existing))changed=true;
     }else{
@@ -4364,6 +4390,7 @@ function mergeStoreMaster(payload){
         city:master.city||'',
         area:master.area||master.city||'',
         address:master.address||'',
+        latitude:master.latitude??'',longitude:master.longitude??'',
         storeType:master.storeType||'',
         url:master.officialUrl||'',
         officialUrl:master.officialUrl||'',
@@ -4379,20 +4406,20 @@ function mergeStoreMaster(payload){
   return changed;
 }
 function findStoreForLottery(lottery){
-  if(!lottery)return null;
+  if(!lottery||lottery.type!=='店舗')return null;
+  const areas=[...new Set([
+    ...(Array.isArray(lottery.coverage)?lottery.coverage:[]),
+    ...PREFECTURES.filter(pref=>pref!=='全国'&&String(lottery.area||'').includes(pref))
+  ])].filter(pref=>PREFECTURES.includes(pref)&&pref!=='全国');
+  const matchesArea=store=>!areas.length||areas.includes(inferStorePrefecture(store));
   if(lottery.storeId){
-    const existing=D.stores.find(store=>store.id===lottery.storeId);
-    if(existing)return existing;
+    const linked=D.stores.find(store=>store.id===lottery.storeId);
+    if(linked&&matchesArea(linked))return linked;
   }
   const shopKey=normalizeStoreKey(lottery.shop);
   if(!shopKey)return null;
-  for(const store of D.stores){
-    if(storeNameKeys(store).includes(shopKey))return store;
-  }
-  if(shopKey.length<5)return null;
-  return D.stores.find(store=>
-    storeNameKeys(store).some(key=>key.length>=5&&(shopKey.includes(key)||key.includes(shopKey)))
-  )||null;
+  const exact=D.stores.filter(store=>matchesArea(store)&&storeNameKeys(store).includes(shopKey));
+  return exact.length===1?exact[0]:null;
 }
 function linkLotteriesToStores(){
   let changed=false;
@@ -4402,6 +4429,8 @@ function linkLotteriesToStores(){
       if(lottery.storeId!==store.id){lottery.storeId=store.id;changed=true}
       if(lottery.masterStoreId!==store.masterId){lottery.masterStoreId=store.masterId||'';changed=true}
       if(lottery.type==='店舗'&&!lottery.area&&store.prefecture){lottery.area=store.prefecture;changed=true}
+    }else if(lottery.type==='店舗'&&(lottery.storeId||lottery.masterStoreId)){
+      delete lottery.storeId;delete lottery.masterStoreId;changed=true;
     }
   }
   return changed;
@@ -4512,26 +4541,54 @@ function openStoreDetail(store){
 function inferStorePrefecture(store){
   if(!store)return '';
   if(store.prefecture&&PREFECTURES.includes(store.prefecture))return store.prefecture;
-  const text=`${store.area||''} ${store.name||''}`;
+  const text=`${store.address||''} ${store.area||''} ${store.name||''}`;
   return PREFECTURES.find(prefecture=>{
     if(prefecture==='全国')return false;
     const base=prefecture.replace(/[都道府県]$/,'');
     return text.includes(prefecture)||text.includes(base);
   })||'';
 }
-function storeDistanceKm(store){
-  if(!liveStoreLocation)return null;
-  if(store.latitude===''||store.latitude==null||store.longitude===''||store.longitude==null)return null;
-  const latitude=Number(store.latitude);
-  const longitude=Number(store.longitude);
-  if(!Number.isFinite(latitude)||!Number.isFinite(longitude))return null;
+const STORE_PREFECTURE_REFERENCES={
+  '北海道':[43.06,141.35],'青森県':[40.82,140.74],'岩手県':[39.70,141.15],'宮城県':[38.27,140.87],
+  '秋田県':[39.72,140.10],'山形県':[38.24,140.36],'福島県':[37.75,140.47],'茨城県':[36.34,140.45],
+  '栃木県':[36.56,139.88],'群馬県':[36.39,139.06],'埼玉県':[35.86,139.65],'千葉県':[35.61,140.12],
+  '東京都':[35.69,139.69],'神奈川県':[35.45,139.64],'新潟県':[37.90,139.02],'富山県':[36.70,137.21],
+  '石川県':[36.59,136.63],'福井県':[36.06,136.22],'山梨県':[35.66,138.57],'長野県':[36.65,138.18],
+  '岐阜県':[35.39,136.72],'静岡県':[34.98,138.38],'愛知県':[35.18,136.91],'三重県':[34.73,136.51],
+  '滋賀県':[35.00,135.87],'京都府':[35.02,135.76],'大阪府':[34.69,135.52],'兵庫県':[34.69,135.18],
+  '奈良県':[34.69,135.83],'和歌山県':[34.23,135.17],'鳥取県':[35.50,134.24],'島根県':[35.47,133.05],
+  '岡山県':[34.66,133.93],'広島県':[34.40,132.46],'山口県':[34.19,131.47],'徳島県':[34.07,134.56],
+  '香川県':[34.34,134.04],'愛媛県':[33.84,132.77],'高知県':[33.56,133.53],'福岡県':[33.61,130.42],
+  '佐賀県':[33.25,130.30],'長崎県':[32.74,129.87],'熊本県':[32.79,130.74],'大分県':[33.24,131.61],
+  '宮崎県':[31.91,131.42],'鹿児島県':[31.56,130.56],'沖縄県':[26.21,127.68]
+};
+function storeCoordinate(latitude,longitude){
+  if(latitude==null||longitude==null||String(latitude).trim()===''||String(longitude).trim()==='')return null;
+  const lat=Number(latitude),lon=Number(longitude);
+  return Number.isFinite(lat)&&Number.isFinite(lon)&&Math.abs(lat)<=90&&Math.abs(lon)<=180?{latitude:lat,longitude:lon}:null;
+}
+function storeDistanceOrigin(){
+  if(liveStoreLocation)return liveStoreLocation;
+  const pair=STORE_PREFECTURE_REFERENCES[userProfile.prefecture];
+  return pair?storeCoordinate(...pair):null;
+}
+function storeDistanceKm(store,origin=storeDistanceOrigin()){
+  const target=storeCoordinate(store.latitude,store.longitude);
+  if(!origin||!target)return null;
   const toRad=value=>value*Math.PI/180;
-  const lat1=toRad(liveStoreLocation.latitude);
-  const lat2=toRad(latitude);
-  const dLat=lat2-lat1;
-  const dLon=toRad(longitude-liveStoreLocation.longitude);
-  const a=Math.sin(dLat/2)**2+Math.cos(lat1)*Math.cos(lat2)*Math.sin(dLon/2)**2;
+  const lat1=toRad(origin.latitude),lat2=toRad(target.latitude);
+  const dLon=toRad(target.longitude-origin.longitude);
+  const a=Math.max(0,Math.min(1,Math.sin((lat2-lat1)/2)**2+Math.cos(lat1)*Math.cos(lat2)*Math.sin(dLon/2)**2));
   return 6371*2*Math.atan2(Math.sqrt(a),Math.sqrt(1-a));
+}
+function storesInDisplayOrder(stores,scope,query=''){
+  const areas=scope==='all'?[]:homeScopeInfo().areas;
+  const origin=storeDistanceOrigin();
+  const found=stores.filter(store=>{
+    const pref=inferStorePrefecture(store);
+    return (!areas.length||areas.includes(pref))&&`${store.name} ${store.area||''} ${pref} ${store.address||''} ${(store.aliases||[]).join(' ')}`.normalize('NFKC').toLowerCase().includes(query);
+  }).map(store=>({...store,_distance:storeDistanceKm(store,origin)}));
+  return found.sort((a,b)=>(a._distance??Infinity)-(b._distance??Infinity)||String(a.name||'').localeCompare(String(b.name||''),'ja')||String(a.masterId||a.id||'').localeCompare(String(b.masterId||b.id||'')));
 }
 function formatStoreDistance(distance){
   if(distance==null)return '';
@@ -4548,11 +4605,12 @@ function renderStoreLocationUI(){
   const stopButton=$('#stopCurrentLocationButton');
   if(status){
     if(liveStoreLocation){
-      status.textContent='現在地を一時利用中です。端末やアプリ内には保存していません。';
+      status.textContent='現在地からの直線距離が近い順。現在地は保存しません。';
       status.className='store-location-status active';
     }else{
-      status.textContent='住所は保存しません。位置情報はこの画面を開いている間だけ使用します。';
-      status.className='store-location-status';
+      const fallback=userProfile.prefecture?`${userProfile.prefecture}の都道府県庁付近を基準に、直線距離が近い順です。`:'現在地を許可すると、直線距離が近い順に並びます。';
+      status.textContent=[storeLocationError,fallback].filter(Boolean).join(' ');
+      status.className=`store-location-status${storeLocationError?' error':''}`;
     }
   }
   if(useButton)useButton.classList.toggle('hide',Boolean(liveStoreLocation));
@@ -4569,6 +4627,7 @@ function startStoreLocation(){
   if(storeLocationWatchId!=null)navigator.geolocation.clearWatch(storeLocationWatchId);
   storeLocationWatchId=navigator.geolocation.watchPosition(
     position=>{
+      storeLocationError='';
       liveStoreLocation={
         latitude:position.coords.latitude,
         longitude:position.coords.longitude,
@@ -4578,17 +4637,12 @@ function startStoreLocation(){
       renderStores();
     },
     error=>{
-      liveStoreLocation=null;
-      storeLocationWatchId=null;
-      if(status){
-        status.textContent=error.code===1
-          ? '位置情報が許可されていません。iPhoneの設定から許可できます。'
-          : '現在地を取得できませんでした。';
-        status.className='store-location-status error';
-      }
+      if(storeLocationWatchId!=null)navigator.geolocation.clearWatch(storeLocationWatchId);
+      liveStoreLocation=null;storeLocationWatchId=null;
+      storeLocationError=error.code===1?'位置情報が許可されていません。':'現在地を取得できませんでした。';
       renderStores();
     },
-    {enableHighAccuracy:false,maximumAge:60000,timeout:12000}
+    {enableHighAccuracy:true,maximumAge:15000,timeout:12000}
   );
 }
 function stopStoreLocation(silent=false){
@@ -4597,6 +4651,7 @@ function stopStoreLocation(silent=false){
   }
   storeLocationWatchId=null;
   liveStoreLocation=null;
+  storeLocationError='';
   renderStoreLocationUI();
   renderStores();
   if(!silent)toast('位置情報の利用を停止しました');
@@ -4624,25 +4679,12 @@ function renderStores(){  renderStoreLocationUI();
   const search=$('#storeSearch');
   const listNode=$('#storeList');
   if(!search||!listNode)return;
-  const q=search.value.toLowerCase();
-  let stores=(Array.isArray(D.stores)?D.stores:[]).filter(store=>{
-    const prefecture=inferStorePrefecture(store);
-    const scopeMatch=storeScope==='all'||!userProfile.prefecture||prefecture===userProfile.prefecture;
-    const searchMatch=`${store.name} ${store.area||''} ${prefecture}`.toLowerCase().includes(q);
-    return scopeMatch&&searchMatch;
-  });
-
-  stores=stores.map(store=>({...store,_distance:storeDistanceKm(store)}));
-  stores.sort((a,b)=>{
-    if(liveStoreLocation){
-      if(a._distance!=null&&b._distance!=null)return a._distance-b._distance;
-      if(a._distance!=null)return -1;
-      if(b._distance!=null)return 1;
-    }
-    return String(a.name||'').localeCompare(String(b.name||''),'ja');
-  });
-
-  listNode.innerHTML=stores.length?stores.map(store=>{
+  const q=search.value.normalize('NFKC').trim().toLowerCase();
+  const filterKey=[storeScope,homeScopeInfo().areas.join(','),q].join('|');
+  if(storeListFilter!==filterKey){storeListFilter=filterKey;storePageSize=100}
+  const stores=storesInDisplayOrder(Array.isArray(D.stores)?D.stores:[],storeScope,q);
+  const page=stores.slice(0,storePageSize);
+  listNode.innerHTML=page.length?page.map(store=>{
     const prefecture=inferStorePrefecture(store);
     const place=[prefecture,store.area].filter(Boolean).filter((value,index,array)=>array.indexOf(value)===index).join('・')||'地域未設定';
     const distance=store._distance;
@@ -4658,14 +4700,16 @@ function renderStores(){  renderStoreLocationUI();
             <span class="history">過去35日 ${stats.history.length}</span>
             ${verified?'<span class="store-source-badge">公式確認</span>':''}
           </div>
-          ${liveStoreLocation&&distance==null?'<div class="store-scope-note">店舗の距離データは整備中</div>':''}
+          ${storeDistanceOrigin()&&distance==null?'<div class="store-scope-note">店舗の距離データは整備中</div>':''}
           ${!stats.all.length?'<div class="store-data-status">抽選情報は未収集または現在なし。店舗情報自体は確認済みです。</div>':''}
         </div>
         ${distance!=null?`<span class="store-distance">${esc(formatStoreDistance(distance))}</span>`:'<span class="badge open">店舗</span>'}
       </div>
       ${store.memo?`<p style="margin-top:12px">${esc(store.memo)}</p>`:''}
     </div>`;
-  }).join(''):`<div class="empty">${storeScope==='home'&&userProfile.prefecture?`${esc(userProfile.prefecture)}の登録店舗はありません。全国表示へ切り替えると他県も確認できます。`:'店舗がありません。'}</div>`;
+  }).join('')+(stores.length>page.length?`<button type="button" class="secondary full" id="moreStores">もっと表示（${page.length}/${stores.length}店）</button>`:''):`<div class="empty">${q?'検索に一致する店舗がありません。':storeScope==='home'&&userProfile.prefecture?'設定した地域に登録店舗がありません。全国表示に切り替えて他の地域を確認できます。':'登録店舗がありません。'}</div>`;
+  const more=$('#moreStores');
+  if(more)more.onclick=()=>{const top=window.scrollY;storePageSize+=100;renderStores();window.scrollTo(0,top)};
 }
 
 function renderDatabaseStatus(){
@@ -6624,7 +6668,7 @@ if(testSyncButton)testSyncButton.onclick=async()=>{
 };
 
 document.addEventListener('visibilitychange',()=>{
-  if(document.visibilityState==='hidden'&&liveStoreLocation){
+  if(document.visibilityState==='hidden'&&(storeLocationWatchId!=null||liveStoreLocation)){
     stopStoreLocation(true);
   }
   if(document.visibilityState==='visible'&&shouldBackgroundSync()){
