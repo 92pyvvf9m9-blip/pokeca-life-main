@@ -36,6 +36,10 @@ test("collector prunes expired and deleted manual lotteries but keeps valid list
     verified: true,
     qualityVersion: 2,
     manualEntry: true,
+  }, {
+    id: "gangi-fix", shop: "GANGI HOBBYSHOP", product: "拡張パック ステラミラクル",
+    url: "https://www.gangi.co.jp/blog/drawsale-test", applyStartDate: "2026-10-01", applyEndDate: "2026-10-05",
+    status: "open", verified: true, qualityVersion: 2, manualEntry: true,
   }] }));
   await fs.writeFile(files.review, JSON.stringify({ items: [] }));
   await fs.writeFile(files.state, JSON.stringify({ version: 1, sources: {} }));
@@ -50,6 +54,7 @@ test("collector prunes expired and deleted manual lotteries but keeps valid list
       { id: "expired-open-ended", shop: "過去の募集", product: "ポケモンカード関連（シークレット販売会）", verified: true, openEndedApplication: true, applicationConfirmedAt: "2026-09-01T00:00:00Z", applyStartDate: "2026-09-01", url: "https://example.com/expired-entry" },
       { id: "unscheduled", shop: "未確認の募集", product: "ポケモンカード関連", url: "https://example.com/no-schedule" },
       { id: "announced", shop: "ポケモンセンターオンライン", product: "拡張パック 30th CELEBRATION BOX", announcedUpcoming: true, announcementOnly: true, announcementUrl: "https://www.pokemoncenter-online.com/news/?id=20260929" },
+      { id: "gangi-fix", shop: "GANGI HOBBYSHOP", product: "デッキビルドBOX ステラミラクル", url: "https://www.gangi.co.jp/blog/drawsale-test", applyStartDate: "2026-10-01", applyEndDate: "2026-10-05", adminPublished:true, verified:true, manualEntry:true },
       { id: "history", shop: "ポケモンセンターオンライン", product: "30th CELEBRATION カードセット（9種セット・第3回）", historyOnly: true, applyEndDate: "2026-09-16", purchaseEndDate: "2026-10-06" },
     ],
     deleted: [`url:${deletedUrl}`],
@@ -76,7 +81,7 @@ test("collector prunes expired and deleted manual lotteries but keeps valid list
 
     assert.equal(result.code, 0, result.stderr || result.stdout || result.signal);
     const manual = JSON.parse(await fs.readFile(files.manual, "utf8"));
-    assert.deepEqual(manual.lotteries.map(item => item.id), ["current", "open-ended", "expired-open-ended", "unscheduled", "announced", "history"]);
+    assert.deepEqual(manual.lotteries.map(item => item.id), ["current", "open-ended", "expired-open-ended", "unscheduled", "announced", "gangi-fix", "history"]);
     assert.equal(manual.updatedAt, now);
     const status = JSON.parse(await fs.readFile(files.status, "utf8"));
     assert.equal(status.expiredManualPrunedCount, 1);
@@ -86,6 +91,7 @@ test("collector prunes expired and deleted manual lotteries but keeps valid list
     assert.ok(!feed.lotteries.some(item => ['expired-open-ended','unscheduled'].includes(item.id)), "stale or unverified undated applications are not published as active draws");
     assert.ok(feed.lotteries.some(item => item.id === "announced"), "an official schedule notice remains visible without dates");
     assert.ok(feed.lotteries.some(item => item.id === "history"), "recent closed history remains available");
+    assert.deepEqual(feed.lotteries.filter(item => item.id === "gangi-fix").map(item => item.product), ["デッキビルドBOX ステラミラクル"]);
     assert.ok(!feed.lotteries.some(item => item.externalId === deletedUrl), "a deleted manual item is not resurrected from the previous feed");
   } finally {
     await fs.rm(temp, { recursive: true, force: true });

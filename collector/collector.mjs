@@ -615,13 +615,29 @@ async function run() {
       .map(replacementScopeKey)
       .filter(Boolean)
   );
-  const datedManualIds = new Set(manualLotteries
-    .filter((item) => (item.applyEndDate || item.deadline) && (item.url || item.appUrl || item.fallbackUrl))
-    .flatMap((item) => [item.id, item.externalId].filter(Boolean)));
-  const retainedPrevious = trustedPrevious.filter((item) => {
-    if (!item.applyEndDate && !item.deadline && [item.id, item.externalId].some((id) => datedManualIds.has(id))) {
-      return false;
+  const datedManualRecords = new Map();
+  const destinationOf = item => canonicalApplicationUrl(item.url || item.appUrl || item.fallbackUrl || "");
+  const deadlineOf = item => item.applyEndDate || item.deadline || "";
+  for (const item of manualLotteries) {
+    if (!deadlineOf(item) || !destinationOf(item)) continue;
+    for (const id of new Set([item.id, item.externalId].filter(Boolean))) {
+      const variants = datedManualRecords.get(id) || [];
+      variants.push(item);
+      datedManualRecords.set(id, variants);
     }
+  }
+  const retainedPrevious = trustedPrevious.filter((item) => {
+    // Old payloads can contain the same ID with an earlier catalog name.
+    // Prefer the current manual record only for the same deadline and destination.
+    const sameManualRecord = [item.id, item.externalId].some(id =>
+      (datedManualRecords.get(id) || []).some(current =>
+        !deadlineOf(item) || (
+          deadlineOf(current) === deadlineOf(item) &&
+          destinationOf(current) === destinationOf(item)
+        )
+      )
+    );
+    if (sameManualRecord) return false;
     const scope = replacementScopeKey(item);
     return !scope || !authoritativeScopes.has(scope);
   });
