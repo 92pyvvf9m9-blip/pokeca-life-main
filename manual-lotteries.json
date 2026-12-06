@@ -1,7 +1,38 @@
 {
   "version": 5,
-  "updatedAt": "2026-12-06T15:07:44.784Z",
+  "updatedAt": "2026-12-06T15:42:39.714Z",
   "lotteries": [
+    {
+      "id": "bookoff-sapporo-miyanosawa-30th-premium-deck-2026-12-07",
+      "externalId": "bookoff-sapporo-miyanosawa-30th-premium-deck-2026-12-07",
+      "shop": "ブックオフトレカ5号札幌宮の沢店",
+      "product": "30th CELEBRATION プレミアムデッキセット エーフィ・ブラッキー",
+      "type": "店舗",
+      "area": "北海道",
+      "coverage": [
+        "北海道"
+      ],
+      "status": "open",
+      "manualEntry": true,
+      "adminPublished": true,
+      "verified": true,
+      "confidence": 0.99,
+      "updatedAt": "2026-12-06T15:42:39.714Z",
+      "url": "https://docs.google.com/forms/d/e/1FAIpQLSd4tv-QRmml060SpFazNjOg9M13w3fYbWYFa8r6lGNgYl10bA/viewform",
+      "sourceUrl": "https://docs.google.com/forms/d/e/1FAIpQLSd4tv-QRmml060SpFazNjOg9M13w3fYbWYFa8r6lGNgYl10bA/viewform",
+      "announcementUrl": "https://docs.google.com/forms/d/e/1FAIpQLSd4tv-QRmml060SpFazNjOg9M13w3fYbWYFa8r6lGNgYl10bA/viewform",
+      "destinationType": "direct",
+      "applyStartDate": "2026-12-01",
+      "applyEndDate": "2026-12-07",
+      "applyEndTime": "21:00",
+      "resultStartDate": "2026-12-10",
+      "resultNote": "12月10日中に店頭と店舗公式Xで発表。",
+      "purchaseStartDate": "2026-12-12",
+      "purchaseStartTime": "10:00",
+      "purchaseEndDate": "2026-12-13",
+      "purchaseEndTime": "21:00",
+      "instructions": "Web応募・店頭受取。11月30日までに作成した当店のポイントカードが必要。受取は本人のみ。ポイントカードと顔写真付き本人確認書類を持参。"
+    },
     {
       "id": "cardlabo-avanti-box-2026-12-08",
       "externalId": "cardlabo-avanti-box-2026-12-08",
