@@ -12,7 +12,8 @@ on:
       - .github/workflows/collect-lotteries.yml
   workflow_dispatch:
   schedule:
-    - cron: "*/15 * * * *"
+    # JST (UTC+9): 09:00–21:00 inclusive. Scheduled starts can be delayed by GitHub.
+    - cron: "0 0-12 * * *"
 
 permissions:
   contents: write
@@ -23,11 +24,14 @@ concurrency:
 
 jobs:
   collect:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 10
 
     steps:
       - uses: actions/checkout@v6
+        with:
+          ref: main
 
       - uses: actions/setup-node@v6
         with:
@@ -44,15 +48,9 @@ jobs:
       - name: Collect and verify lottery information
         run: npm run collect
         env:
+          # Only reach publication after npm run collect passes the public-feed validator.
+          POKECA_ALLOW_VALIDATED_PARTIAL: "1"
           POKECA_PRIVATE_STATUS_PATH: .private/collector-status.json
-          OPENAI_VALIDATOR_ENDPOINT: ${{ secrets.OPENAI_VALIDATOR_ENDPOINT }}
-          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
-          GEMINI_VALIDATOR_ENDPOINT: ${{ secrets.GEMINI_VALIDATOR_ENDPOINT }}
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          XAI_VALIDATOR_ENDPOINT: ${{ secrets.XAI_VALIDATOR_ENDPOINT }}
-          XAI_API_KEY: ${{ secrets.XAI_API_KEY }}
-          X_API_BEARER_TOKEN: ${{ secrets.X_API_BEARER_TOKEN }}
-          X_MONITOR_ACCOUNTS_JSON: ${{ secrets.X_MONITOR_ACCOUNTS_JSON }}
 
       - name: Verify public feed contains no provenance fields
         run: node scripts/check-public-privacy.mjs
@@ -61,15 +59,18 @@ jobs:
         run: |
           git config user.name "pokeca-life-bot"
           git config user.email "pokeca-life-bot@users.noreply.github.com"
-          git add lottery-feed.json collector-status.json data-quality-status.json manual-lotteries.json
+          git add lottery-feed.json collector-status.json data-quality-status.json
           if git diff --cached --quiet; then
             echo "No public feed changes"
           else
             git commit -m "chore: update lottery feed"
-            git push
+            git push origin HEAD:main
           fi
 
       - name: Report collector health
+        # Source health is surfaced even for a validated, partially collected feed.
+        # Do not prevent the downstream Pages deployment of valid records.
+        continue-on-error: true
         run: npm run report:collector
         env:
           POKECA_STATUS_PATH: .private/collector-status.json

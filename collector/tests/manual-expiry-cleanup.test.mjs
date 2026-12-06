@@ -61,6 +61,7 @@ test("collector prunes expired and deleted manual lotteries but keeps valid list
       env: {
         ...process.env,
         POKECA_NOW: now,
+        POKECA_PRUNE_MANUAL_FILE: "1",
         POKECA_SOURCES_PATH: files.sources,
         POKECA_FEED_PATH: files.feed,
         POKECA_STATUS_PATH: files.status,

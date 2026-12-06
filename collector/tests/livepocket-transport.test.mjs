@@ -16,7 +16,9 @@ test("working search and unrelated sources never trigger another request", async
 });
 test("failed fallback and access checks do not invent search entries", async () => {
   const shell = "Just a moment enable JavaScript and cookies";
-  const result = await recoverLivePocketSearch(source, shell, async () => { throw new Error("timeout"); });
+  let requested = false;
+  const result = await recoverLivePocketSearch(source, shell, async () => { requested = true; return '<a href="/e/abc01">抽選</a>'; });
+  assert.equal(requested, false);
   assert.equal(result.html, shell);
   assert.equal(result.fallbackUsed, false);
   assert.equal(livePocketResponseClass(shell), "access_check");

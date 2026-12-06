@@ -14,6 +14,7 @@ const KNOWN_PARSERS = new Set([
   "geo-lottery",
   "hobby-station-news",
   "furuichi-news",
+  "pokemon-center-help",
 ]);
 
 function text(value = "") {

@@ -3,7 +3,6 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseSourceDocument } from "./lib/parser.mjs";
 import { canonicalApplicationUrl, dedupeItems, keepRelevant, sanitizeForPublic } from "./lib/dedupe.mjs";
-import { validateWithAI } from "./lib/ai-router.mjs";
 import { discoverCandidateLinksDetailed, discoverSearchPagination, pageLooksRelevant } from "./lib/discovery.mjs";
 import { withMaintainedSources } from "./lib/maintained-sources.mjs";
 import { recoverLivePocketSearch, LIVEPOCKET_USER_AGENT } from "./lib/livepocket-transport.mjs";
@@ -57,7 +56,7 @@ function publicErrorMessage(error) {
 
 function classifySourceFailure(error) {
   const message = publicErrorMessage(error);
-  if (/HTTP\s+(?:401|403|429)\b/i.test(message)) {
+  if (/HTTP\s+(?:401|403|429)\b|access check|waiting room/i.test(message)) {
     return { failureClass: "access_blocked", severity: "warning" };
   }
   if (/HTTP\s+5\d\d\b|abort|timeout|timed out|fetch failed|network/i.test(message)) {
@@ -131,7 +130,14 @@ async function fetchDocument(source) {
       },
     });
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    const recovered = await recoverLivePocketSearch(source, await response.text());
+    const body = await response.text();
+    const responseHost = new URL(response.url || source.url).hostname.toLowerCase();
+    if (responseHost === "wr.pokemoncenter-online.com") throw new Error("Official waiting room");
+    if (!body.trim()) throw new Error("Empty source response");
+    const recovered = await recoverLivePocketSearch(source, body);
+    if (source.parser === "livepocket-search" && recovered.responseClass === "access_check") {
+      throw new Error("LivePocket access check");
+    }
     const html = recovered.html;
     if (source.parser === "livepocket-search") {
       console.log(JSON.stringify({ searchFetch: { responseClass: recovered.responseClass, responseBytes: Buffer.byteLength(html), fallbackUsed: recovered.fallbackUsed } }));
@@ -319,7 +325,9 @@ async function run() {
   if (registry.errors.length) {
     throw new Error(`Source registry validation failed: ${registry.errors.join(" / ")}`);
   }
-  const enabledSources = registry.sources.filter((source) => source.enabled !== false);
+  const todayJst = new Date(new Date(startedAt).getTime() + 9 * 3600000).toISOString().slice(0, 10);
+  const enabledSources = registry.sources.filter((source) => source.enabled !== false
+    && (!/^\d{4}-\d{2}-\d{2}$/.test(source.stopCrawlingAfter || "") || source.stopCrawlingAfter >= todayJst));
   const blockedDestinationDomains = Array.isArray(registry.blockedDestinationDomains)
     ? registry.blockedDestinationDomains
     : [];
@@ -340,7 +348,7 @@ async function run() {
     .filter((item) => item && typeof item === "object");
   const relevantManualLotteries = keepRelevant(rawManualLotteries, new Date(startedAt));
   const expiredManualPrunedCount = rawManualLotteries.length - relevantManualLotteries.length;
-  if (expiredManualPrunedCount > 0) {
+  if (process.env.POKECA_PRUNE_MANUAL_FILE === "1" && expiredManualPrunedCount > 0) {
     if (Array.isArray(manualPayload)) {
       await writeJson(MANUAL_LOTTERIES_PATH, relevantManualLotteries);
     } else {
@@ -600,11 +608,20 @@ async function run() {
   const currentCollected = expandedCollection.items;
   const authoritativeScopes = new Set(
     currentCollected
-      .filter((item) => item?.sourceKind !== "manual" && item?.manualEntry !== true)
+      .filter((item) => item?.sourceKind !== "manual" && item?.manualEntry !== true
+        // These sources must confirm their destination asynchronously below.
+        && !["aggregated", "intelligence", "x"].includes(item.sourceKind)
+        && evaluateCandidate(item, productCatalog, new Date(startedAt), { blockedDestinationDomains }).accepted)
       .map(replacementScopeKey)
       .filter(Boolean)
   );
+  const datedManualIds = new Set(manualLotteries
+    .filter((item) => (item.applyEndDate || item.deadline) && (item.url || item.appUrl || item.fallbackUrl))
+    .flatMap((item) => [item.id, item.externalId].filter(Boolean)));
   const retainedPrevious = trustedPrevious.filter((item) => {
+    if (!item.applyEndDate && !item.deadline && [item.id, item.externalId].some((id) => datedManualIds.has(id))) {
+      return false;
+    }
     const scope = replacementScopeKey(item);
     return !scope || !authoritativeScopes.has(scope);
   });
@@ -699,15 +716,7 @@ async function run() {
     }
     if (gate.checks.directDestination && gate.checks.destinationVerified) directVerifiedCount += 1;
 
-    let finalConfidence = Number(candidate.confidence || 0);
-    if (!gate.accepted && finalConfidence < 0.8) {
-      const ai = await validateWithAI(candidate);
-      if (ai.enabled && ai.accepted) {
-        finalConfidence = Math.max(finalConfidence, Number(ai.confidence || 0));
-        candidate.confidence = Number(finalConfidence.toFixed(2));
-        gate = evaluateCandidate(candidate, productCatalog, new Date(startedAt), { blockedDestinationDomains });
-      }
-    }
+    const finalConfidence = Number(candidate.confidence || 0);
 
     if (gate.accepted) {
       const publicCandidate = sanitizeForPublic({
@@ -1012,7 +1021,9 @@ async function run() {
     xLivePocketEnrichedCount: xEnrichment.livePocketEnrichedCount,
     xGoogleFormEnrichedCount: xEnrichment.googleFormEnrichedCount,
   }, null, 2));
-  if (runStatus === "partial") {
+  // GitHub can deploy independently validated records from working sources;
+  // strict local/diagnostic callers still get a nonzero exit for partial health.
+  if (runStatus === "partial" && process.env.POKECA_ALLOW_VALIDATED_PARTIAL !== "1") {
     throw new Error(`Collector finished with fatal status: ${statusReasons.join(" / ") || "unknown"}`);
   }
 }

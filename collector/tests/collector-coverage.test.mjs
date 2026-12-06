@@ -25,7 +25,7 @@ test("modern LivePocket markup does not leak quoted attribute arrows into text",
 });
 
 test("LivePocket search bounds pagination and merges duplicate event subdomains", () => {
-  const source = MAINTAINED_SOURCES[0];
+  const source = MAINTAINED_SOURCES.find(item => item.id === "livepocket-current-pokemon");
   const second = new URL(source.url);
   second.searchParams.set("page", "2");
   const third = new URL(source.url);
@@ -96,13 +96,13 @@ test("Yodobashi official product and separate date labels form a nationwide ship
     <p>抽選お申し込み期間</p><p>2026年10月5日午前11時00分～2026年10月6日午前10時59分</p>
     <p>抽選結果発表</p><p>2026年10月6日午後6時00分</p>
     <p>ご注文期限</p><p>2026年10月7日午後11時59分</p>`;
-  const [item] = parseSourceDocument(MAINTAINED_SOURCES[3], html, "2026-10-06T05:30:00Z");
+  const [item] = parseSourceDocument(MAINTAINED_SOURCES.find(item => item.id === "yodobashi-official-lottery"), html, "2026-10-06T05:30:00Z");
   assert.ok(item);
   assert.equal(item.type, "通販");
   assert.equal(item.applyEndTime, "10:59");
   assert.equal(item.resultStartTime, "18:00");
   assert.equal(item.purchaseEndTime, "23:59");
-  assert.deepEqual(parseSourceDocument(MAINTAINED_SOURCES[3], "抽選結果は順次発表します", "2026-10-06T05:30:00Z"), []);
+  assert.deepEqual(parseSourceDocument(MAINTAINED_SOURCES.find(item => item.id === "yodobashi-official-lottery"), "抽選結果は順次発表します", "2026-10-06T05:30:00Z"), []);
 });
 
 test("remote imports retain regional coverage and explicitly confirmed application facts", () => {

@@ -25,6 +25,9 @@ async function curlHtml(url) {
 export async function recoverLivePocketSearch(source, html, fallback = curlHtml) {
   let host = "";
   try { host = new URL(source.url).hostname; } catch {}
+  const primaryClass = livePocketResponseClass(html);
+  // Explicit access checks are not a transport problem; respect them.
+  if (primaryClass === "access_check") return { html, fallbackUsed: false, responseClass: primaryClass };
   if (source.parser !== "livepocket-search" || !/(^|\.)livepocket\.jp$/i.test(host) || livePocketEventCount(html)) return { html, fallbackUsed: false, responseClass: livePocketResponseClass(html) };
   try {
     const alternate = await fallback(source.url);

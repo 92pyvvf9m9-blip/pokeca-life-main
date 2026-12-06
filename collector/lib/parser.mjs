@@ -3,6 +3,7 @@ import { extractLinks, htmlToText, normalizeLines } from "./html.mjs";
 import { parseDateRange } from "./dates.mjs";
 import { enrichAppDestination } from "./app-destination.mjs";
 import { normalizeOcrText } from "./image-ocr.mjs";
+import { parsePokemonCenterHelp, purchaseHistoryRequirement } from "./pokemon-center-help.mjs";
 
 const STOP_LABELS = [
   "応募期間",
@@ -1048,6 +1049,19 @@ export function parseSourceDocument(source, html, collectedAt = new Date().toISO
   else if (source.parser === "listing-intelligence-v1") records = parseListingIntelligence(source, html, collectedAt);
   else if (source.parser === "geo-lottery") records = parseGeoLottery(source, html, collectedAt);
   else if (source.parser === "hobby-station-news") records = parseHobbyStationNews(source, html, collectedAt);
+  else if (source.parser === "pokemon-center-help") {
+    const entry = parsePokemonCenterHelp(source, html, collectedAt);
+    records = !entry ? [] : [{
+      ...buildRecord({
+        source: { ...source, noticeOnly: !entry.actionUrl, officialNotice: !entry.actionUrl, destinationType: entry.actionUrl ? "direct" : "notice" },
+        product: entry.product, applyText: entry.applyText, resultText: entry.resultText, purchaseText: entry.purchaseText,
+        html, collectedAt, actionUrlOverride: entry.actionUrl || source.url,
+        typeOverride: "通販", areaOverride: "全国",
+      }),
+      purchaseHistoryRequirement: purchaseHistoryRequirement(entry.evidence),
+      instructions: entry.instructions,
+    }];
+  }
   else if (source.parser === "furuichi-news") records = parseFuruichiNews(source, html, collectedAt);
   else records = parseGeneric(source, html, collectedAt);
 
