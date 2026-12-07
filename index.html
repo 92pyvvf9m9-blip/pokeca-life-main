@@ -2427,7 +2427,12 @@ function displayLotteryProduct(value){
   return cleaned||'商品名未設定';
 }
 function lotteryDisplayProduct(item){
-  return displayLotteryProduct(item?.displayProduct||item?.product||'');
+  const label=displayLotteryProduct(item?.displayProduct||item?.product||'');
+  // The catalogue uses the pack name; these official lottery offers are sold by the box.
+  const url=canonicalLotteryStateUrl(item?.url||'');
+  if((url==='https://www.pokemoncenter-online.com/news?id=20261127'||url==='https://www.pokemoncenter-online.com/news/?id=20261127'||url==='https://form.amiami.jp/draw20261204')&&
+     normalizeLotteryStateKeyText(label)==='拡張パック30thcelebration')return `${label} BOX`;
+  return label;
 }
 
 
