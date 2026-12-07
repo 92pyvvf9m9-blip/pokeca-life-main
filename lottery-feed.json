@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-06T16:01:24.804Z",
+  "updatedAt": "2026-12-07T00:42:23.469Z",
   "meta": {
     "collectorVersion": "1.24.10",
-    "lastRunAt": "2026-12-06T16:01:24.804Z",
+    "lastRunAt": "2026-12-07T00:42:23.469Z",
     "status": "degraded",
     "reviewCount": 1,
     "publishedCount": 69,
@@ -24,7 +24,7 @@
     "autoCollectedCount": 3,
     "multiProductExpandedCount": 0,
     "catalogGroupExpandedCount": 0,
-    "replacedPreviousCount": 26,
+    "replacedPreviousCount": 25,
     "ocrAppliedCount": 0,
     "ocrImageCount": 0,
     "quality": {
@@ -39,7 +39,7 @@
       "autoCollectedCount": 3,
       "multiProductExpandedCount": 0,
       "catalogGroupExpandedCount": 0,
-      "replacedPreviousCount": 26,
+      "replacedPreviousCount": 25,
       "ocrAppliedCount": 0,
       "ocrImageCount": 0,
       "rule": "catalog+deadline+direct-destination-or-official-store-notice"
@@ -77,7 +77,7 @@
       "purchaseEndDate": "2026-12-20",
       "instructions": "Web応募・金沢の店頭購入限定。1人1部門、当選後に対象7商品から異なる2点まで選択可。本人確認書類と購入時の店舗会員登録が必要。12月14・15日は休業。",
       "memo": "対象：ストームエメラルダ、アビスアイ、メガブレイブ、メガシンフォニア、ハドウシーカー、30th CELEBRATION、MEGAスペシャルデッキセット。",
-      "collectedAt": "2026-12-06T16:01:24.804Z",
+      "collectedAt": "2026-12-07T00:42:23.469Z",
       "qualityVersion": 2
     },
     {
@@ -108,7 +108,7 @@
       "purchaseStartDate": "2026-12-11",
       "purchaseEndDate": "2026-12-14",
       "instructions": "Web応募・辰口店で店頭購入。1人1BOX・6,000円。顔写真付きの指定本人確認書類が必要。取り置きは12月14日の閉店まで。",
-      "collectedAt": "2026-12-06T16:01:24.804Z",
+      "collectedAt": "2026-12-07T00:42:23.469Z",
       "productCatalogId": "pcg-2026-11-27-601c1622d949",
       "qualityVersion": 2
     },
@@ -142,7 +142,7 @@
       "purchaseEndTime": "23:00",
       "instructions": "Web応募・鯖江店で店頭購入。1人1回、4種のうち1種を選ぶ。購入時は指定の本人確認書類を持参。",
       "memo": "対象：ムニキスゼロ・ニンジャスピナー（各5,400円）、ストームエメラルダ・ハドウシーカー（各6,000円）。",
-      "collectedAt": "2026-12-06T16:01:24.804Z",
+      "collectedAt": "2026-12-07T00:42:23.469Z",
       "qualityVersion": 2
     },
     {
@@ -174,7 +174,7 @@
       "purchaseEndDate": "2026-12-13",
       "purchaseEndTime": "21:00",
       "instructions": "Web応募・店頭受取。11月30日までに作成した当店のポイントカードが必要。受取は本人のみ。ポイントカードと顔写真付き本人確認書類を持参。",
-      "collectedAt": "2026-12-06T16:01:24.804Z",
+      "collectedAt": "2026-12-07T00:42:23.469Z",
       "productCatalogId": "pcg-2026-09-16-003",
       "qualityVersion": 2
     },
@@ -204,7 +204,7 @@
       "purchaseStartDate": "2026-12-10",
       "purchaseEndDate": "2026-12-16",
       "instructions": "店舗の公式Xをフォローし、対象投稿をリポスト。アバンティ京都店の店頭購入のみ。締切の時刻は店舗の投稿で確認。",
-      "collectedAt": "2026-12-06T16:01:24.804Z",
+      "collectedAt": "2026-12-07T00:42:23.469Z",
       "productCatalogId": "pcg-2026-09-16-001",
       "qualityVersion": 2
     },
@@ -234,7 +234,7 @@
       "purchaseStartDate": "2026-12-10",
       "purchaseEndDate": "2026-12-16",
       "instructions": "店舗の公式Xをフォローし、対象投稿をリポスト。アバンティ京都店の店頭購入のみ。締切の時刻は店舗の投稿で確認。",
-      "collectedAt": "2026-12-06T16:01:24.804Z",
+      "collectedAt": "2026-12-07T00:42:23.469Z",
       "productCatalogId": "pcg-2026-09-16-003",
       "qualityVersion": 2
     },
@@ -266,7 +266,7 @@
       "purchaseEndDate": "2026-12-08",
       "purchaseEndTime": "23:30",
       "instructions": "Loppi抽選。11月25日10時までに登録済みのローソンWEB会員が対象。商品受取は12月18日以降、お渡し開始から7日間。",
-      "collectedAt": "2026-12-06T16:01:24.804Z",
+      "collectedAt": "2026-12-07T00:42:23.469Z",
       "productCatalogId": "pcg-2026-09-16-003",
       "qualityVersion": 2
     },
@@ -280,7 +280,7 @@
       "url": "https://www.pokemoncenter-online.com/news/?id=20261127",
       "verified": true,
       "confidence": 0.99,
-      "collectedAt": "2026-12-06T16:01:24.804Z",
+      "collectedAt": "2026-12-07T00:42:23.469Z",
       "updatedAt": "2026-12-06T10:19:22.796Z",
       "applyStartDate": "2026-12-01",
       "applyStartTime": "14:00",
@@ -321,7 +321,7 @@
       "url": "https://www.pokemoncenter-online.com/news/?id=20261127",
       "verified": true,
       "confidence": 0.99,
-      "collectedAt": "2026-12-06T16:01:24.804Z",
+      "collectedAt": "2026-12-07T00:42:23.469Z",
       "updatedAt": "2026-12-06T10:19:22.796Z",
       "applyStartDate": "2026-12-01",
       "applyStartTime": "14:00",
@@ -362,7 +362,7 @@
       "url": "https://www.pokemoncenter-online.com/news/?id=20261127",
       "verified": true,
       "confidence": 0.99,
-      "collectedAt": "2026-12-06T16:01:24.804Z",
+      "collectedAt": "2026-12-07T00:42:23.469Z",
       "updatedAt": "2026-12-06T10:19:22.796Z",
       "applyStartDate": "2026-12-01",
       "applyStartTime": "14:00",
@@ -417,7 +417,7 @@
       "purchaseEndTime": "23:59",
       "instructions": "購入履歴必須：会員登録に加え、福福トレカ ポケモンカード通販店で1回以上の取引完了済み購入が必要。",
       "memo": "【購入履歴必須】1BOX。別途送料。",
-      "collectedAt": "2026-12-06T16:01:24.804Z",
+      "collectedAt": "2026-12-07T00:42:23.469Z",
       "productCatalogId": "pcg-2026-09-16-001",
       "qualityVersion": 2
     },
@@ -444,7 +444,7 @@
       "instructions": "購入履歴があると優先：購入履歴なしでも応募可。会員登録・メルマガ購読必須。2025/12/4〜2026/12/3の受取済み合計5,000円以上で優先。",
       "memo": "【購入履歴があると優先】7,200円、送料別。商品ごとの配送。 転売目的は対象外。",
       "announcementUrl": "https://form.amiami.jp/draw20261204",
-      "collectedAt": "2026-12-06T16:01:24.804Z",
+      "collectedAt": "2026-12-07T00:42:23.469Z",
       "productCatalogId": "pcg-2026-09-16-001",
       "qualityVersion": 2
     },
@@ -471,7 +471,7 @@
       "instructions": "購入履歴があると優先：購入履歴なしでも応募可。会員登録・メルマガ購読必須。2025/12/4〜2026/12/3の受取済み合計5,000円以上で優先。",
       "memo": "【購入履歴があると優先】6,000円、送料別。商品ごとの配送。 転売目的は対象外。",
       "announcementUrl": "https://form.amiami.jp/draw20261204",
-      "collectedAt": "2026-12-06T16:01:24.804Z",
+      "collectedAt": "2026-12-07T00:42:23.469Z",
       "productCatalogId": "pcg-2026-07-31-004",
       "qualityVersion": 2
     },
@@ -498,7 +498,7 @@
       "instructions": "購入履歴があると優先：購入履歴なしでも応募可。会員登録・メルマガ購読必須。2025/12/4〜2026/12/3の受取済み合計5,000円以上で優先。",
       "memo": "【購入履歴があると優先】5,400円、送料別。商品ごとの配送。 転売目的は対象外。",
       "announcementUrl": "https://form.amiami.jp/draw20261204",
-      "collectedAt": "2026-12-06T16:01:24.804Z",
+      "collectedAt": "2026-12-07T00:42:23.469Z",
       "productCatalogId": "pcg-2026-03-13-009",
       "qualityVersion": 2
     },
@@ -525,7 +525,7 @@
       "instructions": "購入履歴があると優先：購入履歴なしでも応募可。会員登録・メルマガ購読必須。2025/12/4〜2026/12/3の受取済み合計5,000円以上で優先。",
       "memo": "【購入履歴があると優先】5,400円、送料別。商品ごとの配送。 転売目的は対象外。",
       "announcementUrl": "https://form.amiami.jp/draw20261204",
-      "collectedAt": "2026-12-06T16:01:24.804Z",
+      "collectedAt": "2026-12-07T00:42:23.469Z",
       "productCatalogId": "pcg-2025-08-01-019",
       "qualityVersion": 2
     },
@@ -552,7 +552,7 @@
       "instructions": "購入履歴があると優先：購入履歴なしでも応募可。会員登録・メルマガ購読必須。2025/12/4〜2026/12/3の受取済み合計5,000円以上で優先。",
       "memo": "【購入履歴があると優先】5,400円、送料別。商品ごとの配送。 転売目的は対象外。",
       "announcementUrl": "https://form.amiami.jp/draw20261204",
-      "collectedAt": "2026-12-06T16:01:24.804Z",
+      "collectedAt": "2026-12-07T00:42:23.469Z",
       "productCatalogId": "pcg-2025-08-01-018",
       "qualityVersion": 2
     },
@@ -580,7 +580,7 @@
       "memo": "【購入履歴があると優先】10,800円、送料別。商品ごとの配送。 転売目的は対象外。",
       "announcementUrl": "https://form.amiami.jp/draw20261204",
       "displayProduct": "30th CELEBRATION カードセット（9種セット）",
-      "collectedAt": "2026-12-06T16:01:24.804Z",
+      "collectedAt": "2026-12-07T00:42:23.469Z",
       "qualityVersion": 2
     },
     {
@@ -606,7 +606,7 @@
       "resultStartTime": "12:00",
       "instructions": "購入履歴必須：Luruna Cardでの購入履歴1回以上、PAY IDのショップフォローが条件。当選時は案内に従い、24時間以内にフォロー画面を提出。",
       "memo": "【購入履歴必須】抽選申込時に決済枠の仮確保あり。支払い方法によっては即時引き落としの場合あり。",
-      "collectedAt": "2026-12-06T16:01:24.804Z",
+      "collectedAt": "2026-12-07T00:42:23.469Z",
       "productCatalogId": "pcg-2026-09-16-001",
       "qualityVersion": 2
     },
@@ -633,7 +633,7 @@
       "resultStartTime": "00:00",
       "instructions": "購入履歴必須：Luruna Cardでの購入履歴1回以上、PAY IDのショップフォローが条件。当選時は案内に従い、24時間以内にフォロー画面を提出。",
       "memo": "【購入履歴必須】抽選申込時に決済枠の仮確保あり。支払い方法によっては即時引き落としの場合あり。",
-      "collectedAt": "2026-12-06T16:01:24.804Z",
+      "collectedAt": "2026-12-07T00:42:23.469Z",
       "productCatalogId": "pcg-2026-09-16-003",
       "qualityVersion": 2
     },
@@ -658,7 +658,7 @@
       "resultNote": "応募締切後にメールで通知。",
       "instructions": "購入履歴不要：会員登録に加え、公式Xのフォローと対象投稿のリポストが必要。",
       "memo": "【購入履歴不要】4,200円、送料別。当選者に専用購入ページを案内。",
-      "collectedAt": "2026-12-06T16:01:24.804Z",
+      "collectedAt": "2026-12-07T00:42:23.469Z",
       "productCatalogId": "pcg-2024-07-19-526b01021872",
       "qualityVersion": 2
     },
@@ -686,7 +686,7 @@
       "purchaseEndDate": "2026-12-27",
       "instructions": "購入履歴必須：2026/1/1〜12/20にエディオンネットショップで税込5,000円以上。対象会員、SMS認証が必要。",
       "memo": "【購入履歴必須】通販限定。取得した当選通知に従い事前決済。転売目的は応募無効。",
-      "collectedAt": "2026-12-06T16:01:24.804Z",
+      "collectedAt": "2026-12-07T00:42:23.469Z",
       "qualityVersion": 2
     },
     {
@@ -713,7 +713,7 @@
       "purchaseEndDate": "2026-12-27",
       "instructions": "購入履歴必須：2026/1/1〜12/20にエディオンネットショップで税込5,000円以上。対象会員、SMS認証が必要。",
       "memo": "【購入履歴必須】通販限定。取得した当選通知に従い事前決済。転売目的は応募無効。",
-      "collectedAt": "2026-12-06T16:01:24.804Z",
+      "collectedAt": "2026-12-07T00:42:23.469Z",
       "qualityVersion": 2
     },
     {
@@ -740,7 +740,7 @@
       "purchaseEndDate": "2026-12-10",
       "instructions": "店頭受け取り。Xの@MintHiroshimaフォローとMINTメンバーズアプリ会員登録が必要。受け取り時は当選メールと本人確認書類を提示。",
       "memo": "6,000円。広島店で12/8正午から12/10閉店までに購入。1人1回、1点。",
-      "collectedAt": "2026-12-06T16:01:24.804Z",
+      "collectedAt": "2026-12-07T00:42:23.469Z",
       "productCatalogId": "pcg-2026-07-31-004",
       "qualityVersion": 2
     },
@@ -768,7 +768,7 @@
       "applyEndTime": "17:59",
       "resultNote": "当選者への連絡はメール。",
       "instructions": "ゲオ抽選販売専用サイトで応募。当選者本人が選択店舗で購入。ゲオアプリと店舗レンタル会員機能付きPontaの連携、店頭本人確認が必要。",
-      "collectedAt": "2026-12-06T16:01:24.804Z",
+      "collectedAt": "2026-12-07T00:42:23.469Z",
       "productCatalogId": "pcg-2026-11-27-601c1622d949",
       "qualityVersion": 2
     },
@@ -796,7 +796,7 @@
       "applyEndTime": "17:59",
       "resultNote": "当選者への連絡はメール。",
       "instructions": "ゲオ抽選販売専用サイトで応募。当選者本人が選択店舗で購入。ゲオアプリと店舗レンタル会員機能付きPontaの連携、店頭本人確認が必要。",
-      "collectedAt": "2026-12-06T16:01:24.804Z",
+      "collectedAt": "2026-12-07T00:42:23.469Z",
       "qualityVersion": 2
     },
     {
