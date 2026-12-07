@@ -1700,7 +1700,7 @@ nav{background:#fffffffa;border-top:1px solid var(--line);padding:9px 8px calc(9
 <div id="backdrop" class="backdrop hide"><div class="sheet"><div class="modalhead"><h2 id="modalTitle"></h2><button id="close" class="icon"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><form id="form" class="form"></form></div></div><div id="toast" class="toast hide"></div>
 <script src="./ocr-import-core.js"></script>
 <script src="./app-destination-core.js"></script>
-<script src="./lottery-identity-core.js"></script>
+<script src="./lottery-identity-core.js?v=2"></script>
 <script src="./lottery-lifecycle-core.js"></script>
 <script src="./remote-feed-core.js"></script>
 <script>
@@ -2147,6 +2147,7 @@ function lotteryUserStateKeys(item){
   const composite=lotteryIdentity(item);
   return [...new Set([
     composite?`identity:${composite}`:'',
+    window.PokecaLotteryIdentityCore?.legacyIdentity?`identity:${window.PokecaLotteryIdentityCore.legacyIdentity(item)}`:'',
     item.id?`id:${item.id}`:'',
     item.externalId&&!/^https?:\/\//i.test(String(item.externalId))?`external:${item.externalId}|${composite}`:'',
     item.remoteId&&!/^https?:\/\//i.test(String(item.remoteId))?`remote:${item.remoteId}|${composite}`:''
@@ -2319,8 +2320,10 @@ function repairDuplicateLotteries(){
   const order=[];
   let changed=false;
 
+  const keyAliases=new Map();
   for(const raw of D.lotteries){
     const item={...raw};
+    const legacy=window.PokecaLotteryIdentityCore?.legacyIdentity?.(raw)||lotteryIdentity(raw);
     const cleanedShop=String(item.shop||'').replace(/^name\s*[:：]\s*/i,'').replace(/^店舗名\s*[:：]\s*/i,'').trim();
     if(cleanedShop!==item.shop){item.shop=cleanedShop;changed=true}
     const canonical=canonicalLotteryStateUrl(item.url||'');
@@ -2331,6 +2334,7 @@ function repairDuplicateLotteries(){
     }
 
     const key=lotteryIdentity(item);
+    if(legacy!==key)keyAliases.set(legacy,key);
     if(!map.has(key)){
       map.set(key,item);
       order.push(key);
@@ -2351,6 +2355,12 @@ function repairDuplicateLotteries(){
   }
 
   if(changed)D.lotteries=order.map(key=>map.get(key)).filter(Boolean);
+  if(keyAliases.size){
+    const nextIds=items=>[...new Set(items.map(key=>keyAliases.get(key)||key))];
+    syncState.unreadRemoteIds=nextIds(syncState.unreadRemoteIds);
+    syncState.seenRemoteIds=nextIds(syncState.seenRemoteIds);
+    saveSyncPreferences();
+  }
   return changed;
 }
 
@@ -3056,19 +3066,9 @@ function normalizeRemoteLottery(item){
   enriched.externalId=enriched.externalId||identity;
   return enriched;
 }
-function remoteFallbackIdentity(item){
-  const url=canonicalLotteryStateUrl(item?.url||item?.appUrl||item?.fallbackUrl||'');
-  if(!url)return '';
-  const shop=normalizeLotteryStateKeyText(item?.shop||'');
-  const deadline=String(item?.applyEndDate||item?.deadline||'').trim();
-  return `${url}|${shop}|${deadline}`;
-}
 function mergeRemoteLottery(remote){
   const key=remoteIdentity(remote);
-  let existing=D.lotteries.find(x=>remoteIdentity(x)===key);
-  if(!existing&&window.PokecaRemoteFeedCore){
-    existing=window.PokecaRemoteFeedCore.findUniqueFallbackMatch(D.lotteries,remote,remoteFallbackIdentity);
-  }
+  const existing=D.lotteries.find(x=>remoteIdentity(x)===key);
 
   if(!existing){
     remote.id=uid();
@@ -3345,10 +3345,17 @@ async function syncRemoteLotteries({silent=false}={}){
     };
     const normalizedBase=normalizeFeedItems(baseFeed,false);
     const normalizedManual=normalizeFeedItems(manualFeed,true);
-    const feedEntries=[...normalizedBase,...normalizedManual];
+    // Keep only one version of each listing. The public feed has already been
+    // validated and can carry richer metadata than an equal-age manual copy.
+    const feedByKey=new Map(normalizedBase.map(entry=>[entry.key,entry]));
+    for(const entry of normalizedManual){
+      const current=feedByKey.get(entry.key);
+      if(!current||entry.normalized.updatedAt>current.normalized.updatedAt)feedByKey.set(entry.key,entry);
+    }
+    const feedEntries=[...feedByKey.values()];
 
     let added=0;
-    let updated=0;
+    let updated=repairDuplicateLotteries()?1:0;
 
     for(const {normalized,key} of feedEntries){
       const result=mergeRemoteLottery(normalized);
@@ -3389,7 +3396,7 @@ async function syncRemoteLotteries({silent=false}={}){
     syncState.seenRemoteIds=[...new Set(syncState.seenRemoteIds)].slice(-1000);
     saveSyncPreferences();
 
-    if(feedEntries.length||removed){
+    if(feedEntries.length||removed||updated){
       await save();
     }else{
       renderAllSafely();

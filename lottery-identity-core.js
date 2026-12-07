@@ -38,18 +38,29 @@
   function applicationUrl(item={}){
     return normalizeHttpUrl(item.url||'')||normalizeHttpUrl(item.appUrl||'')||normalizeHttpUrl(item.fallbackUrl||'')||'';
   }
-  function variantKey(item={}){
+  function legacyProductKey(value=''){
+    return clean(value).replace(/全?9種類?/g,'9種').replace(/9種セット|9種/g,'9種');
+  }
+  function productKey(item={}){
+    const key=legacyProductKey(item.product);
+    if(key==='拡張パック30thcelebrationbox')return '拡張パック30thcelebration';
+    // This particular vendor notice is for the deck build BOX, not the expansion pack.
+    if(applicationUrl(item)==='https://www.gangi.co.jp/blog/drawsale-726'&&
+       (key==='拡張パックステラミラクル'||key==='ステラミラクル'))return 'デッキビルドboxステラミラクル';
+    return key;
+  }
+  function variantKey(item={},legacy=false){
     const shop=clean(item.shop||'');
-    const product=clean(item.product||'').replace(/全?9種類?/g,'9種').replace(/9種セット|9種/g,'9種');
+    const product=legacy?legacyProductKey(item.product):productKey(item);
     const start=String(item.applyStartDate||'').trim();
     const deadline=String(item.applyEndDate||item.deadline||'').trim();
     return [shop,product,start,deadline].join('|');
   }
-  function identity(item={}){
+  function identity(item={},legacy=false){
     const url=applicationUrl(item);
-    const variant=variantKey(item);
+    const variant=variantKey(item,legacy);
     if(url){
-      const product=clean(item.product||'').replace(/全?9種類?/g,'9種').replace(/9種セット|9種/g,'9種');
+      const product=legacy?legacyProductKey(item.product):productKey(item);
       const start=String(item.applyStartDate||'').trim();
       const end=String(item.applyEndDate||item.deadline||'').trim();
       return `url:${url}|product:${product}|window:${start}|${end}`;
@@ -58,6 +69,7 @@
     if(external&&!/^https?:\/\//i.test(external))return `external:${external}|variant:${variant}`;
     return `fallback:${variant}`;
   }
+  function legacyIdentity(item={}){return identity(item,true);}
   function same(a={},b={}){return identity(a)===identity(b);}
-  return {clean,normalizeHttpUrl,applicationUrl,variantKey,identity,same};
+  return {clean,normalizeHttpUrl,applicationUrl,variantKey,identity,legacyIdentity,same};
 });
