@@ -12,8 +12,9 @@ on:
       - .github/workflows/collect-lotteries.yml
   workflow_dispatch:
   schedule:
-    # JST (UTC+9): 09:00–21:00 inclusive. Scheduled starts can be delayed by GitHub.
-    - cron: "0 0-12 * * *"
+    # JST: hourly at 09:07–20:07, plus 21:00. Avoid peak scheduling load when possible.
+    - cron: "7 0-11 * * *"
+    - cron: "0 12 * * *"
 
 permissions:
   contents: write
@@ -29,23 +30,42 @@ jobs:
     timeout-minutes: 10
 
     steps:
+      - name: Check daytime window for scheduled runs
+        id: window
+        shell: bash
+        env:
+          TRIGGER: ${{ github.event_name }}
+        run: |
+          hour=$(TZ=Asia/Tokyo date +%H)
+          if [[ "$TRIGGER" == "schedule" ]] && (( 10#$hour < 9 || 10#$hour > 21 )); then
+            echo "::notice::Scheduled collector started outside 09:00–21:59 JST and will not collect."
+            echo "allowed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "allowed=true" >> "$GITHUB_OUTPUT"
+          fi
+
       - uses: actions/checkout@v6
+        if: steps.window.outputs.allowed == 'true'
         with:
           ref: main
 
       - uses: actions/setup-node@v6
+        if: steps.window.outputs.allowed == 'true'
         with:
           node-version: "22"
 
       - name: Restore private collector configuration
+        if: steps.window.outputs.allowed == 'true'
         run: node scripts/restore-private-config.mjs
         env:
           POKECA_COLLECTOR_CONFIG_B64: ${{ secrets.POKECA_COLLECTOR_CONFIG_B64 }}
 
       - name: Test parsers
+        if: steps.window.outputs.allowed == 'true'
         run: npm test
 
       - name: Collect and verify lottery information
+        if: steps.window.outputs.allowed == 'true'
         run: npm run collect
         env:
           # Only reach publication after npm run collect passes the public-feed validator.
@@ -53,9 +73,11 @@ jobs:
           POKECA_PRIVATE_STATUS_PATH: .private/collector-status.json
 
       - name: Verify public feed contains no provenance fields
+        if: steps.window.outputs.allowed == 'true'
         run: node scripts/check-public-privacy.mjs
 
       - name: Commit updated public feed
+        if: steps.window.outputs.allowed == 'true'
         run: |
           git config user.name "pokeca-life-bot"
           git config user.email "pokeca-life-bot@users.noreply.github.com"
@@ -68,6 +90,7 @@ jobs:
           fi
 
       - name: Report collector health
+        if: steps.window.outputs.allowed == 'true'
         # Source health is surfaced even for a validated, partially collected feed.
         # Do not prevent the downstream Pages deployment of valid records.
         continue-on-error: true
