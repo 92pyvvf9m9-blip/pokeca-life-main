@@ -44,6 +44,13 @@
   function productKey(item={}){
     const key=legacyProductKey(item.product);
     if(key==='拡張パック30thcelebrationbox')return '拡張パック30thcelebration';
+    // This campaign contains three distinct 30-pack sets. The public catalog
+    // strips the package suffix while the editor keeps the official label.
+    if(applicationUrl(item)==='https://aeonretail.com/Page/k-lottery_pokemon_set.aspx'&&
+       item.applyStartDate==='2026-12-08'&&item.applyEndDate==='2026-12-09'&&
+       /^拡張パック(?:ムニキスゼロ|ニンジャスピナー|ハドウシーカー)30パックセット$/.test(key)){
+      return key.replace(/30パックセット$/,'');
+    }
     // This particular vendor notice is for the deck build BOX, not the expansion pack.
     if(applicationUrl(item)==='https://www.gangi.co.jp/blog/drawsale-726'&&
        (key==='拡張パックステラミラクル'||key==='ステラミラクル'))return 'デッキビルドboxステラミラクル';
@@ -73,3 +80,4 @@
   function same(a={},b={}){return identity(a)===identity(b);}
   return {clean,normalizeHttpUrl,applicationUrl,variantKey,identity,legacyIdentity,same};
 });
+
