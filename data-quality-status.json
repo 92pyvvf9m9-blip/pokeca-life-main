@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10T08:02:12.591Z",
+  "updatedAt": "2026-12-11T05:00:42.818Z",
   "qualityVersion": 2,
   "candidateCount": 91,
   "publishedCount": 87,
@@ -11,7 +11,7 @@
   "autoCollectedCount": 3,
   "multiProductExpandedCount": 0,
   "catalogGroupExpandedCount": 0,
-  "replacedPreviousCount": 37,
+  "replacedPreviousCount": 38,
   "ocrAppliedCount": 0,
   "ocrImageCount": 0,
   "rule": "catalog+deadline+direct-destination-or-official-store-notice"
