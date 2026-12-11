@@ -1,7 +1,40 @@
 {
   "version": 5,
-  "updatedAt": "2026-12-10T08:01:56.620Z",
+  "updatedAt": "2026-12-11T08:00:33.535Z",
   "lotteries": [
+    {
+      "id": "cardbox-funabashi-3boxes-2026-12-11",
+      "externalId": "cardbox-funabashi-3boxes-2026-12-11",
+      "shop": "カードボックス船橋駅前店",
+      "product": "ポケモンカード拡張パック再販（3種から1BOX）",
+      "type": "店舗",
+      "area": "千葉県",
+      "coverage": [
+        "千葉県"
+      ],
+      "url": "https://shoplottery.e-starbox.com/lottery/entry?code=lkbKN1mOeu",
+      "sourceUrl": "https://shoplottery.e-starbox.com/lottery/entry?code=lkbKN1mOeu",
+      "announcementUrl": "https://shoplottery.e-starbox.com/lottery/entry?code=lkbKN1mOeu",
+      "destinationType": "direct",
+      "applicationMethod": "web",
+      "manualEntry": true,
+      "adminPublished": true,
+      "verified": true,
+      "confidence": 0.99,
+      "updatedAt": "2026-12-11T08:00:33.535Z",
+      "status": "open",
+      "applyStartDate": "2026-12-08",
+      "applyStartTime": "00:00",
+      "applyEndDate": "2026-12-11",
+      "applyEndTime": "23:59",
+      "resultStartDate": "2026-12-12",
+      "resultStartTime": "18:00",
+      "resultNote": "12月12日18時ごろ、応募結果確認ページで発表予定。",
+      "purchaseStartDate": "2026-12-12",
+      "purchaseEndDate": "2026-12-16",
+      "instructions": "Web応募、船橋駅前店で店頭購入。登録済みの同店発行の220から始まる会員番号が必要。1人1口、3種から1BOXを選択。現金のみ、購入時にシュリンク除去。購入は12月16日の閉店まで。",
+      "memo": "対象：ムニキスゼロ、ニンジャスピナー、ストームエメラルダ。価格の記載なし。"
+    },
     {
       "id": "gangi-terastal-festival-ex-2026-12-16",
       "externalId": "gangi-terastal-festival-ex-2026-12-16",
