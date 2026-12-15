@@ -1,7 +1,37 @@
 {
   "version": 5,
-  "updatedAt": "2026-12-15T08:03:49.143Z",
+  "updatedAt": "2026-12-15T11:07:14.146Z",
   "lotteries": [
+    {
+      "id": "tsutaya-mitsuyoshi-new-year-30th-2026-12-22",
+      "externalId": "tsutaya-mitsuyoshi-new-year-30th-2026-12-22",
+      "shop": "TSUTAYA光吉店",
+      "product": "拡張パック 30th CELEBRATION",
+      "type": "店舗",
+      "area": "大分県",
+      "coverage": [
+        "大分県"
+      ],
+      "url": "https://x.com/T_MITSUYOSHI_T/status/2132670602272264687",
+      "sourceUrl": "https://x.com/T_MITSUYOSHI_T/status/2132670602272264687",
+      "announcementUrl": "https://x.com/T_MITSUYOSHI_T/status/2132670602272264687",
+      "destinationType": "website",
+      "noticeOnly": true,
+      "announcedUpcoming": true,
+      "officialNotice": true,
+      "manualEntry": true,
+      "adminPublished": true,
+      "verified": true,
+      "confidence": 0.99,
+      "updatedAt": "2026-12-15T11:07:14.146Z",
+      "status": "open",
+      "applyStartDate": "2026-12-16",
+      "applyStartTime": "10:00",
+      "applyEndDate": "2026-12-22",
+      "applyEndTime": "22:59",
+      "instructions": "来店必須。店頭2階のトレカ予約コーナーでQRを読み取ってLivePocketで応募。掲載リンクは公式告知で、そのリンクから直接応募はできません。1人1回、Vカード／Tカード（モバイル可）が必要との案内。",
+      "memo": "新春初売りの抽選予告。受け取りはTSUTAYA光吉店。"
+    },
     {
       "id": "fukufuku-online-mega-dream-ex-2026-12-20",
       "externalId": "fukufuku-online-mega-dream-ex-2026-12-20",

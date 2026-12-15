@@ -1700,7 +1700,7 @@ nav{background:#fffffffa;border-top:1px solid var(--line);padding:9px 8px calc(9
 <div id="backdrop" class="backdrop hide"><div class="sheet"><div class="modalhead"><h2 id="modalTitle"></h2><button id="close" class="icon"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><form id="form" class="form"></form></div></div><div id="toast" class="toast hide"></div>
 <script src="./ocr-import-core.js"></script>
 <script src="./app-destination-core.js"></script>
-<script src="./lottery-identity-core.js?v=2"></script>
+<script src="./lottery-identity-core.js?v=3"></script>
 <script src="./lottery-lifecycle-core.js"></script>
 <script src="./remote-feed-core.js"></script>
 <script>
@@ -3130,8 +3130,10 @@ function newLotteryCardHTML(item){
   const hasSchedule=Boolean(p.apply.startDate||p.apply.endDate)&&lotteryApplicationState(item)!=='unconfirmed';
   const hasUrl=Boolean(destinationPrimaryUrl(item));
   const review=!hasSchedule||!hasUrl;
-  const state=!hasUrl?'応募先未確認':!hasSchedule?'日程未掲載':isLotteryUpcoming(item)?'応募開始前':'応募情報あり';
-  const stateClass=!hasUrl||!hasSchedule?'review':isLotteryUpcoming(item)?'upcoming':'ready';
+  const upcoming=isLotteryUpcoming(item);
+  const announced=isLotteryAnnounced(item);
+  const state=announced?'日程待ち':upcoming?'受付前':!hasUrl?'応募先未確認':!hasSchedule?'日程未掲載':'応募情報あり';
+  const stateClass=upcoming||announced?'upcoming':review?'review':'ready';
   const period=hasSchedule
     ?periodText(p.apply.startDate,p.apply.startTime,p.apply.endDate,p.apply.endTime,p.apply.note||'')
     :'応募期間の掲載待ち';
@@ -3156,7 +3158,7 @@ function newLotteryCardHTML(item){
     </div>
     <div class="feed-card-footer">
       ${confirmed?'<span class="feed-confirmed">✓ 内容確認済み</span>':''}
-    <button class="feed-detail-button" type="button" data-new-lottery="${item.id}">${review?'情報を確認':'応募情報を見る'} <span aria-hidden="true">›</span></button>
+    <button class="feed-detail-button" type="button" data-new-lottery="${item.id}">${upcoming||announced?'予告を見る':review?'情報を確認':'応募情報を見る'} <span aria-hidden="true">›</span></button>
     </div>
   </article>`;
 }
@@ -3230,15 +3232,17 @@ function renderNewLotteries(){
   const markAll=$('#markAllNewRead');
   if(!list)return;
   const unread=unreadRemoteLotteries().filter(lotteryVisibleOnHome);
-  const ready=unread.filter(item=>{
+  const forecasts=unread.filter(item=>isLotteryUpcoming(item)||isLotteryAnnounced(item));
+  const pendingReview=unread.filter(item=>!forecasts.includes(item));
+  const ready=pendingReview.filter(item=>{
     const p=lotteryPeriodData(item);
     return Boolean(destinationPrimaryUrl(item)&&(p.apply.startDate||p.apply.endDate)&&lotteryApplicationState(item)!=='unconfirmed');
   });
-  const review=unread.filter(item=>!ready.includes(item));
+  const review=pendingReview.filter(item=>!ready.includes(item));
   const counts=$('#newLotteryCounts');
   if(counts){
     counts.innerHTML=unread.length
-      ?`<span><b>${ready.length}</b> 応募先・日程あり</span><span><b>${review.length}</b> 情報確認中</span>`
+      ?`<span><b>${ready.length}</b> 応募先・日程あり</span><span><b>${forecasts.length}</b> 抽選予告</span><span><b>${review.length}</b> 情報確認中</span>`
       :'';
     counts.classList.toggle('hide',unread.length===0);
   }
@@ -3246,10 +3250,13 @@ function renderNewLotteries(){
     const readyHTML=ready.length
       ?`<section class="feed-group"><div class="feed-group-head"><h3>応募先・日程あり</h3><span>${ready.length}件</span></div><div class="feed-group-list">${ready.map(newLotteryCardHTML).join('')}</div></section>`
       :`<div class="feed-empty-ready"><strong>応募先と日程がそろった新着はありません</strong><span>新しい情報が見つかると、ここに表示します。</span></div>`;
+    const forecastHTML=forecasts.length
+      ?`<section class="feed-group"><div class="feed-group-head"><h3>抽選予告</h3><span>${forecasts.length}件</span></div><div class="feed-group-list">${forecasts.map(newLotteryCardHTML).join('')}</div></section>`
+      :'';
     const reviewHTML=review.length
       ?`<details class="feed-review-group"><summary><span><strong>情報確認中</strong><small>日程または応募先が未掲載</small></span><b>${review.length}件</b></summary><div class="feed-group-list">${review.map(newLotteryCardHTML).join('')}</div></details>`
       :'';
-    list.innerHTML=`${readyHTML}${reviewHTML}`;
+    list.innerHTML=`${ready.length||!forecasts.length?readyHTML:''}${forecastHTML}${reviewHTML}`;
     if(markAll)markAll.classList.remove('hide');
   }else{
     list.innerHTML='<div class="feed-empty-ready"><strong>新しい抽選はありません</strong><span>アプリ起動時に最新情報を確認します。</span></div>';

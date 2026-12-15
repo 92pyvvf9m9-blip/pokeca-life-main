@@ -44,6 +44,10 @@
   function productKey(item={}){
     const key=legacyProductKey(item.product);
     if(key==='拡張パック30thcelebrationbox')return '拡張パック30thcelebration';
+    // The manual and catalog labels refer to the same verified LivePocket ticket.
+    if(applicationUrl(item)==='https://livepocket.jp/e/al4pv'&&
+       item.applyStartDate==='2026-12-12'&&item.applyEndDate==='2026-12-20'&&
+       key==='ポケモンカードゲームmega30thcelebration')return '拡張パック30thcelebration';
     // This campaign contains three distinct 30-pack sets. The public catalog
     // strips the package suffix while the editor keeps the official label.
     if(applicationUrl(item)==='https://aeonretail.com/Page/k-lottery_pokemon_set.aspx'&&
