@@ -1189,6 +1189,15 @@ nav{background:#fffffffa;border-top:1px solid var(--line);padding:9px 8px calc(9
 .konbini-history summary{cursor:pointer;padding:.45rem 0}.konbini-history .stack{margin-top:.6rem}
 .konbini-section-title{font-size:1rem;margin:.2rem 0}
 </style>
+<style>
+.notification-read-toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 14px}
+.notification-read-toolbar span{font-size:13px;font-weight:700;color:var(--muted)}
+.notification-read-toolbar button{min-height:40px;flex-shrink:0}
+.notification-read-toolbar button:disabled{opacity:.55;cursor:default}
+.notification-read-marker{display:inline-block;color:var(--muted);font-size:11px;font-weight:700}
+.notification-item.is-read .notification-read-marker{font-weight:500}
+.notification-item.is-unread .notification-read-marker{color:var(--p)}
+</style>
 </head><body><div class="app"><header><div><p class="eyebrow brand"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v5a2 2 0 0 0 0 4v5H4v-5a2 2 0 0 0 0-4z"/><path d="M9 5v2m0 3v2m0 3v4"/></svg><span>POKECA LIFE</span></p><h1 id="title">ホーム</h1></div><button class="icon" id="bellButton" aria-label="お知らせを開く"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg><span id="notificationBadge" class="hide">0</span></button></header><main>
 <section class="screen on" data-screen="home"><div class="home-intro"><h2>抽選を、もっとスムーズに。</h2><p>見つける・応募する・忘れない</p><div class="home-area-context"><span id="homeAreaLabel">表示地域を設定してください</span><button class="link compact-link" id="changeHomeAreaButton" type="button">地域変更</button></div><button class="available-banner" data-go="lottery"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v5a2 2 0 0 0 0 4v5H4v-5a2 2 0 0 0 0-4z"/><path d="M9 5v2m0 3v2m0 3v4"/></svg><span>受付中・未応募の抽選 <strong id="availableLotteryCount">0</strong> 件</span><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button><div class="home-overview"><div><span>応募済み・結果待ち</span><strong id="overviewWaiting">0</strong></div><div><span>当選</span><strong id="overviewWon">0</strong></div><button data-go="lottery">抽選を探す <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button></div></div><div class="hero home-module" data-home-section="tasks"><h2>応募・結果の確認</h2><div id="tasks" class="tasks"></div></div>
 <div class="section home-module today-deadline-section" data-home-section="deadlines">
@@ -1611,6 +1620,7 @@ nav{background:#fffffffa;border-top:1px solid var(--line);padding:9px 8px calc(9
       </div>
       <button id="notificationClose" class="icon" type="button" aria-label="お知らせを閉じる"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
     </div>
+    <div class="notification-read-toolbar"><span id="notificationUnreadText" aria-live="polite"></span><button id="markAllNotificationsRead" type="button" class="secondary" disabled>すべて既読</button></div>
     <div id="notificationBody"></div>
   </div>
 </div>
@@ -2794,6 +2804,35 @@ function renderTodayDeadlines(){
     }</div>`;
 }
 
+const NOTIFICATION_READ_KEY='pokeca_life_notification_read_v1';
+function notificationReadKey(n){
+  const item=n.item||{};
+  return JSON.stringify([String(item.id||item.externalId||lotteryIdentity(item)),n.kind||'',n.value||'',String(n.time||'').slice(0,5)]);
+}
+function readSavedNotificationKeys(){
+  try{
+    const data=JSON.parse(localStorage.getItem(NOTIFICATION_READ_KEY)||'[]');
+    return new Set(Array.isArray(data)?data.filter(key=>typeof key==='string'):[]);
+  }catch{return new Set()}
+}
+let readNotificationKeys=readSavedNotificationKeys();
+function notificationIsRead(n){
+  return readNotificationKeys.has(notificationReadKey(n));
+}
+function markNotificationsRead(keys){
+  const next=new Set([...readSavedNotificationKeys(),...readNotificationKeys]);
+  for(const key of keys)if(key)next.add(key);
+  readNotificationKeys=new Set([...next].slice(-5000));
+  try{localStorage.setItem(NOTIFICATION_READ_KEY,JSON.stringify([...readNotificationKeys]))}catch(err){console.warn('お知らせの既読を端末に保存できませんでした',err)}
+}
+function markAllNotificationsRead(){
+  const alerts=collectNotifications();
+  const unread=alerts.filter(n=>!notificationIsRead(n));
+  if(!unread.length)return;
+  markNotificationsRead(unread.map(notificationReadKey));
+  renderNotificationBadge(alerts);
+  toast('お知らせをすべて既読にしました');
+}
 function collectNotifications(){
   const alerts=[];
   for(const item of D.lotteries){
@@ -2825,7 +2864,9 @@ function collectNotifications(){
     }
   }
 
-  return alerts.sort((a,b)=>a.hours-b.hours||(a.value||'9999').localeCompare(b.value||'9999'));
+  const unique=new Map();
+  for(const n of alerts)if(!unique.has(notificationReadKey(n)))unique.set(notificationReadKey(n),n);
+  return [...unique.values()].sort((a,b)=>a.hours-b.hours||(a.value||'9999').localeCompare(b.value||'9999'));
 }
 
 function notificationTitle(n){
@@ -2848,9 +2889,10 @@ function notificationCountLabel(n){
 }
 
 function notificationItemHTML(n){
-  return `<button class="notification-item ${notificationClass(n)}" data-notification-lottery="${n.item.id}">
+  const read=notificationIsRead(n);
+  return `<button type="button" class="notification-item ${notificationClass(n)} ${read?'is-read':'is-unread'}" data-notification-lottery="${esc(n.item.id)}" data-notification-read-key="${esc(notificationReadKey(n))}">
     <div class="notification-copy">
-      <span class="notification-category">${n.kind==='missing-url'?'情報確認':'期限'}</span>
+      <span class="notification-category">${n.kind==='missing-url'?'情報確認':'期限'}<span class="notification-read-marker">・${read?'既読':'未読'}</span></span>
       <strong>${esc(notificationTitle(n))}</strong>
       <small class="notification-product">${esc(n.item.shop)}｜${esc(lotteryDisplayProduct(n.item))}</small>
       ${n.kind==='missing-url'?'<small class="notification-note">応募ページの情報がありません</small>':`<small class="notification-date">${shortDateTime(n.value,n.time)}</small>`}
@@ -2859,16 +2901,24 @@ function notificationItemHTML(n){
   </button>`;
 }
 
-function renderNotificationBadge(){
+function renderNotificationBadge(alerts=collectNotifications()){
+  const count=alerts.filter(n=>!notificationIsRead(n)).length;
   const badge=$('#notificationBadge');
-  if(!badge)return;
-  const count=collectNotifications().length;
-  badge.textContent=count>99?'99+':String(count);
-  badge.classList.toggle('hide',count===0);
+  if(badge){
+    badge.textContent=count>99?'99+':String(count);
+    badge.classList.toggle('hide',count===0);
+  }
+  const bell=$('#bellButton');
+  if(bell)bell.setAttribute('aria-label',count?'お知らせを開く（未読'+count+'件）':'お知らせを開く');
+  const label=$('#notificationUnreadText');
+  if(label)label.textContent='未読 '+count+'件';
+  const bulk=$('#markAllNotificationsRead');
+  if(bulk)bulk.disabled=count===0;
+  const panel=$('#notificationBackdrop');
+  if(panel&&!panel.classList.contains('hide'))renderNotificationList(alerts);
 }
 
-function openNotifications(){
-  const alerts=collectNotifications();
+function renderNotificationList(alerts=collectNotifications()){
   const today=alerts.filter(x=>x.kind!=='missing-url'&&x.hours<=24);
   const soon=alerts.filter(x=>x.kind!=='missing-url'&&x.hours>24&&x.hours<=72);
   const later=alerts.filter(x=>x.kind!=='missing-url'&&x.hours>72&&x.hours<=168);
@@ -2884,7 +2934,12 @@ function openNotifications(){
     ? sections.join('')
     : '<div class="notification-empty"><strong>確認するお知らせはありません</strong><span>応募期限が近づくと、ここに表示します。</span></div>';
 
+}
+
+function openNotifications(){
+  const alerts=collectNotifications();
   $('#notificationBackdrop').classList.remove('hide');
+  renderNotificationBadge(alerts);
 }
 
 function closeNotifications(){
@@ -6286,8 +6341,12 @@ let dd=e.target.closest('[data-detail-delete]');if(dd){const item=D.lotteries.fi
 let bell=e.target.closest('#bellButton');if(bell)return openNotifications();
 let notifyItem=e.target.closest('[data-notification-lottery]');
 if(notifyItem){
+  const item=D.lotteries.find(x=>x.id===notifyItem.dataset.notificationLottery);
+  if(item)markNotificationsRead([notifyItem.dataset.notificationReadKey]);
   closeNotifications();
-  return openDetail(D.lotteries.find(x=>x.id===notifyItem.dataset.notificationLottery));
+  renderNotificationBadge();
+  if(item)return openDetail(item);
+  return;
 }
 let trackerFilter=e.target.closest('[data-tracker-filter]');if(trackerFilter){lf=trackerFilter.dataset.trackerFilter;return renderLottery()}
 let g=e.target.closest('[data-go]');if(g)return go(g.dataset.go);let a=e.target.closest('[data-lf]');if(a){lf=a.dataset.lf;return renderLottery()}let b=e.target.closest('[data-cf]');if(b){cf=b.dataset.cf;return renderCards()}let ld=e.target.closest('[data-lottery-detail]');if(ld)return openDetail(D.lotteries.find(x=>x.id===ld.dataset.lotteryDetail));let c=e.target.closest('[data-card-detail]');if(c)return openCardDetail(D.cards.find(x=>x.id===c.dataset.cardDetail));let s=e.target.closest('[data-store]');if(s)return openStoreDetail(D.stores.find(x=>x.id===s.dataset.store));let qs=e.target.closest('[data-quick-status]');if(qs){let sel=$('#form select[name="status"]');if(sel){sel.value=qs.dataset.quickStatus;$$('[data-quick-status]').forEach(b=>b.classList.toggle('active',b===qs))}return;}if(e.target.closest('#addLottery'))open('lottery');if(e.target.closest('#addCard'))open('card');if(e.target.closest('#addStore'))open('store');if(e.target.closest('#close')||e.target.closest('#cancel'))close();if(e.target.closest('#delete')){let f=$('#form'),k=listKey(f.dataset.type),item=D[k].find(x=>x.id===f.dataset.id);if(item&&confirm('削除しますか？')){if(f.dataset.type==='lottery'&&isAdminPublishedLottery(item)&&document.body.classList.contains('admin-mode')){try{await publishManualLottery(item,{remove:true})}catch(err){toast(err.message||'公開削除に失敗しました');return}}D[k]=D[k].filter(x=>x.id!==f.dataset.id);await save();close();toast(f.dataset.type==='lottery'&&isAdminPublishedLottery(item)?'公開削除を開始しました':'削除しました')}}});document.addEventListener('change',async e=>{
@@ -6887,6 +6946,13 @@ if(openTodayNotificationsButton)openTodayNotificationsButton.onclick=openNotific
 
 const notificationBackdrop=$('#notificationBackdrop');
 const notificationClose=$('#notificationClose');
+const markAllNotificationsReadButton=$('#markAllNotificationsRead');
+if(markAllNotificationsReadButton)markAllNotificationsReadButton.onclick=markAllNotificationsRead;
+window.addEventListener('storage',event=>{
+  if(event.key!==NOTIFICATION_READ_KEY)return;
+  readNotificationKeys=readSavedNotificationKeys();
+  renderNotificationBadge();
+});
 if(notificationClose)notificationClose.onclick=closeNotifications;
 if(notificationBackdrop)notificationBackdrop.onclick=e=>{if(e.target===notificationBackdrop)closeNotifications()};
 
