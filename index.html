@@ -1184,8 +1184,8 @@ nav{background:#fffffffa;border-top:1px solid var(--line);padding:9px 8px calc(9
 .konbini-entry{border-left:3px solid #087e86}
 .konbini-entry h3{margin:.4rem 0;font-size:1.06rem;overflow-wrap:anywhere}
 .konbini-entry .collector-health{white-space:normal}
-.konbini-sources{display:flex;flex-wrap:wrap;gap:.25rem .85rem;margin-top:.5rem}
-.konbini-sources a{color:inherit;text-decoration:underline;text-underline-offset:3px;font-size:.86rem;padding:.35rem 0}
+.konbini-quantity{margin:.6rem 0;padding:.55rem .7rem;border:1px solid #087e864a;border-radius:.65rem}
+.konbini-quantity p{margin:0 0 .2rem}.konbini-quantity dl{margin:0}.konbini-quantity dl div{display:flex;justify-content:space-between;align-items:baseline;gap:.7rem;padding:.15rem 0}.konbini-quantity dd{margin:0;font-weight:750;white-space:nowrap}
 .konbini-history summary{cursor:pointer;padding:.45rem 0}.konbini-history .stack{margin-top:.6rem}
 .konbini-section-title{font-size:1rem;margin:.2rem 0}
 </style>
@@ -1313,7 +1313,7 @@ nav{background:#fffffffa;border-top:1px solid var(--line);padding:9px 8px calc(9
 </section>
 <section class="screen" data-screen="restocks">
 <div class="stack">
-  <div class="item konbini-intro"><h2>コンビニ店頭の再販</h2><p>納品と販売は別。日付が出ている店頭再販をまとめています。</p><p class="sync-help">広島を含む店舗別の入荷・在庫は未確認です。抽選や当選者の受け取りは載せていません。</p></div>
+  <div class="item konbini-intro"><h2>コンビニ店頭の再販</h2><p>納品と販売は別。日付が出ている店頭再販をまとめています。</p><p class="sync-help">BOX数は店舗への入荷見込みで、購入上限ではありません。広島を含む店舗別の割当・リアルタイム在庫は未確認です。</p></div>
   <div class="toolbar"><label class="group konbini-filter" for="konbiniChain">コンビニで絞る<select id="konbiniChain" class="field"><option value="">すべて</option><option>ローソン</option><option>セブン-イレブン</option><option>ファミリーマート</option></select></label></div>
   <div id="konbiniRestockList" class="stack" aria-live="polite"></div>
 </div>
@@ -4773,19 +4773,15 @@ const KONBINI_RESTOCKS=[
     "to": "2026-12-16",
     "sale": "12/15（火）・12/16（水）に店頭販売の見込み",
     "delivery": "12/14（月）・12/15（火）の夜",
-    "note": "到着後すぐ、または翌朝7時ごろに並ぶという情報。各日最大5BOXは店舗への入荷目安で、購入上限ではありません。",
-    "links": [
+    "note": "入荷後すぐ、または翌朝7時ごろに並ぶという情報。店舗ごとの割当は未確認です。",
+    "boxes": [
       [
-        "日程と数量のX投稿",
-        "https://x.com/pokekanippon/status/2121347266216857674"
+        "12/15（火）",
+        "最大5BOX"
       ],
       [
-        "夜納品のX投稿",
-        "https://x.com/pokeca_pokemon/status/2131762253498392684"
-      ],
-      [
-        "12/15の購入報告（地域不明）",
-        "https://x.com/yumeko_12345/status/2132604601329492126"
+        "12/16（水）",
+        "最大5BOX"
       ]
     ]
   },
@@ -4796,15 +4792,15 @@ const KONBINI_RESTOCKS=[
     "to": "2026-12-16",
     "sale": "12/15（火）・12/16（水）に店頭販売の見込み",
     "delivery": "12/14（月）・12/15（火）の夜",
-    "note": "各日最大2BOXという非公式情報。12/15に一部店舗で見かけたという報告あり。",
-    "links": [
+    "note": "12/15に一部店舗で見かけたという報告あり。店舗ごとの割当は未確認です。",
+    "boxes": [
       [
-        "夜納品のX投稿",
-        "https://x.com/pokeca_pokemon/status/2131762253498392684"
+        "12/15（火）",
+        "最大2BOX"
       ],
       [
-        "12/15の目撃報告（地域不明）",
-        "https://x.com/yumeko_12345/status/2132604601329492126"
+        "12/16（水）",
+        "最大2BOX"
       ]
     ]
   },
@@ -4814,15 +4810,15 @@ const KONBINI_RESTOCKS=[
     "from": "2026-12-14",
     "sale": "12/14（月）〜、店舗別の販売日は不明",
     "delivery": "12/14（月）の週から順次との情報",
-    "note": "地域により対象商品が異なるという情報。別の投稿ではムニキスゼロも候補。毎日入るという意味ではありません。",
-    "links": [
+    "note": "定期納品の数量情報です。対象店・納品頻度は未確認で、同じ店舗に2種類とも届くとは限りません。ムニキスゼロの目撃情報もありますが数量は未確認です。",
+    "boxes": [
       [
-        "日付入りのX投稿",
-        "https://x.com/KAZOO7a/status/2127974365556047912"
+        "ニンジャスピナー",
+        "1BOXの情報"
       ],
       [
-        "別のX投稿",
-        "https://x.com/Ekz22Lb/status/2132238275045998874"
+        "ストームエメラルダ",
+        "1BOXの情報"
       ]
     ]
   },
@@ -4832,11 +4828,11 @@ const KONBINI_RESTOCKS=[
     "from": "2026-12-07",
     "sale": "12/7（月）〜、店舗別の販売日は不明",
     "delivery": "12/7（月）から定期納品の見込み",
-    "note": "終了日・対象店舗は未確認。",
-    "links": [
+    "note": "定期納品の数量情報です。対象店・納品頻度・終了日は未確認です。",
+    "boxes": [
       [
-        "日付入りのX投稿",
-        "https://x.com/KAZOO7a/status/2127974365556047912"
+        "ハドウシーカー",
+        "2BOXの情報"
       ]
     ]
   },
@@ -4847,15 +4843,15 @@ const KONBINI_RESTOCKS=[
     "to": "2027-01-15",
     "sale": "2027/1/15（金）の再販情報あり",
     "delivery": "納品時刻・対象店舗は未確認",
-    "note": "先の日付の非公式情報。公式の販売告知は確認できていません。",
-    "links": [
+    "note": "日付は非公式情報。店舗ごとの割当・公式の販売告知は未確認です。",
+    "boxes": [
       [
-        "日付入りのX投稿",
-        "https://x.com/KAZOO7a/status/2127974365556047912"
+        "ニンジャスピナー",
+        "未確認"
       ],
       [
-        "販売カレンダー",
-        "https://trecanow.com/convenience"
+        "ムニキスゼロ",
+        "未確認"
       ]
     ]
   }
@@ -4880,7 +4876,7 @@ function renderKonbiniRestocks(){
   const root=$('#konbiniRestockList');
   if(!root||active!=='restocks')return;
   const groups=konbiniGroups(KONBINI_RESTOCKS,konbiniToday(),$('#konbiniChain').value);
-  const entry=row=>`<article class="item konbini-entry"><div class="collector-card-head"><strong>${esc(row.chain)}</strong><span class="collector-health idle">非公式・見込み</span></div><h3>${esc(row.product)}</h3><p><strong>納品：</strong>${esc(row.delivery)}</p><p><strong>店頭販売：</strong>${esc(row.sale)}</p><p class="sync-help">${esc(row.note)}</p><div class="konbini-sources">${row.links.map(([label,url])=>`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)}</a>`).join('')}</div></article>`;
+  const entry=row=>`<article class="item konbini-entry"><div class="collector-card-head"><strong>${esc(row.chain)}</strong><span class="collector-health idle">非公式・見込み</span></div><h3>${esc(row.product)}</h3><p><strong>納品：</strong>${esc(row.delivery)}</p><p><strong>店頭販売：</strong>${esc(row.sale)}</p><div class="konbini-quantity"><p><strong>入荷予定BOX数</strong></p><dl>${row.boxes.map(([label,amount])=>`<div><dt>${esc(label)}</dt><dd>${esc(amount)}</dd></div>`).join('')}</dl></div><p class="sync-help">${esc(row.note)}</p></article>`;
   const section=(title,items)=>items.length?`<h2 class="konbini-section-title">${title}</h2>${items.map(entry).join('')}`:'';
   const history=groups.history.length?`<details class="item konbini-history"><summary>過去の再販情報（${groups.history.length}件）</summary><div class="stack">${groups.history.reverse().map(entry).join('')}</div></details>`:'';
   root.innerHTML=section('今日の見込み',groups.today)+section('これからの予定',groups.upcoming)+section('継続の情報・終了日未確認',groups.ongoing)+(!groups.today.length&&!groups.upcoming.length&&!groups.ongoing.length?'<div class="item">確認できている新しい日程はありません。</div>':'')+history+`<p class="sync-help">情報確認日：${KONBINI_RESTOCK_CHECKED.replaceAll('-','/')}（手動確認・リアルタイム在庫ではありません）</p>`;
