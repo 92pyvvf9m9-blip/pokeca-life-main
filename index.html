@@ -1313,8 +1313,8 @@ nav{background:#fffffffa;border-top:1px solid var(--line);padding:9px 8px calc(9
 </section>
 <section class="screen" data-screen="restocks">
 <div class="stack">
-  <div class="item konbini-intro"><h2>コンビニ店頭の再販</h2><p>納品と販売は別。日付が出ている店頭再販をまとめています。</p><p class="sync-help">BOX数は店舗への入荷見込みで、購入上限ではありません。広島を含む店舗別の割当・リアルタイム在庫は未確認です。</p></div>
-  <div class="toolbar"><label class="group konbini-filter" for="konbiniChain">コンビニで絞る<select id="konbiniChain" class="field"><option value="">すべて</option><option>ローソン</option><option>セブン-イレブン</option><option>ファミリーマート</option></select></label></div>
+  <div class="item konbini-intro"><h2>コンビニ店頭の再販</h2><p>納品と販売は別。日付が出ている店頭再販をまとめています。</p><p class="sync-help">BOX数は店舗への入荷見込みで、購入上限ではありません。店舗別の割当・在庫は未確認です。</p></div>
+  <div class="toolbar"><label class="group konbini-filter" for="konbiniChain">コンビニで絞る<select id="konbiniChain" class="field"><option value="">すべて</option><option>ローソン</option><option>セブン-イレブン</option><option>ファミリーマート</option><option>ミニストップ</option><option>デイリーヤマザキ</option><option>ニューヤマザキデイリーストア</option><option>ポプラ</option><option>セイコーマート</option><option>NewDays</option><option>ローソンストア100</option></select></label></div>
   <div id="konbiniRestockList" class="stack" aria-live="polite"></div>
 </div>
 </section>
@@ -4870,6 +4870,22 @@ const KONBINI_RESTOCKS=[
         "未確認"
       ]
     ]
+  },
+  {
+    "chain": "ミニストップ",
+    "product": "30th CELEBRATION",
+    "from": "2026-12-12",
+    "to": "2026-12-12",
+    "observed": true,
+    "sale": "12/12（土）に一部店舗で販売されていたという報告",
+    "delivery": "納品日・対象店舗は未確認",
+    "note": "過去の販売報告です。次の再販日と今日の在庫は未確認です。",
+    "boxes": [
+      [
+        "店舗入荷数",
+        "未確認"
+      ]
+    ]
   }
 ];
 function konbiniToday(now=new Date()){
@@ -4878,12 +4894,15 @@ function konbiniToday(now=new Date()){
   return [val('year'),val('month'),val('day')].join('-');
 }
 function konbiniGroups(entries,today,chain=''){
-  const groups={today:[],upcoming:[],ongoing:[],history:[]};
+  const groups={today:[],upcoming:[],ongoing:[],reports:[],history:[]};
   const stale=new Date(KONBINI_RESTOCK_CHECKED+'T00:00:00Z');
   stale.setUTCDate(stale.getUTCDate()+7);
   const staleAfter=stale.toISOString().slice(0,10);
-  for(const row of entries.filter(row=>!chain||row.chain===chain).sort((a,b)=>a.from.localeCompare(b.from))){
-    const key=row.from>today?'upcoming':row.to?(row.to<today?'history':'today'):(today>staleAfter?'history':'ongoing');
+  const recentCutoff=new Date(today+'T00:00:00Z');
+  recentCutoff.setUTCDate(recentCutoff.getUTCDate()-7);
+  const recentStart=recentCutoff.toISOString().slice(0,10);
+  for(const row of entries.filter(row=>(!chain||row.chain===chain)&&(!row.observed||row.from<=today)).sort((a,b)=>a.from.localeCompare(b.from))){
+    const key=row.observed?(row.from>=recentStart?'reports':'history'):row.from>today?'upcoming':row.to?(row.to<today?'history':'today'):(today>staleAfter?'history':'ongoing');
     groups[key].push(row);
   }
   return groups;
@@ -4892,10 +4911,10 @@ function renderKonbiniRestocks(){
   const root=$('#konbiniRestockList');
   if(!root||active!=='restocks')return;
   const groups=konbiniGroups(KONBINI_RESTOCKS,konbiniToday(),$('#konbiniChain').value);
-  const entry=row=>`<article class="item konbini-entry"><div class="collector-card-head"><strong>${esc(row.chain)}</strong><span class="collector-health idle">非公式・見込み</span></div><h3>${esc(row.product)}</h3><p><strong>納品：</strong>${esc(row.delivery)}</p><p><strong>店頭販売：</strong>${esc(row.sale)}</p><div class="konbini-quantity"><p><strong>入荷予定BOX数</strong></p><dl>${row.boxes.map(([label,amount])=>`<div><dt>${esc(label)}</dt><dd>${esc(amount)}</dd></div>`).join('')}</dl></div><p class="sync-help">${esc(row.note)}</p></article>`;
+  const entry=row=>`<article class="item konbini-entry"><div class="collector-card-head"><strong>${esc(row.chain)}</strong><span class="collector-health idle">${row.observed?'販売報告・非公式':'非公式・見込み'}</span></div><h3>${esc(row.product)}</h3><p><strong>納品：</strong>${esc(row.delivery)}</p><p><strong>店頭販売：</strong>${esc(row.sale)}</p><div class="konbini-quantity"><p><strong>入荷予定BOX数</strong></p><dl>${row.boxes.map(([label,amount])=>`<div><dt>${esc(label)}</dt><dd>${esc(amount)}</dd></div>`).join('')}</dl></div><p class="sync-help">${esc(row.note)}</p></article>`;
   const section=(title,items)=>items.length?`<h2 class="konbini-section-title">${title}</h2>${items.map(entry).join('')}`:'';
   const history=groups.history.length?`<details class="item konbini-history"><summary>過去の再販情報（${groups.history.length}件）</summary><div class="stack">${groups.history.reverse().map(entry).join('')}</div></details>`:'';
-  root.innerHTML=section('今日の見込み',groups.today)+section('これからの予定',groups.upcoming)+section('継続の情報・終了日未確認',groups.ongoing)+(!groups.today.length&&!groups.upcoming.length&&!groups.ongoing.length?'<div class="item">確認できている新しい日程はありません。</div>':'')+history+`<p class="sync-help">情報確認日：${KONBINI_RESTOCK_CHECKED.replaceAll('-','/')}（手動確認・リアルタイム在庫ではありません）</p>`;
+  root.innerHTML=section('今日の見込み',groups.today)+section('これからの予定',groups.upcoming)+section('継続の情報・終了日未確認',groups.ongoing)+(!groups.today.length&&!groups.upcoming.length&&!groups.ongoing.length?'<div class="item">確認できている今後の再販予定はありません。</div>':'')+section('最近の販売報告・今の在庫ではありません',groups.reports)+history+`<p class="sync-help">情報確認日：${KONBINI_RESTOCK_CHECKED.replaceAll('-','/')}（手動確認・リアルタイム在庫ではありません）</p>`;
 }
 
 function renderAllSafely(){
