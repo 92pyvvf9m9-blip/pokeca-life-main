@@ -1177,7 +1177,19 @@ nav{background:#fffffffa;border-top:1px solid var(--line);padding:9px 8px calc(9
 
 .home-intro .home-area-context{width:fit-content;max-width:100%;margin:12px 0 18px;padding:3px 11px;background:#fff;border:1px solid var(--line);border-radius:999px;flex-wrap:wrap}.home-intro .home-area-context>span{font-size:11px}.lottery-sticky{background:#fafbf9f5;border-color:var(--line)}
 .lottery-card-home .lottery-card-status-control{display:none}.lottery-card-home .lottery-card-footer{padding-top:9px;margin-top:8px}.lottery-card-home .lottery-apply-button{flex:1;max-width:240px}.lottery-card-home .lottery-card-title-row{align-items:flex-start}.lottery-card-home .lottery-card-title-row .badge{padding:4px 7px}.home-overview button{min-width:83px}
-</style></head><body><div class="app"><header><div><p class="eyebrow brand"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v5a2 2 0 0 0 0 4v5H4v-5a2 2 0 0 0 0-4z"/><path d="M9 5v2m0 3v2m0 3v4"/></svg><span>POKECA LIFE</span></p><h1 id="title">ホーム</h1></div><button class="icon" id="bellButton" aria-label="お知らせを開く"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg><span id="notificationBadge" class="hide">0</span></button></header><main>
+</style><style>
+.konbini-intro h2{margin:0 0 .5rem;font-size:1.22rem}
+.konbini-intro p,.konbini-entry p{margin:.35rem 0;line-height:1.5}
+.konbini-filter{width:100%}.konbini-filter select{margin-top:.3rem}
+.konbini-entry{border-left:3px solid #087e86}
+.konbini-entry h3{margin:.4rem 0;font-size:1.06rem;overflow-wrap:anywhere}
+.konbini-entry .collector-health{white-space:normal}
+.konbini-sources{display:flex;flex-wrap:wrap;gap:.25rem .85rem;margin-top:.5rem}
+.konbini-sources a{color:inherit;text-decoration:underline;text-underline-offset:3px;font-size:.86rem;padding:.35rem 0}
+.konbini-history summary{cursor:pointer;padding:.45rem 0}.konbini-history .stack{margin-top:.6rem}
+.konbini-section-title{font-size:1rem;margin:.2rem 0}
+</style>
+</head><body><div class="app"><header><div><p class="eyebrow brand"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v5a2 2 0 0 0 0 4v5H4v-5a2 2 0 0 0 0-4z"/><path d="M9 5v2m0 3v2m0 3v4"/></svg><span>POKECA LIFE</span></p><h1 id="title">ホーム</h1></div><button class="icon" id="bellButton" aria-label="お知らせを開く"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg><span id="notificationBadge" class="hide">0</span></button></header><main>
 <section class="screen on" data-screen="home"><div class="home-intro"><h2>抽選を、もっとスムーズに。</h2><p>見つける・応募する・忘れない</p><div class="home-area-context"><span id="homeAreaLabel">表示地域を設定してください</span><button class="link compact-link" id="changeHomeAreaButton" type="button">地域変更</button></div><button class="available-banner" data-go="lottery"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v5a2 2 0 0 0 0 4v5H4v-5a2 2 0 0 0 0-4z"/><path d="M9 5v2m0 3v2m0 3v4"/></svg><span>受付中・未応募の抽選 <strong id="availableLotteryCount">0</strong> 件</span><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button><div class="home-overview"><div><span>応募済み・結果待ち</span><strong id="overviewWaiting">0</strong></div><div><span>当選</span><strong id="overviewWon">0</strong></div><button data-go="lottery">抽選を探す <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button></div></div><div class="hero home-module" data-home-section="tasks"><h2>応募・結果の確認</h2><div id="tasks" class="tasks"></div></div>
 <div class="section home-module today-deadline-section" data-home-section="deadlines">
   <div class="head">
@@ -1299,6 +1311,13 @@ nav{background:#fffffffa;border-top:1px solid var(--line);padding:9px 8px calc(9
 <div id="productGroupSummary" class="product-group-summary hide"></div>
 <div id="productGroupList" class="product-group-list hide"></div>
 </section>
+<section class="screen" data-screen="restocks">
+<div class="stack">
+  <div class="item konbini-intro"><h2>コンビニ店頭の再販</h2><p>納品と販売は別。日付が出ている店頭再販をまとめています。</p><p class="sync-help">広島を含む店舗別の入荷・在庫は未確認です。抽選や当選者の受け取りは載せていません。</p></div>
+  <div class="toolbar"><label class="group konbini-filter" for="konbiniChain">コンビニで絞る<select id="konbiniChain" class="field"><option value="">すべて</option><option>ローソン</option><option>セブン-イレブン</option><option>ファミリーマート</option></select></label></div>
+  <div id="konbiniRestockList" class="stack" aria-live="polite"></div>
+</div>
+</section>
 <section class="screen" data-screen="cards">
   <div class="card-asset-overview">
     <div class="card-asset-overview-head">
@@ -1370,6 +1389,7 @@ nav{background:#fffffffa;border-top:1px solid var(--line);padding:9px 8px calc(9
 <section class="screen" data-screen="settings"><div class="stack">
 
 <div class="general-settings-label">一般設定</div>
+<div class="item row"><div><h3>カード管理</h3><p>これまでの資産・購入記録をそのまま見られます。</p></div><button class="secondary" data-go="cards" type="button">開く</button></div>
 <div class="item profile-settings-card">
   <div class="collector-card-head">
     <div><h3>ホームの表示地域</h3><p>全国通販に加えて、居住県と必要に応じて近隣県を表示します。</p></div>
@@ -1578,7 +1598,7 @@ nav{background:#fffffffa;border-top:1px solid var(--line);padding:9px 8px calc(9
   </div>
 </div>
 <div class="item row"><div><h3>データバックアップ</h3><p>JSONファイルとして書き出します。</p></div><button id="export" class="secondary">書き出す</button></div><div class="item row"><div><h3>データ復元</h3><p>書き出したJSONを読み込みます。</p></div><label class="secondary">読み込む<input id="import" type="file" accept="application/json" hidden></label></div><div class="item row"><div><h3>全データ削除</h3><p>端末内の情報を削除します。</p></div><button id="reset" class="danger">削除</button></div><div class="item version-owner-trigger" id="ownerVersionCard"><h3>Pokeca Life v1.23.0</h3><p>アプリ応募起動・複数商品分離・公開JS配備</p></div></div></section>
-</main><button id="fab" class="fab hide">＋</button><nav><button class="sel" data-go="home"><span><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10H15v-6H9v6H3z"/></svg></span><small>ホーム</small></button><button data-go="lottery"><span><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v5a2 2 0 0 0 0 4v5H4v-5a2 2 0 0 0 0-4z"/><path d="M9 5v2m0 3v2m0 3v4"/></svg></span><small>抽選</small></button><button data-go="cards"><span><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="4" width="12" height="16" rx="2"/><path d="m5 5-2 13a2 2 0 0 0 2 2m7-12h4"/></svg></span><small>カード</small></button><button data-go="stores"><span><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v10h16V10M3 10l2-7h14l2 7M3 10c0 3 5 3 5 0 0 3 8 3 8 0 0 3 5 3 5 0M9 20v-6h6v6"/></svg></span><small>ストア</small></button><button data-go="settings"><span><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h5m4 0h9M3 12h11m4 0h3M3 18h3m4 0h11"/><circle cx="10" cy="6" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="8" cy="18" r="2"/></svg></span><small>設定</small></button></nav></div>
+</main><button id="fab" class="fab hide">＋</button><nav><button class="sel" data-go="home"><span><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10H15v-6H9v6H3z"/></svg></span><small>ホーム</small></button><button data-go="lottery"><span><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v5a2 2 0 0 0 0 4v5H4v-5a2 2 0 0 0 0-4z"/><path d="M9 5v2m0 3v2m0 3v4"/></svg></span><small>抽選</small></button><button data-go="restocks"><span><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h16v12H4zM3 8l2-4h14l2 4M8 13h3m2 0h3m-8 3h3m2 0h3"/></svg></span><small>コンビニ</small></button><button data-go="stores"><span><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v10h16V10M3 10l2-7h14l2 7M3 10c0 3 5 3 5 0 0 3 8 3 8 0 0 3 5 3 5 0M9 20v-6h6v6"/></svg></span><small>ストア</small></button><button data-go="settings"><span><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h5m4 0h9M3 12h11m4 0h3M3 18h3m4 0h11"/><circle cx="10" cy="6" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="8" cy="18" r="2"/></svg></span><small>設定</small></button></nav></div>
 
 
 
@@ -2398,7 +2418,7 @@ async function save(){
 
   renderAllSafely();
   return true;
-}function toast(t){$('#toast').textContent=t;$('#toast').classList.remove('hide');setTimeout(()=>$('#toast').classList.add('hide'),1800)}function go(x){if(active==='stores'&&x!=='stores'&&(storeLocationWatchId!=null||liveStoreLocation))stopStoreLocation(true);active=x;$$('.screen').forEach(e=>e.classList.toggle('on',e.dataset.screen===x));$$('nav button').forEach(e=>e.classList.toggle('sel',e.dataset.go===x));$('#title').textContent={home:'ホーム',lottery:'抽選を探す',cards:'カード管理',stores:'ストア',settings:'設定'}[x];$('#fab').classList.toggle('hide',!['lottery','cards','stores'].includes(x));scrollTo(0,0);renderAllSafely()}
+}function toast(t){$('#toast').textContent=t;$('#toast').classList.remove('hide');setTimeout(()=>$('#toast').classList.add('hide'),1800)}function go(x){if(active==='stores'&&x!=='stores'&&(storeLocationWatchId!=null||liveStoreLocation))stopStoreLocation(true);active=x;$$('.screen').forEach(e=>e.classList.toggle('on',e.dataset.screen===x));$$('nav button').forEach(e=>e.classList.toggle('sel',e.dataset.go===(x==='cards'?'settings':x)));$('#title').textContent={home:'ホーム',lottery:'抽選を探す',cards:'カード管理',restocks:'コンビニ再販',stores:'ストア',settings:'設定'}[x];$('#fab').classList.toggle('hide',!['lottery','cards','stores'].includes(x));scrollTo(0,0);renderAllSafely()}
 function shortUrlText(url){
   if(!url)return '';
   try{
@@ -4743,6 +4763,129 @@ function renderDatabaseStatus(){
   set('#databaseVerifiedStoreCount',verified);
 }
 
+// Source-backed estimates for public, walk-in convenience store restocks. Keep pickup-only and lottery entries out.
+const KONBINI_RESTOCK_CHECKED='2026-12-16';
+const KONBINI_RESTOCKS=[
+  {
+    "chain": "ローソン",
+    "product": "30th CELEBRATION",
+    "from": "2026-12-15",
+    "to": "2026-12-16",
+    "sale": "12/15（火）・12/16（水）に店頭販売の見込み",
+    "delivery": "12/14（月）・12/15（火）の夜",
+    "note": "到着後すぐ、または翌朝7時ごろに並ぶという情報。各日最大5BOXは店舗への入荷目安で、購入上限ではありません。",
+    "links": [
+      [
+        "日程と数量のX投稿",
+        "https://x.com/pokekanippon/status/2121347266216857674"
+      ],
+      [
+        "夜納品のX投稿",
+        "https://x.com/pokeca_pokemon/status/2131762253498392684"
+      ],
+      [
+        "12/15の購入報告（地域不明）",
+        "https://x.com/yumeko_12345/status/2132604601329492126"
+      ]
+    ]
+  },
+  {
+    "chain": "ローソン",
+    "product": "ストームエメラルダ",
+    "from": "2026-12-15",
+    "to": "2026-12-16",
+    "sale": "12/15（火）・12/16（水）に店頭販売の見込み",
+    "delivery": "12/14（月）・12/15（火）の夜",
+    "note": "各日最大2BOXという非公式情報。12/15に一部店舗で見かけたという報告あり。",
+    "links": [
+      [
+        "夜納品のX投稿",
+        "https://x.com/pokeca_pokemon/status/2131762253498392684"
+      ],
+      [
+        "12/15の目撃報告（地域不明）",
+        "https://x.com/yumeko_12345/status/2132604601329492126"
+      ]
+    ]
+  },
+  {
+    "chain": "セブン-イレブン",
+    "product": "ニンジャスピナー・ストームエメラルダ",
+    "from": "2026-12-14",
+    "sale": "12/14（月）〜、店舗別の販売日は不明",
+    "delivery": "12/14（月）の週から順次との情報",
+    "note": "地域により対象商品が異なるという情報。別の投稿ではムニキスゼロも候補。毎日入るという意味ではありません。",
+    "links": [
+      [
+        "日付入りのX投稿",
+        "https://x.com/KAZOO7a/status/2127974365556047912"
+      ],
+      [
+        "別のX投稿",
+        "https://x.com/Ekz22Lb/status/2132238275045998874"
+      ]
+    ]
+  },
+  {
+    "chain": "セブン-イレブン",
+    "product": "ハドウシーカー",
+    "from": "2026-12-07",
+    "sale": "12/7（月）〜、店舗別の販売日は不明",
+    "delivery": "12/7（月）から定期納品の見込み",
+    "note": "終了日・対象店舗は未確認。",
+    "links": [
+      [
+        "日付入りのX投稿",
+        "https://x.com/KAZOO7a/status/2127974365556047912"
+      ]
+    ]
+  },
+  {
+    "chain": "ファミリーマート",
+    "product": "ニンジャスピナー・ムニキスゼロ",
+    "from": "2027-01-15",
+    "to": "2027-01-15",
+    "sale": "2027/1/15（金）の再販情報あり",
+    "delivery": "納品時刻・対象店舗は未確認",
+    "note": "先の日付の非公式情報。公式の販売告知は確認できていません。",
+    "links": [
+      [
+        "日付入りのX投稿",
+        "https://x.com/KAZOO7a/status/2127974365556047912"
+      ],
+      [
+        "販売カレンダー",
+        "https://trecanow.com/convenience"
+      ]
+    ]
+  }
+];
+function konbiniToday(now=new Date()){
+  const parts=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(now);
+  const val=type=>parts.find(item=>item.type===type).value;
+  return [val('year'),val('month'),val('day')].join('-');
+}
+function konbiniGroups(entries,today,chain=''){
+  const groups={today:[],upcoming:[],ongoing:[],history:[]};
+  const stale=new Date(KONBINI_RESTOCK_CHECKED+'T00:00:00Z');
+  stale.setUTCDate(stale.getUTCDate()+7);
+  const staleAfter=stale.toISOString().slice(0,10);
+  for(const row of entries.filter(row=>!chain||row.chain===chain).sort((a,b)=>a.from.localeCompare(b.from))){
+    const key=row.from>today?'upcoming':row.to?(row.to<today?'history':'today'):(today>staleAfter?'history':'ongoing');
+    groups[key].push(row);
+  }
+  return groups;
+}
+function renderKonbiniRestocks(){
+  const root=$('#konbiniRestockList');
+  if(!root||active!=='restocks')return;
+  const groups=konbiniGroups(KONBINI_RESTOCKS,konbiniToday(),$('#konbiniChain').value);
+  const entry=row=>`<article class="item konbini-entry"><div class="collector-card-head"><strong>${esc(row.chain)}</strong><span class="collector-health idle">非公式・見込み</span></div><h3>${esc(row.product)}</h3><p><strong>納品：</strong>${esc(row.delivery)}</p><p><strong>店頭販売：</strong>${esc(row.sale)}</p><p class="sync-help">${esc(row.note)}</p><div class="konbini-sources">${row.links.map(([label,url])=>`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)}</a>`).join('')}</div></article>`;
+  const section=(title,items)=>items.length?`<h2 class="konbini-section-title">${title}</h2>${items.map(entry).join('')}`:'';
+  const history=groups.history.length?`<details class="item konbini-history"><summary>過去の再販情報（${groups.history.length}件）</summary><div class="stack">${groups.history.reverse().map(entry).join('')}</div></details>`:'';
+  root.innerHTML=section('今日の見込み',groups.today)+section('これからの予定',groups.upcoming)+section('継続の情報・終了日未確認',groups.ongoing)+(!groups.today.length&&!groups.upcoming.length&&!groups.ongoing.length?'<div class="item">確認できている新しい日程はありません。</div>':'')+history+`<p class="sync-help">情報確認日：${KONBINI_RESTOCK_CHECKED.replaceAll('-','/')}（手動確認・リアルタイム在庫ではありません）</p>`;
+}
+
 function renderAllSafely(){
   const jobs=[
     ['ホーム',renderHome],
@@ -4751,6 +4894,7 @@ function renderAllSafely(){
     ['終了履歴',renderHistoryLotteries],
     ['抽選',renderLottery],
     ['カード',renderCards],
+    ['コンビニ再販',renderKonbiniRestocks],
     ['ストア',renderStores],
     ['データベース',renderDatabaseStatus],
     ['商品カタログ同期',renderProductCatalogStatus],
@@ -6552,7 +6696,7 @@ async function initializeCardImages(){
 $('#lotterySearch').oninput=renderLottery;
 $('#lotterySort').onchange=e=>{lotterySort=e.target.value;renderLottery()};
 $('#areaFilter').onchange=e=>{areaFilter=e.target.value;renderLottery()};
-$('#typeFilter').onchange=e=>{typeFilter=e.target.value;renderLottery()};$('#cardSearch').oninput=renderCards;$('#storeSearch').oninput=renderStores;$('#export').onclick=()=>{let blob=new Blob([JSON.stringify(D,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`beta-backup-${new Date().toISOString().slice(0,10)}.json`;a.click()};$('#import').onchange=e=>{let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!x.lotteries||!x.cards||!x.stores)throw 0;D=x;save().catch(console.error);toast('復元しました')}catch{alert('読み込めません')}};r.readAsText(f)};$('#reset').onclick=()=>{if(confirm('全データを削除しますか？')){D={lotteries:[],cards:[],stores:[]};assetHistory=[];localStorage.removeItem(ASSET_HISTORY_KEY);localStorage.removeItem(LOTTERY_USER_STATE_KEY);lotteryUserStates={};save().catch(console.error);toast('削除しました')}};
+$('#typeFilter').onchange=e=>{typeFilter=e.target.value;renderLottery()};$('#cardSearch').oninput=renderCards;$('#konbiniChain').onchange=renderKonbiniRestocks;$('#storeSearch').oninput=renderStores;$('#export').onclick=()=>{let blob=new Blob([JSON.stringify(D,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`beta-backup-${new Date().toISOString().slice(0,10)}.json`;a.click()};$('#import').onchange=e=>{let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!x.lotteries||!x.cards||!x.stores)throw 0;D=x;save().catch(console.error);toast('復元しました')}catch{alert('読み込めません')}};r.readAsText(f)};$('#reset').onclick=()=>{if(confirm('全データを削除しますか？')){D={lotteries:[],cards:[],stores:[]};assetHistory=[];localStorage.removeItem(ASSET_HISTORY_KEY);localStorage.removeItem(LOTTERY_USER_STATE_KEY);lotteryUserStates={};save().catch(console.error);toast('削除しました')}};
 
 
 const ADMIN_PIN_KEY='pokeca_life_admin_pin_v1';
