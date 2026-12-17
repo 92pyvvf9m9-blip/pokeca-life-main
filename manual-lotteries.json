@@ -1,6 +1,6 @@
 {
   "version": 5,
-  "updatedAt": "2026-12-17T10:31:32.326Z",
+  "updatedAt": "2026-12-17T10:32:06.133Z",
   "lotteries": [
     {
       "externalId": "https://docs.google.com/forms/d/e/1FAIpQLSeesCkKzMZojeGqavaJJuLxg-zLD_mxyMnw6mceQXKn5_hyDw/viewform",
@@ -20,7 +20,7 @@
       "applyStartTime": "",
       "applyEndDate": "2026-12-18",
       "applyEndTime": "",
-      "resultStartDate": "2026-12-19",
+      "resultStartDate": "2026-12-18",
       "resultStartTime": "",
       "resultEndDate": "",
       "resultEndTime": "",
@@ -40,8 +40,8 @@
       "verified": true,
       "confidence": 0.99,
       "collectedAt": "2026-12-17T10:14:23.509Z",
-      "createdAt": "2026-12-17T10:31:32.064Z",
-      "updatedAt": "2026-12-17T10:31:32.064Z"
+      "createdAt": "2026-12-17T10:32:05.842Z",
+      "updatedAt": "2026-12-17T10:32:05.842Z"
     },
     {
       "id": "dorasuta-online-30th-2026-12-16",
