@@ -1,6 +1,6 @@
 {
   "collectorVersion": "1.24.10",
-  "lastRunAt": "2026-12-17T10:33:43.808Z",
+  "lastRunAt": "2026-12-17T12:49:57.802Z",
   "status": "degraded",
   "reviewCount": 3,
   "publishedCount": 117,
@@ -21,7 +21,7 @@
   "autoCollectedCount": 16,
   "multiProductExpandedCount": 0,
   "catalogGroupExpandedCount": 0,
-  "replacedPreviousCount": 69,
+  "replacedPreviousCount": 70,
   "ocrAppliedCount": 0,
   "ocrImageCount": 0,
   "quality": {
@@ -36,7 +36,7 @@
     "autoCollectedCount": 16,
     "multiProductExpandedCount": 0,
     "catalogGroupExpandedCount": 0,
-    "replacedPreviousCount": 69,
+    "replacedPreviousCount": 70,
     "ocrAppliedCount": 0,
     "ocrImageCount": 0,
     "rule": "catalog+deadline+direct-destination-or-official-store-notice"
