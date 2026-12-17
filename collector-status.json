@@ -1,9 +1,9 @@
 {
   "collectorVersion": "1.24.10",
-  "lastRunAt": "2026-12-17T10:16:28.968Z",
+  "lastRunAt": "2026-12-17T10:33:43.808Z",
   "status": "degraded",
   "reviewCount": 3,
-  "publishedCount": 116,
+  "publishedCount": 117,
   "historyDays": 35,
   "manualEntryCount": 62,
   "expiredManualPrunedCount": 0,
@@ -26,8 +26,8 @@
   "ocrImageCount": 0,
   "quality": {
     "qualityVersion": 2,
-    "candidateCount": 123,
-    "publishedCount": 116,
+    "candidateCount": 124,
+    "publishedCount": 117,
     "postCanonicalDuplicateCount": 4,
     "reviewCount": 3,
     "rejectedCount": 0,
