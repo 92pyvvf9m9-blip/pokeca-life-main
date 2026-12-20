@@ -1,6 +1,6 @@
 {
   "collectorVersion": "1.24.10",
-  "lastRunAt": "2026-12-19T10:37:42.841Z",
+  "lastRunAt": "2026-12-20T04:44:21.108Z",
   "status": "degraded",
   "reviewCount": 2,
   "publishedCount": 119,
@@ -16,12 +16,12 @@
     "failedCount": 7,
     "withItemsCount": 5,
     "zeroItemsCount": 7,
-    "discoveredPageCount": 15
+    "discoveredPageCount": 13
   },
-  "autoCollectedCount": 17,
+  "autoCollectedCount": 15,
   "multiProductExpandedCount": 0,
   "catalogGroupExpandedCount": 0,
-  "replacedPreviousCount": 72,
+  "replacedPreviousCount": 70,
   "ocrAppliedCount": 0,
   "ocrImageCount": 0,
   "quality": {
@@ -33,10 +33,10 @@
     "rejectedCount": 1,
     "directVerifiedCount": 61,
     "catalogMatchedCount": 113,
-    "autoCollectedCount": 17,
+    "autoCollectedCount": 15,
     "multiProductExpandedCount": 0,
     "catalogGroupExpandedCount": 0,
-    "replacedPreviousCount": 72,
+    "replacedPreviousCount": 70,
     "ocrAppliedCount": 0,
     "ocrImageCount": 0,
     "rule": "catalog+deadline+direct-destination-or-official-store-notice"
