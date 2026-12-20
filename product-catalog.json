@@ -1,6 +1,6 @@
 {
   "version": 5,
-  "updatedAt": "2026-12-19T08:59:21.175Z",
+  "updatedAt": "2026-12-20T09:10:06.448Z",
   "scope": "直近3年の対象カード商品と公式発表済みの今後の商品。公式商品一覧の個別商品単位で収録。",
   "products": [
     {
@@ -1215,6 +1215,6 @@
     "enabled": true,
     "schedule": "daily",
     "publishRule": "official-product-list",
-    "lastRunAt": "2026-12-19T08:59:21.175Z"
+    "lastRunAt": "2026-12-20T09:10:06.448Z"
   }
 }
