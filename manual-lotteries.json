@@ -1,7 +1,39 @@
 {
   "version": 5,
-  "updatedAt": "2026-12-18T03:04:23.219Z",
+  "updatedAt": "2026-12-24T08:07:46.901Z",
   "lotteries": [
+    {
+      "id": "cardbox-hiroshima-ywolhsh2mz-30th-2026-12-24",
+      "externalId": "cardbox-hiroshima-ywolhsh2mz-30th-2026-12-24",
+      "shop": "カードボックス広島店",
+      "product": "拡張パック 30th CELEBRATION",
+      "type": "店舗",
+      "area": "広島県",
+      "coverage": [
+        "広島県"
+      ],
+      "url": "https://shoplottery.e-starbox.com/lottery/entry?code=ywOlHsh2mz",
+      "sourceUrl": "https://shoplottery.e-starbox.com/lottery/entry?code=ywOlHsh2mz",
+      "announcementUrl": "https://shoplottery.e-starbox.com/lottery/entry?code=ywOlHsh2mz",
+      "destinationType": "direct",
+      "applicationMethod": "web",
+      "manualEntry": true,
+      "adminPublished": true,
+      "verified": true,
+      "confidence": 0.99,
+      "updatedAt": "2026-12-24T08:07:46.901Z",
+      "status": "open",
+      "applyStartDate": "2026-12-21",
+      "applyStartTime": "21:00",
+      "applyEndDate": "2026-12-24",
+      "applyEndTime": "23:59",
+      "resultStartDate": "2026-12-25",
+      "resultNote": "結果確認ページで確認。個別通知なし。",
+      "purchaseStartDate": "2026-12-26",
+      "purchaseEndDate": "2026-12-30",
+      "instructions": "対象店舗（広島・オーサカ・大阪日本橋・横浜西口・横浜西口2号・ヨコハマ本店・津・名張・京都・池袋）の会員カードが必要。1人1口。購入時は本人確認書類、応募会員カード、当選確認画面（スクリーンショット不可）を提示。代理購入不可。",
+      "memo": "1BOX購入権。広島店で12/30営業終了までに店頭購入。価格は公式応募フォームに記載なし。"
+    },
     {
       "externalId": "https://livepocket.jp/e/ccwyw",
       "sourceKey": "url:https://livepocket.jp/e/ccwyw",
