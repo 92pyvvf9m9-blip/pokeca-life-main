@@ -1,17 +1,17 @@
 {
   "version": 1,
   "collectorVersion": "2.0.0",
-  "lastRunAt": "2026-12-31T10:27:39.705Z",
+  "lastRunAt": "2027-01-01T10:51:14.790Z",
   "mode": "automatic",
   "schedule": "daily",
   "sourceCount": 3,
   "successCount": 3,
   "failedCount": 0,
-  "discoveredCandidateCount": 80,
+  "discoveredCandidateCount": 51,
   "newProductCount": 0,
-  "prunedInvalidProductCount": 0,
+  "prunedInvalidProductCount": 27,
   "reviewCount": 0,
-  "totalProducts": 75,
-  "verifiedImages": 75,
+  "totalProducts": 48,
+  "verifiedImages": 48,
   "imageCoveragePercent": 100
 }
