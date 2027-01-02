@@ -1,7 +1,7 @@
 {
   "version": 1,
   "collectorVersion": "2.0.0",
-  "lastRunAt": "2027-01-01T10:51:14.790Z",
+  "lastRunAt": "2027-01-02T10:04:17.814Z",
   "mode": "automatic",
   "schedule": "daily",
   "sourceCount": 3,
@@ -9,7 +9,7 @@
   "failedCount": 0,
   "discoveredCandidateCount": 51,
   "newProductCount": 0,
-  "prunedInvalidProductCount": 27,
+  "prunedInvalidProductCount": 0,
   "reviewCount": 0,
   "totalProducts": 48,
   "verifiedImages": 48,
